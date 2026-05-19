@@ -1,0 +1,113 @@
+<section id="projects">
+  <div class="wrap">
+    <div class="s-eyebrow">
+      <div class="s-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <span class="slabel">signature projects</span>
+    </div>
+    <h2 class="stitle">What I've Built</h2>
+    <div class="div"></div>
+    <div class="proj-g">
+
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="pc-badge">Fashion Cloud · 2024–25</div>
+        </div>
+        <div class="pc-name">Product Data Import Platform — Full Rewrite</div>
+        <div class="pc-org">Fashion Cloud · Brand Data Team</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Legacy import architecture requiring manual intervention for failures, with no lineage tracking and no ability to onboard new brands without core pipeline changes — creating unsustainable operational load.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Rewrote as a Dagster asset graph processing 800M+ records from 600+ global fashion brands — asset-scoped retries, Datadog SLO monitoring, typed schema contracts per brand, custom logic decoupled into Lambda workers. New brand onboarding reduced from weeks to days, manual intervention near-zero.</p></div>
+        <div class="pc-st"><span class="pt">Dagster</span><span class="pt">Python</span><span class="pt">Node.js</span><span class="pt">MongoDB</span><span class="pt">AWS ECS</span><span class="pt">Terraform</span><span class="pt">Datadog</span></div>
+      </div>
+
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="pc-badge">Fashion Cloud · 2025</div>
+        </div>
+        <div class="pc-name">Cloud Cost Optimisation — Legacy SaaS Decommission & Infrastructure Right-sizing</div>
+        <div class="pc-org">Fashion Cloud · Platform Engineering</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>An external SaaS image processing platform was generating ~9 round trips per image through the NAT gateway. S3 data transfer costs were accumulating from ECS tasks routing through NAT instead of VPC endpoints. Total monthly AWS bill had significant avoidable components.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Led the phased decommission of the external image processing platform, replacing it with an in-house Sharp-based image processing engine deployed as Lambda workers. Introduced S3 VPC endpoints to eliminate NAT data transfer costs. Right-sized ECS task definitions across the pipeline fleet — delivering significant, measurable monthly AWS savings.</p></div>
+        <div class="pc-st"><span class="pt">Sharp (Node.js)</span><span class="pt">AWS Lambda</span><span class="pt">S3 VPC Endpoints</span><span class="pt">Terraform</span><span class="pt">Cost Analysis</span></div>
+      </div>
+
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </div>
+          <div class="pc-badge">Fashion Cloud · 2024–25</div>
+        </div>
+        <div class="pc-name">Data Store Modernisation — Pipeline Migration at 800M+ Record Scale</div>
+        <div class="pc-org">Fashion Cloud · Data Platform</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Hundreds of heterogeneous brand schemas fighting PostgreSQL's rigid schema model — expensive ALTER TABLE migrations on every new brand and slow queries at hundreds of millions of rows.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Dual-write migration with phased cutover across 600+ brands: zero downtime, checksum-based consistency validation, schema-per-brand document model. Onboarding a new brand schema now requires no pipeline changes.</p></div>
+        <div class="pc-st"><span class="pt">MongoDB</span><span class="pt">PostgreSQL</span><span class="pt">Dual-Write</span><span class="pt">Zero-Downtime</span><span class="pt">600+ Brands</span></div>
+      </div>
+
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <div class="pc-badge">Allion · 2023–24</div>
+        </div>
+        <div class="pc-name">Muve Data Lake & BI Integration</div>
+        <div class="pc-org">Allion Technologies · 13-Engineer Team</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Six siloed SaaS platforms, zero unified business intelligence. Decisions made from spreadsheet exports. Six separate integration projects would create an N×M maintenance burden.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Centralised ETL + data lake unifying all six platforms. Integration complexity reduced from N×M to N+M. Every BI report became a query — adding a new source system required zero changes to the reporting layer.</p></div>
+        <div class="pc-st"><span class="pt">NestJS</span><span class="pt">AWS</span><span class="pt">MySQL</span><span class="pt">Data Lake</span><span class="pt">ETL</span><span class="pt">MongoDB</span></div>
+      </div>
+
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="pc-badge">Different Tech · 2022–23</div>
+        </div>
+        <div class="pc-name">Trust Accounting & Finance Platform</div>
+        <div class="pc-org">Different Technologies · FinTech</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Australian real estate agencies managing $2M/month in regulated trust funds across manual spreadsheets — creating compliance risk, reconciliation errors, and audit exposure.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Built from scratch: double-entry accounting, automated reconciliation (50% manual effort reduction), REINSW compliance, B2B API for partner integration, and a phased zero-disruption data migration from legacy systems — platform scale contributed to company acquisition.</p></div>
+        <div class="pc-st"><span class="pt">Node.js</span><span class="pt">GraphQL</span><span class="pt">MongoDB</span><span class="pt">AWS Serverless</span><span class="pt">React</span><span class="pt">TypeScript</span></div>
+      </div>
+
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <a href="https://medium.com/@cudakara/solace-broker-integration-with-wso2-api-manager-4f72410c5cba" target="_blank" class="pc-badge" style="color:var(--accent-dk);display:flex;align-items:center;gap:4px">↗ Read Article</a>
+        </div>
+        <div class="pc-name">Solace Broker × WSO2 API Manager</div>
+        <div class="pc-org">WSO2 Lanka · Open Source R&D</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Enterprises running Solace event-driven messaging had no way to apply API governance — security, rate limiting, lifecycle management — to their async event APIs through standard tooling.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Delivered first-class Solace Pub/Sub+ integration into WSO2 API Manager — shipped as a flagship feature in 4.1.0, enabling AsyncAPI governance for event-driven enterprise systems globally.</p></div>
+        <div class="pc-st"><span class="pt">Java</span><span class="pt">Solace PubSub+</span><span class="pt">AsyncAPI</span><span class="pt">Spring Boot</span><span class="pt">Go</span></div>
+      </div>
+
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </div>
+          <div class="pc-badge">WSO2 · 2020–21</div>
+        </div>
+        <div class="pc-name">WSO2 API Controller — CI/CD Overhaul</div>
+        <div class="pc-org">WSO2 Lanka · Go CLI R&D</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>The WSO2 API Controller CLI lacked CI/CD support for API Products — forcing enterprise teams to script workarounds and making version migrations painful at scale.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Full structural overhaul with first-class CI/CD pipeline support for API Products. Adopted across thousands of enterprise WSO2 deployments globally — reducing migration overhead and enabling fully automated API deployment workflows.</p></div>
+        <div class="pc-st"><span class="pt">GoLang</span><span class="pt">Java</span><span class="pt">CI/CD</span><span class="pt">Jenkins</span><span class="pt">REST APIs</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>

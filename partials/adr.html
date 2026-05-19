@@ -1,0 +1,148 @@
+<section id="adr">
+  <div class="wrap">
+    <div class="s-eyebrow">
+      <div class="s-icon">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <span class="slabel">architectural thinking</span>
+    </div>
+    <h2 class="stitle">Architecture Decision Records</h2>
+    <div class="div"></div>
+    <p class="adr-intro">A selection of real architectural decisions I've worked through — written generically to protect proprietary context. Each one documents the constraints, the options evaluated, the decision made, and the consequences accepted.</p>
+    <div class="adr-list">
+
+      <div class="adrc fade">
+        <div class="adr-meta">
+          <span class="adr-n">ADR-001</span>
+          <span class="adr-s">✓ Accepted</span>
+          <span class="adr-co">Fashion Cloud</span>
+        </div>
+        <div class="adr-title">Orchestration over Choreography for the New Product Data Pipeline at Fashion Cloud</div>
+        <p class="adr-ctx">As the pipeline grew to handle dozens of brand integrations, the choreography model — where each service reacts to events and triggers the next step — became impossible to reason about. Failures were silent: a missing event meant a brand's data simply stopped flowing with no visibility. Debugging required tracing event chains across multiple services and CloudWatch log groups. The team couldn't confidently answer "has this brand's data been fully processed today?" without manual log inspection. We needed a model where the full execution plan was visible, failure points were explicit, and retries were surgical.</p>
+        <div class="adr-3">
+          <div class="adr-col c">
+            <div class="adr-ct c">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Options Considered
+            </div>
+            <ul><li>Choreography via SQS/SNS event chains</li><li>AWS Step Functions (managed state machine)</li><li>Apache Airflow (Python, heavy ops overhead)</li><li>Dagster (code-first, asset-oriented model)</li></ul>
+          </div>
+          <div class="adr-col d">
+            <div class="adr-ct d">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Decision
+            </div>
+            <ul><li>Orchestration via Dagster asset graph</li><li>Execution logic decoupled into Lambda workers</li><li>Dagster owns DAG scheduling, not business logic</li><li>Sensors for event-driven brand triggers</li><li>Datadog SLOs on asset materialisation</li></ul>
+          </div>
+          <div class="adr-col k">
+            <div class="adr-ct k">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Consequences
+            </div>
+            <ul><li>✅ Full pipeline visibility — every step explicit</li><li>✅ Retries scoped to failed asset only</li><li>✅ "Has brand X processed?" answerable in seconds</li><li>✅ Unit-testable pipeline logic, no infra mocking</li><li>✅ Diagnosis: hours of log grep → minutes of graph</li><li>⚠️ Dagster learning curve for the team</li><li>⚠️ Orchestrator becomes a dependency to operate</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="adrc fade">
+        <div class="adr-meta">
+          <span class="adr-n">ADR-002</span>
+          <span class="adr-s">✓ Accepted</span>
+          <span class="adr-co">Fashion Cloud</span>
+        </div>
+        <div class="adr-title">Decouple Execution from Orchestration — Lambda Workers over Dagster-native Execution</div>
+        <p class="adr-ctx">An early design had all pipeline business logic running inside Dagster ops directly. This created tight coupling: scaling execution meant scaling Dagster infrastructure, cold start times were unpredictable, and deploying logic changes required full pipeline redeployment. As processing complexity grew — image resizing, transformation rules, GTIN reconciliation — the cost of running all this inside the orchestrator became unsustainable. The question was where to draw the boundary between orchestration (what runs, in what order) and execution (how it runs).</p>
+        <div class="adr-3">
+          <div class="adr-col c">
+            <div class="adr-ct c">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Options Considered
+            </div>
+            <ul><li>All logic inside Dagster ops (current state)</li><li>ECS task-per-step (heavy, slow cold start)</li><li>AWS Lambda workers per processing unit</li><li>Hybrid: Dagster for DAG + Lambda for logic</li></ul>
+          </div>
+          <div class="adr-col d">
+            <div class="adr-ct d">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Decision
+            </div>
+            <ul><li>Dagster as orchestrator only — no business logic</li><li>Lambda workers own custom processing logic</li><li>Independent deploy cadence per worker</li><li>Per-brand parallelism via Lambda concurrency</li><li>Cost proportional to actual execution</li></ul>
+          </div>
+          <div class="adr-col k">
+            <div class="adr-ct k">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Consequences
+            </div>
+            <ul><li>✅ Independent scaling per processing step</li><li>✅ Logic changes deploy without pipeline restart</li><li>✅ Pay-per-execution — no idle compute</li><li>✅ Serverless — zero server management</li><li>⚠️ Lambda cold starts on infrequent brands</li><li>⚠️ Distributed tracing spans orchestrator + workers</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="adrc fade">
+        <div class="adr-meta">
+          <span class="adr-n">ADR-003</span>
+          <span class="adr-s">✓ Accepted</span>
+          <span class="adr-co">Different Technologies</span>
+        </div>
+        <div class="adr-title">Phased Agency-by-Agency Migration Strategy for Live Double-Entry Trust Accounting System</div>
+        <p class="adr-ctx">At Different Technologies (Australian real estate FinTech), the legacy property management platform used a single-entry accounting model with no audit trail integrity. The new system was a purpose-built double-entry trust accounting platform — every transaction balanced, every fund movement recorded, full REINSW compliance. The challenge was migrating live agencies with $2M/month in active trust funds, without disrupting running financial operations or risking data integrity. A single big-bang cutover was not viable: one corrupted balance meant regulatory exposure and real financial loss for clients. The question was how to migrate safely across multiple agencies, each with years of historical transaction data and ongoing daily activity.</p>
+        <div class="adr-3">
+          <div class="adr-col c">
+            <div class="adr-ct c">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Options Considered
+            </div>
+            <ul><li>Big-bang cutover for all agencies at once</li><li>Parallel-run both systems indefinitely</li><li>Agency-by-agency phased migration within maintenance windows</li><li>Shadow-write only (no authority transfer)</li></ul>
+          </div>
+          <div class="adr-col d">
+            <div class="adr-ct d">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Decision
+            </div>
+            <ul><li>Agency-by-agency cutover within maintenance windows</li><li>Dual-write period per agency: writes to both systems</li><li>Balance reconciliation gates before authority transfer</li><li>Rollback path held open until validation passes</li><li>Historical data migrated and verified before go-live</li></ul>
+          </div>
+          <div class="adr-col k">
+            <div class="adr-ct k">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Consequences
+            </div>
+            <ul><li>✅ Zero production disruption across all agencies</li><li>✅ Data integrity maintained — balances reconciled</li><li>✅ Rollback available throughout — no irreversible steps</li><li>✅ Each agency migration de-risked independently</li><li>✅ Platform scale contributed to company acquisition</li><li>⚠️ Extended migration timeline across agencies</li><li>⚠️ Dual-write coordination complexity per window</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="adrc fade">
+        <div class="adr-meta">
+          <span class="adr-n">ADR-004</span>
+          <span class="adr-s">✓ Accepted</span>
+          <span class="adr-co">Allion Technologies</span>
+        </div>
+        <div class="adr-title">Centralised Data Lake over Point-to-Point Integrations for Multi-Platform BI</div>
+        <p class="adr-ctx">A client operating across six SaaS platforms (Freshdesk, Hoowla, RingCentral, Workcomposer, Active Directory, MintHR) needed consolidated business intelligence. The naive approach — per-report API queries against each system — was already breaking at two platforms and would have created an N×M maintenance problem at six. Each source had its own rate limits, authentication model, and schema change cadence. The architecture decision was about where to absorb that complexity — in every report, or in a single integration layer.</p>
+        <div class="adr-3">
+          <div class="adr-col c">
+            <div class="adr-ct c">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Options Considered
+            </div>
+            <ul><li>Per-report API integration (bespoke)</li><li>Platform webhooks → individual databases</li><li>Centralised ETL → unified data lake</li><li>Third-party iPaaS (Zapier / MuleSoft)</li></ul>
+          </div>
+          <div class="adr-col d">
+            <div class="adr-ct d">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Decision
+            </div>
+            <ul><li>Centralised ETL per source into unified lake</li><li>Normalised schema layer for BI queries</li><li>Incremental sync + full-refresh fallback</li><li>Source-agnostic query interface</li></ul>
+          </div>
+          <div class="adr-col k">
+            <div class="adr-ct k">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Consequences
+            </div>
+            <ul><li>✅ New BI reports = queries, not integrations</li><li>✅ N×M complexity reduced to N+M</li><li>✅ BI report generation: hours → minutes</li><li>✅ Historical data preserved and queryable</li><li>✅ New source systems: zero reporting layer changes</li><li>⚠️ Higher upfront engineering investment</li><li>⚠️ ETL maintenance per source system change</li></ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
