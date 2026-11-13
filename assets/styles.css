@@ -641,3 +641,27 @@ footer { background: var(--surface); border-top: 1px solid var(--bd); padding: 2
   .a-chips { grid-template-columns: 1fr; }
   .h-stats { grid-template-columns: 1fr 1fr; }
 }
+
+/* ── TYPOGRAPHY (Claude-style) ─────────────────────────────
+   Serif for reading text and headings, sans for UI chrome,
+   JetBrains Mono for labels. Free stand-ins for Anthropic's
+   licensed fonts: Source Serif 4 + Inter + JetBrains Mono.   */
+:root { --serif: 'Source Serif 4', ui-serif, Georgia, Cambria, 'Times New Roman', serif; }
+body { font-family: var(--serif); font-size: 16px; }
+h1, .stitle { font-family: var(--serif); font-weight: 500; letter-spacing: -.02em; }
+.pc-name, .ec-title, .adr-title, .p-title, .w-title, .edu-deg, .acard h4, .nav-brand {
+  font-family: var(--serif); font-weight: 600; letter-spacing: -.005em;
+}
+nav, .nav-links a, .btn, .achip, .cl, footer, .h-role, .hs-l, .il, .sk-n, .leg,
+.tc-name, .tc-role, .cc-name, .cc-iss, .ec-co, .pc-org, .ec-prog-date {
+  font-family: var(--sans);
+}
+
+/* Serif sizing: lock to the text optical size and give reading text ~1px more */
+body, p, li { font-optical-sizing: none; font-variation-settings: "opsz" 16; }
+.h-tagline { font-size: 15.5px; }
+.at p { font-size: 15px; }
+.p-desc, .bul p, .adr-ctx, .tc-q { font-size: 14px; }
+.pb p, .w-exc, .ai p, .edu-mt { font-size: 13px; }
+.acard p, .anote p { font-size: 13.5px; }
+.adr-col li { font-size: 12.5px; }

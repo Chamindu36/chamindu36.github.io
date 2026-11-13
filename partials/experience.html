@@ -40,31 +40,31 @@
           <div class="ibar">
             <div class="ic"><div class="in">50M</div><div class="il">Records migrated on the live system (635 brands)</div></div>
             <div class="ic rs"><div class="in rs">450M</div><div class="il">Requests/month on the Content API being re-architected</div></div>
-            <div class="ic am"><div class="in am">$13K/mo</div><div class="il">AWS cost leak found and fixed the same day</div></div>
-            <div class="ic gn"><div class="in gn">0 vs 23.6%</div><div class="il">Image processing failures, in-house engine vs Imgix</div></div>
+            <div class="ic am"><div class="in am">80M+</div><div class="il">Records per month through the pipeline</div></div>
+            <div class="ic gn"><div class="in gn">0 vs 23.6%</div><div class="il">Image processing failures, in-house engine vs third-party service</div></div>
           </div>
 
           <div class="role-lbl">Staff Engineer · Backend, Infrastructure &amp; Data Platforms · Brand Data domain owner — Jan 2026 – Present</div>
           <div class="bullets">
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p><strong>Retired the legacy product-data pipeline (Megatron)</strong>: on the project from the POC and led the migration. Migrated ~50M product records and <strong>635 brands</strong> on the live system onto the new Dagster-based pipeline (now 80M+ records/month) using per-brand cutover switches and data-parity gates, with no big-bang switchover. The final migration wave shipped in <strong>~7 weeks against a 3.5-month estimate</strong>.</p>
+              <p><strong>Retired the legacy product-data pipeline</strong>: on the project from the POC and led the migration. Migrated ~50M product records and <strong>635 brands</strong> on the live system onto the new Dagster-based pipeline (now 80M+ records/month) using per-brand cutover switches and data-parity gates, with no big-bang switchover. The final migration wave shipped in <strong>~7 weeks against a 3.5-month estimate</strong>.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Architected the <strong>Product Data Service (PDS)</strong> as the single source of truth for product data across the company: style, colour and size event streams, a REST API, an npm SDK, replay, and SLOs. It replaced per-domain copies and a 7-hour legacy full-sync fallback with event-driven delivery and a published freshness SLO (<strong>~7h end-to-end, inside the 24h commitment made to customers</strong>). Presented it to the leadership council and the Engineering Roundtable. BI's Zalando integration is the first consumer in production.</p>
+              <p>Architected the <strong>Product Data Service</strong> as the single source of truth for product data across the company: style, colour and size event streams, a REST API, an npm SDK, replay, and SLOs. It replaced per-domain copies and a 7-hour legacy full-sync fallback with event-driven delivery and a published freshness SLO (<strong>~7h end-to-end, inside the 24h commitment made to customers</strong>). Presented it to the leadership council and the engineering-wide architecture forum; an internal team's marketplace integration is the first consumer in production.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Wrote the target architecture and leadership memo for <strong>Content API v3</strong>, which re-platforms an API serving <strong>~450M requests/month</strong>. v3 adds batch lookups (up to 2,000 GTINs per call, replacing a pattern where 87% of calls fetched one GTIN), CDN delivery to remove image streaming that drives <strong>30–40% of AWS data-transfer-out cost</strong>, and per-retailer usage metering. It runs alongside v2 so existing clients see no change. Also led the <strong>Marketing Materials Service rewrite</strong> and shipped its foundations: a shared authentication and authorization package and a fix for a cross-brand upload gap.</p>
+              <p>Wrote the target architecture and leadership memo for <strong>Content API v3</strong>, which re-platforms an API serving <strong>~450M requests/month</strong>. v3 adds batch lookups (up to 2,000 GTINs per call, replacing a pattern where 87% of calls fetched one GTIN), CDN delivery to remove image streaming that drives <strong>a major share of AWS data-transfer-out cost</strong>, and per-retailer usage metering. It runs alongside v2 so existing clients see no change. Also led the <strong>Marketing Materials Service rewrite</strong> and shipped its foundations: a shared authentication and authorization package and a fix for a cross-brand upload gap.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p><strong>Retired Imgix</strong> with an in-house Sharp engine, validated on 745K images: <strong>0 failures vs 23.6%, at 59% lower cost</strong>, with ~$2.3K/month NAT savings delivered and a ~$61K/year plan in place. Traced and fixed a <strong>~$13K/month NAT leak</strong> the same day it was found, and deleted 393K stale product documents and 92K orphaned images.</p>
+              <p><strong>Replaced a third-party image service</strong> with an in-house Sharp engine, validated on 745K images: <strong>0 failures vs 23.6%, at 59% lower cost</strong>, removing the main NAT cost driver in image processing. Traced and fixed a <strong>recurring NAT Gateway cost leak</strong> the same day it was found, and deleted 393K stale product documents and 92K orphaned images.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Shipped <strong>AI product enrichment (DES + Pixyle)</strong>, cutting the image payload sent to the vendor by 95–97%. Added <strong>AI-image detection</strong> for EU AI-transparency, and took an <strong>LLM support agent</strong> from POC to production: a read-only-by-construction design that uses typed tools instead of letting the model write database queries, on AWS AgentCore + Bedrock with an MCP gateway and isolated personas.</p>
+              <p>Shipped an <strong>AI product enrichment service</strong> on top of an external AI vendor, cutting the image payload sent to the vendor by 95–97%. Added <strong>AI-image detection</strong> for EU AI-transparency, and took an <strong>LLM support agent</strong> from POC to production: a read-only-by-construction design that uses typed tools instead of letting the model write database queries, on AWS AgentCore + Bedrock with an MCP gateway and isolated personas.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -125,7 +125,7 @@
           <div class="bullets">
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Technical Lead for the <strong>Muve Data Lake & BI Integration</strong> — designed and delivered a unified data platform integrating six operational tools (Freshdesk, Hoowla, RingCentral, Workcomposer, Active Directory, MintHR) into a single queryable lake, enabling real-time business intelligence for the first time.</p>
+              <p>Technical Lead for a <strong>data lake and BI integration</strong> for a UK conveyancing firm — designed and delivered a unified data platform integrating six operational SaaS tools (helpdesk, case management, telephony, workforce tracking, identity and HR) into a single queryable lake, enabling real-time business intelligence for the first time.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -169,7 +169,7 @@
           <div class="bullets">
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Architected and built a <strong>Trust Accounting platform from scratch</strong> — a double-entry accounting system managing $2M/month in real estate trust funds across 1,000+ properties, with full REINSW compliance and audit trail integrity from day one.</p>
+              <p>Architected and built a <strong>Trust Accounting platform from scratch</strong> — a double-entry accounting system managing $2M/month in real estate trust funds across 1,000+ properties, with full Australian trust-accounting compliance and audit trail integrity from day one.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
