@@ -48,8 +48,8 @@ cat > "$OUT" << 'HTML_HEAD'
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chamindu Rathnaweera · Staff Software Engineer · Amsterdam</title>
-  <meta name="description" content="Staff Software Engineer at Fashion Cloud, Amsterdam. Data platform architect specialising in large-scale pipelines, cloud infrastructure, and systems migration." />
+  <title>Chamindu Rathnaweera · Staff Software Engineer · Backend, Infrastructure & Data Platforms · Amsterdam</title>
+  <meta name="description" content="Staff Software Engineer at Fashion Cloud, Amsterdam. Backend, infrastructure and data platform engineer: large-scale pipelines, AWS infrastructure with Terraform, and live-system migrations." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -99,7 +99,7 @@ done
 cat >> "$OUT" << 'HTML_FOOTER'
 <footer>
   <span class="ft">© 2026 Chamindu Rathnaweera · Amsterdam</span>
-  <span class="ft">Staff Software Engineer · Backend & Data Platforms · Cloud Infrastructure</span>
+  <span class="ft">Staff Software Engineer · Backend, Infrastructure & Data Platforms</span>
 </footer>
 
 <script>

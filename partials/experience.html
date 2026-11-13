@@ -36,39 +36,39 @@
               <span class="ec-prog-date">Jun 2024 – Jul 2025</span>
             </div>
           </div>
-          <!-- Impact bar -->
+          <!-- Impact bar (2026) -->
           <div class="ibar">
-            <div class="ic"><div class="in">800M+</div><div class="il">Product records processed</div></div>
-            <div class="ic rs"><div class="in rs">7</div><div class="il">Engineers managed</div></div>
-            <div class="ic am"><div class="in am">~$</div><div class="il">Significant AWS cost savings</div></div>
-            <div class="ic gn"><div class="in gn">∞→0</div><div class="il">Manual ops eliminated</div></div>
+            <div class="ic"><div class="in">50M</div><div class="il">Records migrated on the live system (635 brands)</div></div>
+            <div class="ic rs"><div class="in rs">450M</div><div class="il">Requests/month on the Content API being re-architected</div></div>
+            <div class="ic am"><div class="in am">$13K/mo</div><div class="il">AWS cost leak found and fixed the same day</div></div>
+            <div class="ic gn"><div class="in gn">0 vs 23.6%</div><div class="il">Image processing failures, in-house engine vs Imgix</div></div>
           </div>
 
-          <div class="role-lbl">Staff Engineer — Jan 2026 – Present</div>
+          <div class="role-lbl">Staff Engineer · Backend, Infrastructure &amp; Data Platforms · Brand Data domain owner — Jan 2026 – Present</div>
           <div class="bullets">
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Led the <strong>full modernisation of the product data platform</strong> — evolving from a job-queued monolith on dedicated servers to a fully serverless, orchestration-driven architecture. Decoupled custom processing logic from Dagster into independently deployable Lambda workers and ECS tasks, eliminating server management overhead and enabling per-brand scaling. <strong>The largest brand feed dropped from 2 days to under 3 hours</strong> end-to-end.</p>
+              <p><strong>Retired the legacy product-data pipeline (Megatron)</strong>: on the project from the POC and led the migration. Migrated ~50M product records and <strong>635 brands</strong> on the live system onto the new Dagster-based pipeline (now 80M+ records/month) using per-brand cutover switches and data-parity gates, with no big-bang switchover. The final migration wave shipped in <strong>~7 weeks against a 3.5-month estimate</strong>.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Designed and enforced the <strong>canonical domain model</strong> across product stocks, GTINs, SKUs, prices, and images — establishing typed schema contracts between upstream brand feeds and downstream consumer APIs, reducing new brand onboarding from weeks to days.</p>
+              <p>Architected the <strong>Product Data Service (PDS)</strong> as the single source of truth for product data across the company: style, colour and size event streams, a REST API, an npm SDK, replay, and SLOs. It replaced per-domain copies and a 7-hour legacy full-sync fallback with event-driven delivery and a published freshness SLO (<strong>~7h end-to-end, inside the 24h commitment made to customers</strong>). Presented it to the leadership council and the Engineering Roundtable. BI's Zalando integration is the first consumer in production.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Drive <strong>cross-team technical initiatives</strong> — architecture reviews spanning the platform, product, and data teams; writing ADRs that document trade-offs and serve as team knowledge base; and defining engineering standards adopted beyond the immediate team.</p>
+              <p>Wrote the target architecture and leadership memo for <strong>Content API v3</strong>, which re-platforms an API serving <strong>~450M requests/month</strong>. v3 adds batch lookups (up to 2,000 GTINs per call, replacing a pattern where 87% of calls fetched one GTIN), CDN delivery to remove image streaming that drives <strong>30–40% of AWS data-transfer-out cost</strong>, and per-retailer usage metering. It runs alongside v2 so existing clients see no change. Also led the <strong>Marketing Materials Service rewrite</strong> and shipped its foundations: a shared authentication and authorization package and a fix for a cross-brand upload gap.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Executed a <strong>production data store migration at 800M+ record scale</strong> using dual-write with phased cutover — zero downtime, checksum-based consistency validation, full rollback capability, and progressive brand-by-brand cutover.</p>
+              <p><strong>Retired Imgix</strong> with an in-house Sharp engine, validated on 745K images: <strong>0 failures vs 23.6%, at 59% lower cost</strong>, with ~$2.3K/month NAT savings delivered and a ~$61K/year plan in place. Traced and fixed a <strong>~$13K/month NAT leak</strong> the same day it was found, and deleted 393K stale product documents and 92K orphaned images.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Established <strong>end-to-end Datadog observability</strong> — pipeline SLO dashboards, data delivery alerting, anomaly detection, and cost monitoring.</p>
+              <p>Shipped <strong>AI product enrichment (DES + Pixyle)</strong>, cutting the image payload sent to the vendor by 95–97%. Added <strong>AI-image detection</strong> for EU AI-transparency, and took an <strong>LLM support agent</strong> from POC to production: a read-only-by-construction design that uses typed tools instead of letting the model write database queries, on AWS AgentCore + Bedrock with an MCP gateway and isolated personas.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Drove <strong>significant AWS cost reductions</strong> — decommissioning an external SaaS image processing platform (~9 synchronous round trips per image), introducing S3 VPC endpoints to eliminate NAT gateway data transfer costs, and right-sizing ECS task definitions for actual workload profiles.</p>
+              <p>Led the company-wide <strong>AI-assisted code review initiative</strong> (operating model, metrics, pilots with 3 teams, merge gating). Set up the domain's <strong>Architecture Decision Record (ADR) process and quarterly architecture retrospectives</strong>, and introduced <strong>architecture fitness functions</strong> enforced in CI, which went live with zero violations. Onboarded and mentored new engineers in the domain.</p>
             </div>
           </div>
 
@@ -80,7 +80,11 @@
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Implemented the <strong>MVP and production rollout</strong> of the rewritten pipeline — processing 800M+ records from 600+ fashion brands with asset-scoped retries, typed schema contracts per brand, and custom logic decoupled into Lambda workers.</p>
+              <p>Implemented the <strong>MVP and production rollout</strong> of the rewritten pipeline — processing 80M+ records per month from 600+ fashion brands with asset-scoped retries, typed schema contracts per brand, and custom logic decoupled into Lambda workers. <strong>The largest brand feed dropped from 2 days to under 3 hours</strong> end-to-end.</p>
+            </div>
+            <div class="bul">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              <p>Designed and enforced the <strong>canonical domain model</strong> across product stocks, GTINs, SKUs, prices, and images — establishing typed schema contracts between upstream brand feeds and downstream consumer APIs, reducing new brand onboarding from weeks to days.</p>
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -88,22 +92,18 @@
             </div>
             <div class="bul">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Built <strong>custom AI prompt skills and engineering playbooks</strong> adopted across the team — standardising code review practices and significantly accelerating onboarding for new engineers joining a complex distributed system.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Introduced <strong>structured logging across stock import flows</strong> — enabling precise per-brand traceability and dramatically reducing debugging time for data delivery issues. Extended to support tooling and internal ops scripts that cut the time-to-resolve for support requests, alongside initiating documentation of the legacy system to ease onboarding for new joiners.</p>
+              <p>Introduced <strong>structured logging across stock import flows</strong> — enabling precise per-brand traceability and dramatically reducing debugging time for data delivery issues — and built custom AI prompt skills and playbooks adopted across the team.</p>
             </div>
           </div>
 
           <div class="anote">
-            <div class="anote-lbl">Platform Transformation Highlight</div>
-            <p>The core architectural shift: from a <strong>job-queued monolith where orchestration and execution were tightly coupled</strong>, to an <strong>asset-oriented Dagster graph where custom business logic lives in decoupled Lambda workers</strong>. Every materialisation is tracked with full lineage, retries are scoped to failed assets only, partial re-runs are first-class operations, and execution cost is proportional to actual work. Time-to-diagnose data delivery failures dropped from hours of log archaeology to minutes of graph inspection.</p>
+            <div class="anote-lbl">2026 Highlight — How I Approach Migrations</div>
+            <p>No big-bang rewrites. Every major 2026 change ran <strong>alongside the system it replaced</strong>: brands switched over one at a time to the new pipeline, Content API v3 runs next to v2 so existing clients don't break, and usage limits run in shadow mode before they're enforced. Each one shipped with an ADR, a rollback path and a measured outcome.</p>
           </div>
           <div class="stags">
-            <span class="stag">Node.js</span><span class="stag">TypeScript</span><span class="stag">Python</span>
-            <span class="stag">Dagster</span><span class="stag">AWS ECS</span><span class="stag">MongoDB</span>
-            <span class="stag">Terraform</span><span class="stag">Datadog</span>
+            <span class="stag">Node.js</span><span class="stag">TypeScript</span><span class="stag">Dagster</span>
+            <span class="stag">AWS ECS / Lambda</span><span class="stag">Kinesis</span><span class="stag">Bedrock / AgentCore</span>
+            <span class="stag">MongoDB</span><span class="stag">Terraform</span><span class="stag">Datadog</span>
           </div>
         </div>
       </div>

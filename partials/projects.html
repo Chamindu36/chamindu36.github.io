@@ -8,6 +8,143 @@
     </div>
     <h2 class="stitle">What I've Built</h2>
     <div class="div"></div>
+
+    <div class="slabel" style="margin-bottom:16px">2026 · Fashion Cloud · Staff Engineer, Brand Data</div>
+    <div class="proj-g" style="margin-bottom:44px">
+
+      <!-- 1. MEGATRON → PIPE -->
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+          <div class="pc-badge">2026 · Delivered</div>
+        </div>
+        <div class="pc-name">Legacy Pipeline Retirement — Megatron → PIPE, ~50M Records Live</div>
+        <div class="pc-org">Role: on the project since the POC · led and drove the migration</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>The legacy product-data ETL (Megatron) was the company's source of product data, but it published at style level only, couldn't carry new data models (catalog, video) and had become an operational and cost liability. A big-bang rewrite was not an option with live retailers depending on the data.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Migrated ~50M product records and <strong>635 brands</strong> on the live system onto the Dagster-based PIPE pipeline, which now processes <strong>80M+ records/month</strong>, using per-brand cutover switches, GTIN back-fills and data-parity gates before every release. Brand groups covered included Bestseller (~7.8M SKUs), PVH (16 brands, 1.57M GTINs) and s.Oliver (~1.3M GTINs). The final migration wave shipped in <strong>~7 weeks against a 3.5-month estimate</strong>. Megatron's product-data path is retired, and its remaining parts are in phased removal.</p></div>
+        <div class="pc-st"><span class="pt">Dagster</span><span class="pt">Node.js / TS</span><span class="pt">AWS ECS</span><span class="pt">MongoDB</span><span class="pt">Terraform</span><span class="pt">Phased cutover</span></div>
+      </div>
+
+      <!-- 2. PDS -->
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+          <div class="pc-badge">2026 · Phase 1 live</div>
+        </div>
+        <div class="pc-name">Product Data Service (PDS) — One Source of Truth for Product Data</div>
+        <div class="pc-org">Role: architect and owner · presented to the leadership council (DARCIE) and the Engineering Roundtable</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Every domain kept its own copy of product data and worked out style, colour and size variants with its own logic, so the same product looked different on different surfaces. A legacy full-sync fallback took ~7 hours and served stale data, which broke the 24-hour freshness promise made to customers (a 2026 company OKR).</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Designed and shipped PDS: three event streams (one each for style, colour and size), a REST API, a consumer SDK published to npm, a replay service with authorization checks for each consumer, an OpenAPI spec and event catalog, and SLOs in Datadog. The freshness target is <strong>~7h end-to-end, well inside the 24h commitment</strong>. BI's Zalando image-variant integration is the first production consumer, load-tested against 2K GTINs per request.</p></div>
+        <div class="pc-st"><span class="pt">Kinesis</span><span class="pt">ECS Fargate</span><span class="pt">TypeScript</span><span class="pt">Auth0 M2M</span><span class="pt">Datadog SLOs</span><span class="pt">Data contracts</span></div>
+      </div>
+
+      <!-- 3. CONTENT API v3 / PCS -->
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+          <div class="pc-badge">2026 · In delivery</div>
+        </div>
+        <div class="pc-name">Content API v3 Rewrite — Re-platforming a 450M Requests/Month API</div>
+        <div class="pc-org">Role: author of the target architecture and leadership memo · technical lead</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>The retailer-facing Content API lived inside the backend monolith and handled <strong>~450M requests/month (peaks ~1,600 req/s)</strong>. 87% of calls fetched a single GTIN because there was no batch endpoint. Images were streamed through backend tasks, which made up <strong>30–40% of AWS data-transfer-out cost</strong>. The API also had no usage metering, and API keys were passed in URLs.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Designed v3 as its own service (PCS) running alongside v2, which stays untouched, so nothing breaks for current clients. It reads from PDS instead of keeping a third copy of the data. v3 adds batch lookups of up to 2,000 GTINs per call, CDN links for images and video, custom image variants, change sync that includes deletions, and per-retailer usage metering with plan limits that run in shadow mode before they're enforced. Phases 0–1 are shaped (~50 tickets). Retailers will move over starting with the highest-traffic ones.</p></div>
+        <div class="pc-st"><span class="pt">NestJS</span><span class="pt">CloudFront</span><span class="pt">PDS</span><span class="pt">Usage metering</span><span class="pt">Strangler pattern</span></div>
+      </div>
+
+      <!-- 4. IMGIX -->
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+          <div class="pc-badge">2026 · Phase 1 delivered</div>
+        </div>
+        <div class="pc-name">Imgix Retirement — In-House Image Processing Engine</div>
+        <div class="pc-org">Role: discovery, design, implementation lead</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>A third-party image SaaS cost €2,700/month and still needed 8 HTTPS calls per image through the NAT gateway to produce the size variants. It was the largest NAT cost driver in image processing, and it failed on a meaningful share of images.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Built a Sharp-based engine as a reusable package and validated it against 745K PVH images (2.24 TB): <strong>0 processing failures vs Imgix's 23.6%, at 59% lower cost</strong>. Removed Imgix from the pipeline entirely, saving <strong>~$2.3K/month in NAT costs</strong>. Mapped out the remaining phases across Content, CRM and BI, which bring the total to <strong>~$61K/year</strong> once the subscription is cancelled.</p></div>
+        <div class="pc-st"><span class="pt">Sharp</span><span class="pt">Node.js</span><span class="pt">AWS ECS</span><span class="pt">S3</span><span class="pt">Cost analysis</span></div>
+      </div>
+
+      <!-- 5. DES -->
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div class="pc-badge">2026 · Delivered</div>
+        </div>
+        <div class="pc-name">Data Enrichment Service (DES) — AI Product Enrichment with Pixyle</div>
+        <div class="pc-org">Role: architecture and PIPE integration lead</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Product attributes (colour, category and more) came in incomplete or inconsistent from brands. Enrichment through an external AI vendor had to plug into the pipeline without blocking runs, and it had to stay affordable at catalog scale.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Shipped DES with an SDK, idempotent enrichment runs, Dagster sensors that automatically process results, and per-brand toggles for controlled rollout. Sending the 1024px image variant instead of the original cut the payload to the vendor by <strong>95–97%</strong> (~6 MB → ~300 KB), saving <strong>$500–850 per million-image batch</strong>. Batching enrichment runs targeted the job that used 25.2% of the pipeline's Dagster credits.</p></div>
+        <div class="pc-st"><span class="pt">Pixyle.ai</span><span class="pt">Dagster sensors</span><span class="pt">EventBridge</span><span class="pt">TypeScript</span></div>
+      </div>
+
+      <!-- 6. COST -->
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <div class="pc-badge">2026 · Ongoing</div>
+        </div>
+        <div class="pc-name">Cloud Cost Optimisation — Finding and Closing Cost Leaks</div>
+        <div class="pc-org">Role: investigation lead, working with Core/Platform and finance</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>AWS spend for the domain was ~$16.5K/month, with unexplained NAT Gateway and S3 spikes during large migrations and no reliable cost breakdown per system.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Traced a <strong>~$13K/month NAT Gateway leak</strong> to monitoring sidecars pulling images from public ECR and shipped a private-ECR fix to production the same day. Moved egress-heavy jobs to public subnets (decision recorded in an ADR), added cost tagging per system, and deleted <strong>393K stale product documents and 92K orphaned images</strong>. Co-set a <strong>~$10K/month savings target</strong> for Q4 2026 / early 2027.</p></div>
+        <div class="pc-st"><span class="pt">AWS Cost Explorer</span><span class="pt">VPC / NAT</span><span class="pt">ECR</span><span class="pt">Terraform</span><span class="pt">FinOps</span></div>
+      </div>
+
+      <!-- 7. MMS -->
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div class="pc-badge">2026 · In delivery</div>
+        </div>
+        <div class="pc-name">Marketing Materials Service (MMS) Rewrite</div>
+        <div class="pc-org">Role: target architecture and foundation milestone lead</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Brand marketing assets (files and video) were handled inside the monolith. The authorization model was inconsistent: any user could upload into any brand. Product content and marketing material had no shared plan or usage layer.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Defined the target architecture and delivered the foundation milestone: a NestJS API on ECS, a 6-Lambda worker fleet and Terraform stacks. Built a shared authentication and authorization package that both MMS and the Content service (PCS) now use, and <strong>closed the cross-brand upload gap</strong> with brand-scoped access checks. Plans and usage tracking are shared with the new Content API.</p></div>
+        <div class="pc-st"><span class="pt">NestJS</span><span class="pt">AWS Lambda</span><span class="pt">ECS</span><span class="pt">Auth0</span><span class="pt">Terraform</span></div>
+      </div>
+
+      <!-- 8. AI ENHANCEMENTS -->
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+          <div class="pc-badge">2026 · Delivered</div>
+        </div>
+        <div class="pc-name">AI-Driven Product Data Enhancements</div>
+        <div class="pc-org">Role: design and delivery lead</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Brands and retailers needed to know which product images were AI-generated, both for EU AI-transparency rules and for marketplace requirements. They also needed text attributes mapped consistently without manual mapping work.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Shipped AI image detection: a tiered classifier wired into the image job that records where each image came from, with detected flags protected from being overwritten by brand feeds. Added a metadata-preservation mode to the image engine and wrote a guide for brands. Ran an LLM value-mapping evaluation (on 250 real mapping rules) to decide whether it should complement or replace a ~60K/year enrichment vendor.</p></div>
+        <div class="pc-st"><span class="pt">Classifiers</span><span class="pt">Sharp</span><span class="pt">LLM evaluation</span><span class="pt">EU AI Act</span></div>
+      </div>
+
+      <!-- 9. LLM AGENT -->
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg></div>
+          <div class="pc-badge">2026 · In production</div>
+        </div>
+        <div class="pc-name">LLM Agent for Pipeline Support — POC to Production</div>
+        <div class="pc-org">Role: designer and builder · decision recorded in an ADR</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Answering one support question ("why does this GTIN have a different colour?") took 3–5 manual queries across five pipeline stages in collections with 100M+ documents, plus detailed knowledge of the schema. Letting an LLM write database queries itself was too risky to run against production.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Built a <strong>read-only-by-construction</strong> tool-calling agent: the model never touches the database directly, only a fixed set of 20 typed tools (17/20 on the first benchmark). A cheap intent classifier routes each query between a small and a large model to cut token cost. Migrated it to AWS AgentCore + Bedrock behind an MCP gateway, with separate Technical-Support and Product-Support personas, each with isolated permissions and budget alarms. Now used in production by the data-integration team. Also exposed the PDS API to employees in Claude and Cursor.</p></div>
+        <div class="pc-st"><span class="pt">Claude / Bedrock</span><span class="pt">AgentCore</span><span class="pt">MCP</span><span class="pt">Lambda</span><span class="pt">Terraform</span></div>
+      </div>
+
+      <!-- 10. CODE REVIEW -->
+      <div class="pc fade">
+        <div class="pc-hd">
+          <div class="pc-ico-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></div>
+          <div class="pc-badge">2026 · Company-wide</div>
+        </div>
+        <div class="pc-name">AI-Assisted Code Review — Engineering-Wide Initiative</div>
+        <div class="pc-org">Role: research lead and owner, across the whole engineering organisation</div>
+        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>AI-accelerated development was producing PRs faster than people could review them. Review quality varied by team, and nobody could measure whether AI review actually helped.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Wrote the operating model, the repo setup guide and a reusable metrics skill, then ran pilots with the Core, Showroom and RDD teams. AI review now blocks merges on pilot repos, and a security scan of the two main domain repos found no High or Critical issues. Led the vendor evaluation when pricing rose. In the home domain, the median time to first human review is <strong>1.2h</strong>.</p></div>
+        <div class="pc-st"><span class="pt">CodeRabbit</span><span class="pt">GitHub Actions</span><span class="pt">Metrics</span><span class="pt">Org change</span></div>
+      </div>
+
+    </div>
+
+    <div class="slabel" style="margin-bottom:16px">Earlier work</div>
     <div class="proj-g">
 
       <div class="pc fade">
@@ -20,36 +157,8 @@
         <div class="pc-name">Product Data Import Platform — Full Rewrite</div>
         <div class="pc-org">Fashion Cloud · Brand Data Team</div>
         <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Legacy import architecture requiring manual intervention for failures, with no lineage tracking and no ability to onboard new brands without core pipeline changes — creating unsustainable operational load.</p></div>
-        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Rewrote as a Dagster asset graph processing 800M+ records from 600+ global fashion brands — asset-scoped retries, Datadog SLO monitoring, typed schema contracts per brand, custom logic decoupled into Lambda workers. New brand onboarding reduced from weeks to days, manual intervention near-zero.</p></div>
+        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Rewrote as a Dagster asset graph processing 80M+ records per month from 600+ global fashion brands — asset-scoped retries, Datadog SLO monitoring, typed schema contracts per brand, custom logic decoupled into Lambda workers. New brand onboarding reduced from weeks to days, manual intervention near-zero.</p></div>
         <div class="pc-st"><span class="pt">Dagster</span><span class="pt">Python</span><span class="pt">Node.js</span><span class="pt">MongoDB</span><span class="pt">AWS ECS</span><span class="pt">Terraform</span><span class="pt">Datadog</span></div>
-      </div>
-
-      <div class="pc fade">
-        <div class="pc-hd">
-          <div class="pc-ico-wrap">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <div class="pc-badge">Fashion Cloud · 2025</div>
-        </div>
-        <div class="pc-name">Cloud Cost Optimisation — Legacy SaaS Decommission & Infrastructure Right-sizing</div>
-        <div class="pc-org">Fashion Cloud · Platform Engineering</div>
-        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>An external SaaS image processing platform was generating ~9 round trips per image through the NAT gateway. S3 data transfer costs were accumulating from ECS tasks routing through NAT instead of VPC endpoints. Total monthly AWS bill had significant avoidable components.</p></div>
-        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Led the phased decommission of the external image processing platform, replacing it with an in-house Sharp-based image processing engine deployed as Lambda workers. Introduced S3 VPC endpoints to eliminate NAT data transfer costs. Right-sized ECS task definitions across the pipeline fleet — delivering significant, measurable monthly AWS savings.</p></div>
-        <div class="pc-st"><span class="pt">Sharp (Node.js)</span><span class="pt">AWS Lambda</span><span class="pt">S3 VPC Endpoints</span><span class="pt">Terraform</span><span class="pt">Cost Analysis</span></div>
-      </div>
-
-      <div class="pc fade">
-        <div class="pc-hd">
-          <div class="pc-ico-wrap">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-          </div>
-          <div class="pc-badge">Fashion Cloud · 2024–25</div>
-        </div>
-        <div class="pc-name">Data Store Modernisation — Pipeline Migration at 800M+ Record Scale</div>
-        <div class="pc-org">Fashion Cloud · Data Platform</div>
-        <div class="pb pr"><div class="pb-lbl pr">Problem</div><p>Hundreds of heterogeneous brand schemas fighting PostgreSQL's rigid schema model — expensive ALTER TABLE migrations on every new brand and slow queries at hundreds of millions of rows.</p></div>
-        <div class="pb ou"><div class="pb-lbl ou">Outcome</div><p>Dual-write migration with phased cutover across 600+ brands: zero downtime, checksum-based consistency validation, schema-per-brand document model. Onboarding a new brand schema now requires no pipeline changes.</p></div>
-        <div class="pc-st"><span class="pt">MongoDB</span><span class="pt">PostgreSQL</span><span class="pt">Dual-Write</span><span class="pt">Zero-Downtime</span><span class="pt">600+ Brands</span></div>
       </div>
 
       <div class="pc fade">
