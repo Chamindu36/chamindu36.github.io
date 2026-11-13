@@ -1,1437 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chamindu Rathnaweera · Staff Software Engineer · Backend, Infrastructure & Data Platforms · Amsterdam</title>
-  <meta name="description" content="Staff Software Engineer at Fashion Cloud, Amsterdam. Backend, infrastructure and data platform engineer: large-scale pipelines, AWS infrastructure with Terraform, and live-system migrations." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
-  <style>
-/* =========================================================
-   PORTFOLIO — Chamindu Rathnaweera
-   styles.css — all visual rules
-   ========================================================= */
-
-:root {
-  /* Backgrounds */
-  --bg:        #f7f8f6;
-  --surface:   #ffffff;
-  --surface2:  #f0f5f3;
-  --surface3:  #e4eeeb;
-
-  /* Teal/sage primary */
-  --accent:     #2a9d8f;
-  --accent-lt:  #e6f4f2;
-  --accent-mid: #5bbfb5;
-  --accent-dk:  #1a7a6e;
-
-  /* Secondary palette */
-  --rose:    #e76f51;
-  --rose-lt: #fdf0ec;
-  --amber:   #e9c46a;
-  --amber-lt:#fdf8e8;
-  --green:   #57cc99;
-  --green-lt:#edfaf4;
-
-  /* Text scale — resume-style weight contrast */
-  --t1: #1a2e2b;
-  --t2: #3d5a54;
-  --t3: #8aada7;
-  --t4: #c5d9d6;
-
-  /* Borders */
-  --bd:  #daeae7;
-  --bd2: #c3d8d4;
-
-  /* Radii */
-  --r:   10px;
-  --rl:  16px;
-  --rx:  22px;
-
-  /* Fonts */
-  --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
-
-  /* Shadows */
-  --sh:  0 1px 2px rgba(26,46,43,.04), 0 1px 3px rgba(26,46,43,.06);
-  --shm: 0 4px 12px rgba(42,157,143,.10), 0 2px 4px rgba(26,46,43,.04);
-  --shl: 0 16px 40px rgba(42,157,143,.12), 0 6px 14px rgba(26,46,43,.05);
-}
-
-/* ── RESET ────────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-body {
-  font-family: var(--sans);
-  background: var(--bg);
-  color: var(--t1);
-  line-height: 1.65;
-  overflow-x: hidden;
-  font-size: 15px;
-  font-feature-settings: 'cv02','cv03','cv04','cv11';
-  /* resume-style: slightly tighter than default */
-  font-optical-sizing: auto;
-}
-a { color: var(--accent-dk); text-decoration: none; transition: color .15s; }
-a:hover { color: var(--accent); }
-ul { list-style: none; }
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--bd2); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent-mid); }
-
-/* ── NAV ──────────────────────────────────────────────── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  background: rgba(247,248,246,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--bd); height: 60px;
-  padding: 0 48px; display: flex; align-items: center; justify-content: space-between;
-}
-.nav-brand { font-weight: 800; font-size: 15px; letter-spacing: -.02em; color: var(--t1); display: flex; align-items: center; gap: 8px; }
-.nav-brand em { color: var(--accent); font-style: normal; }
-.nav-links { display: flex; align-items: center; gap: 2px; }
-.nav-links a { font-size: 13px; font-weight: 500; color: var(--t2); padding: 7px 12px; border-radius: 8px; transition: all .15s; }
-.nav-links a:hover, .nav-links a.on { color: var(--accent-dk); background: var(--accent-lt); }
-.nav-cta {
-  background: linear-gradient(135deg, var(--accent), var(--accent-dk)) !important;
-  color: #fff !important; font-weight: 600 !important;
-  padding: 8px 18px !important; border-radius: 8px !important;
-  box-shadow: 0 2px 6px rgba(42,157,143,.22);
-}
-.nav-cta:hover {
-  background: linear-gradient(135deg, var(--accent-dk), var(--accent-dk)) !important;
-  color: #fff !important; box-shadow: 0 4px 12px rgba(42,157,143,.32); transform: translateY(-1px);
-}
-.ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
-.ham span { width: 20px; height: 1.5px; background: var(--t3); border-radius: 2px; }
-
-/* ── LAYOUT ───────────────────────────────────────────── */
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 48px; }
-section { padding: 96px 0; }
-
-/* ── SECTION CHROME ───────────────────────────────────── */
-/* Section icon + label row */
-.s-eyebrow {
-  display: flex; align-items: center; gap: 9px;
-  margin-bottom: 14px;
-}
-.s-icon {
-  width: 28px; height: 28px; border-radius: 7px;
-  background: var(--accent-lt); border: 1px solid var(--bd);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--accent); flex-shrink: 0;
-}
-.s-icon svg { display: block; }
-.slabel {
-  font-family: var(--mono); font-size: 10.5px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .12em; color: var(--accent);
-}
-.stitle {
-  font-size: clamp(26px, 3.6vw, 34px); font-weight: 800;
-  letter-spacing: -.028em; line-height: 1.06; color: var(--t1);
-  margin-bottom: 10px;
-}
-.ssub { font-size: 15px; color: var(--t2); max-width: 640px; line-height: 1.7; margin-bottom: 48px; }
-.div {
-  width: 32px; height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-mid));
-  border-radius: 2px; margin-bottom: 44px;
-}
-
-/* ── HERO ─────────────────────────────────────────────── */
-#hero {
-  min-height: 100vh; display: flex; align-items: center; padding-top: 60px;
-  background: linear-gradient(160deg, #f7f8f6 0%, #e6f4f2 55%, #daeae7 100%);
-  position: relative; overflow: hidden;
-}
-#hero::before {
-  content: ''; position: absolute; top: -200px; right: -200px;
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(91,191,181,.16) 0%, transparent 70%);
-  pointer-events: none;
-}
-#hero::after {
-  content: ''; position: absolute; bottom: -150px; left: -150px;
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(231,111,81,.08) 0%, transparent 70%);
-  pointer-events: none;
-}
-.hero-wrap {
-  max-width: 1080px; margin: 0 auto; padding: 72px 48px;
-  display: grid; grid-template-columns: 1fr 340px; gap: 64px;
-  align-items: center; width: 100%; position: relative; z-index: 1;
-}
-.h-pill {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 12px; font-weight: 600; font-family: var(--mono);
-  letter-spacing: .04em; color: var(--accent-dk);
-  background: var(--accent-lt); padding: 6px 14px; border-radius: 24px;
-  margin-bottom: 22px; border: 1px solid var(--bd);
-}
-.h-pill-dot {
-  width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
-  flex-shrink: 0; box-shadow: 0 0 0 3px rgba(42,157,143,.18);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(42,157,143,.18); }
-  50%       { box-shadow: 0 0 0 6px rgba(42,157,143,.06); }
-}
-h1 {
-  font-size: clamp(42px, 6vw, 62px); font-weight: 800;
-  letter-spacing: -.038em; line-height: 1.0; color: var(--t1); margin-bottom: 16px;
-}
-h1 span { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dk) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.h-role { font-size: 16px; font-weight: 500; color: var(--t2); margin-bottom: 20px; }
-.h-role strong { color: var(--t1); font-weight: 700; }
-.h-tagline { font-size: 14.5px; color: var(--t2); line-height: 1.78; max-width: 560px; margin-bottom: 28px; }
-.h-tagline strong { color: var(--t1); font-weight: 600; }
-
-/* Stats */
-.h-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 32px; max-width: 420px; }
-.hs {
-  background: var(--surface); border: 1px solid var(--bd); border-radius: 12px;
-  padding: 13px 12px; box-shadow: 0 1px 3px rgba(42,157,143,.05); transition: all .2s;
-}
-.hs:hover { border-color: var(--accent-mid); transform: translateY(-2px); box-shadow: var(--shm); }
-.hs-n { font-size: 20px; font-weight: 800; color: var(--accent-dk); letter-spacing: -.03em; line-height: 1; font-family: var(--mono); }
-.hs-l { font-size: 10px; color: var(--t3); font-weight: 500; margin-top: 5px; line-height: 1.3; }
-
-/* CTAs */
-.h-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
-.btn { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; padding: 10px 20px; border-radius: var(--r); transition: all .15s; }
-.btn-p { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dk) 100%); color: #fff; box-shadow: 0 4px 12px rgba(42,157,143,.22); }
-.btn-p:hover { color: #fff; box-shadow: 0 6px 18px rgba(42,157,143,.32); transform: translateY(-2px); }
-.btn-g { background: var(--surface); color: var(--t2); border: 1.5px solid var(--bd2); }
-.btn-g:hover { border-color: var(--accent-mid); color: var(--accent-dk); background: var(--accent-lt); transform: translateY(-2px); }
-
-/* Socials */
-.h-socs { display: flex; gap: 8px; }
-.soc {
-  width: 36px; height: 36px; border-radius: 9px;
-  background: var(--surface); border: 1px solid var(--bd);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--t3); transition: all .15s; box-shadow: var(--sh);
-}
-.soc:hover { border-color: var(--accent-mid); color: var(--accent); background: var(--accent-lt); transform: translateY(-2px); box-shadow: var(--shm); }
-
-/* Photo placeholder */
-.h-photo { display: flex; justify-content: center; align-items: flex-start; padding-top: 12px; }
-.h-photo-img {
-  width: 280px; height: 320px; border-radius: 24px;
-  object-fit: cover; object-position: center top;
-  box-shadow: var(--shl); border: 3px solid var(--surface);
-  outline: 1px solid var(--bd);
-}
-.h-photo-inner {
-  width: 280px; height: 320px; border-radius: 24px;
-  background: var(--surface2); border: 2px dashed var(--bd2);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 12px; color: var(--t3); box-shadow: var(--sh); overflow: hidden;
-}
-.h-photo-inner svg { opacity: .3; }
-
-/* ── EXPERTISE ────────────────────────────────────────── */
-#expertise { background: var(--surface); border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd); }
-.pillars { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-.pillar {
-  padding: 28px 24px; display: flex; flex-direction: column; gap: 14px;
-  border-radius: var(--rl); border: 1px solid var(--bd);
-  transition: all .25s; position: relative; overflow: hidden;
-}
-.pillar:hover { transform: translateY(-4px); box-shadow: var(--shm); border-color: var(--accent-mid); }
-.pillar.tint-i { background: linear-gradient(160deg, var(--accent-lt) 0%, var(--surface) 70%); }
-.pillar.tint-r { background: linear-gradient(160deg, var(--rose-lt) 0%, var(--surface) 70%); }
-.pillar.tint-a { background: linear-gradient(160deg, var(--amber-lt) 0%, var(--surface) 70%); }
-
-/* Pillar icon */
-.p-ic {
-  width: 42px; height: 42px; border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 6px rgba(17,24,39,.04); color: var(--accent);
-}
-.p-ic.t { background: var(--surface); border: 1px solid var(--bd); }
-.p-ic.r { background: var(--surface); border: 1px solid #f9d6cc; color: var(--rose); }
-.p-ic.a { background: var(--surface); border: 1px solid #f5e0a8; color: #b8870a; }
-.p-title { font-size: 15px; font-weight: 700; color: var(--t1); letter-spacing: -.018em; }
-.p-desc { font-size: 13px; color: var(--t2); line-height: 1.72; }
-.p-desc strong { color: var(--t1); font-weight: 600; }
-.p-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
-.ptag { font-family: var(--mono); font-size: 10px; font-weight: 500; padding: 3px 9px; border-radius: 20px; color: var(--t2); background: var(--surface); border: 1px solid var(--bd); }
-
-/* ── ABOUT ────────────────────────────────────────────── */
-#about { background: var(--bg); }
-.about-g { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-.at p { font-size: 14px; color: var(--t2); line-height: 1.82; margin-bottom: 16px; }
-.at p strong { color: var(--t1); font-weight: 600; }
-.a-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-.achip {
-  display: flex; align-items: center; gap: 9px;
-  padding: 10px 13px; background: var(--surface); border-radius: 9px;
-  border: 1px solid var(--bd); font-size: 12px; color: var(--t2);
-  box-shadow: var(--sh); transition: all .15s;
-}
-.achip svg { color: var(--accent); flex-shrink: 0; }
-.achip:hover { border-color: var(--accent-mid); background: var(--accent-lt); }
-.achip strong { color: var(--t1); font-weight: 600; }
-.a-cards { display: flex; flex-direction: column; gap: 12px; }
-.acard {
-  background: var(--surface); border: 1px solid var(--bd);
-  border-radius: var(--rl); padding: 20px 22px; box-shadow: var(--sh);
-  transition: all .2s;
-}
-.acard:hover { border-color: var(--accent-mid); box-shadow: var(--shm); transform: translateY(-2px); }
-.acard-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.acard-h svg { color: var(--accent); flex-shrink: 0; }
-.acard h4 { font-size: 13.5px; font-weight: 700; color: var(--t1); letter-spacing: -.012em; }
-.acard p { font-size: 12.5px; color: var(--t2); line-height: 1.7; }
-
-/* ── SKILLS ───────────────────────────────────────────── */
-#skills { background: var(--surface); border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd); }
-.sk-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-.sk-g {
-  background: var(--bg); border: 1px solid var(--bd); border-radius: var(--rl);
-  padding: 20px 18px; transition: all .2s;
-}
-.sk-g:hover { border-color: var(--accent-mid); box-shadow: var(--shm); transform: translateY(-2px); }
-.sk-gt {
-  display: flex; align-items: center; gap: 8px;
-  font-family: var(--mono); font-size: 10px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .12em; color: var(--accent-dk);
-  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--bd);
-}
-.sk-gt svg { color: var(--accent); }
-.ski { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-bottom: 1px dashed var(--bd); }
-.ski:last-child { border-bottom: none; padding-bottom: 0; }
-.sk-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-.e { background: var(--accent); box-shadow: 0 0 0 2px rgba(42,157,143,.14); }
-.p { background: var(--accent-mid); }
-.f { background: var(--t4); }
-.sk-n { font-size: 12px; font-weight: 500; color: var(--t1); flex: 1; }
-.sk-l { font-family: var(--mono); font-size: 9px; color: var(--t3); }
-.sk-leg { display: flex; gap: 22px; margin-top: 22px; flex-wrap: wrap; }
-.leg { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--t3); }
-.leg-d { width: 7px; height: 7px; border-radius: 50%; }
-
-/* ── EXPERIENCE ───────────────────────────────────────── */
-#experience { background: var(--bg); }
-.tl { position: relative; padding-left: 30px; }
-.tl::before {
-  content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px;
-  width: 2px; background: linear-gradient(180deg, var(--accent-mid) 0%, var(--bd2) 100%);
-  border-radius: 2px;
-}
-.ti { position: relative; margin-bottom: 28px; }
-.td {
-  position: absolute; left: -30px; top: 14px;
-  width: 14px; height: 14px; border-radius: 50%;
-  background: var(--accent); border: 2.5px solid var(--bg);
-  box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px rgba(42,157,143,.16);
-}
-.td.past {
-  background: var(--surface); border-color: var(--bg);
-  box-shadow: 0 0 0 2px var(--bd2);
-}
-.ec {
-  background: var(--surface); border: 1px solid var(--bd); border-radius: var(--rl);
-  padding: 26px 28px; box-shadow: var(--sh); transition: all .2s;
-  border-left: 3px solid var(--bd);
-}
-.ec.current { border-left-color: var(--accent); }
-.ec:hover { box-shadow: var(--shm); border-color: var(--accent-mid); transform: translateY(-2px); }
-.ec.current:hover { border-left-color: var(--accent); }
-.ec-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
-.ec-title { font-size: 16px; font-weight: 700; color: var(--t1); letter-spacing: -.018em; }
-.ec-ten {
-  font-family: var(--mono); font-size: 11px; color: var(--accent-dk);
-  background: var(--accent-lt); border: 1px solid var(--bd);
-  padding: 4px 11px; border-radius: 20px; white-space: nowrap; font-weight: 500;
-}
-.ec-co { font-size: 12.5px; font-weight: 600; color: var(--accent-dk); margin-bottom: 16px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.ec-co .loc { font-weight: 400; color: var(--t3); font-size: 11.5px; display: flex; align-items: center; gap: 4px; }
-.ec-co .loc svg { color: var(--t4); }
-
-/* Progression badges */
-.ec-prog { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
-.ec-prog-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
-.ec-prog-badge {
-  font-family: var(--mono); font-size: 10px; padding: 2px 9px;
-  border-radius: 12px; border: 1px solid var(--bd); font-weight: 600; white-space: nowrap;
-}
-.ec-prog-badge.current { background: var(--accent-lt); color: var(--accent-dk); }
-.ec-prog-badge.past    { background: var(--surface2); color: var(--t2); }
-.ec-prog-date { color: var(--t3); font-size: 12px; }
-
-/* Impact bar */
-.ibar { display: flex; margin-bottom: 18px; border: 1px solid var(--bd); border-radius: 9px; overflow: hidden; flex-wrap: wrap; }
-.ic { flex: 1; min-width: 100px; padding: 11px 13px; border-right: 1px solid var(--bd); background: var(--accent-lt); }
-.ic:last-child { border-right: none; }
-.ic.rs { background: var(--rose-lt); }
-.ic.am { background: var(--amber-lt); }
-.ic.gn { background: var(--green-lt); }
-.in { font-size: 17px; font-weight: 800; color: var(--accent-dk); letter-spacing: -.02em; font-family: var(--mono); }
-.in.rs { color: var(--rose); }
-.in.am { color: var(--amber); }
-.in.gn { color: var(--green); }
-.il { font-size: 10px; color: var(--t3); font-weight: 500; margin-top: 3px; line-height: 1.4; }
-
-/* Bullets */
-.bullets { margin-bottom: 14px; }
-.bul { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
-.bul svg { color: var(--accent); flex-shrink: 0; margin-top: 4px; }
-.bul p { font-size: 13px; color: var(--t2); line-height: 1.72; }
-.bul p strong { color: var(--t1); font-weight: 600; }
-
-/* Sub-role label inside experience */
-.role-lbl {
-  font-family: var(--mono); font-size: 9.5px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .12em; color: var(--accent-dk);
-  margin-top: 18px; margin-bottom: 8px;
-}
-
-/* Architecture note */
-.anote {
-  margin-top: 14px; padding: 13px 16px;
-  background: linear-gradient(135deg, var(--accent-lt), var(--surface2));
-  border-left: 3px solid var(--accent); border-radius: 0 9px 9px 0;
-}
-.anote-lbl {
-  font-family: var(--mono); font-size: 9px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .12em; color: var(--accent-dk); margin-bottom: 5px;
-}
-.anote p { font-size: 12.5px; color: var(--t2); line-height: 1.68; }
-.anote p strong { color: var(--t1); font-weight: 600; }
-
-/* Stack tags */
-.stags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-.stag {
-  font-family: var(--mono); font-size: 10px; color: var(--accent-dk);
-  background: var(--accent-lt); border: 1px solid var(--bd);
-  padding: 3px 10px; border-radius: 5px; font-weight: 500;
-}
-
-/* ── PROJECTS ─────────────────────────────────────────── */
-#projects { background: var(--surface); border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd); }
-.proj-g { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
-.pc {
-  background: var(--bg); border: 1px solid var(--bd); border-radius: var(--rl);
-  padding: 24px 26px; display: flex; flex-direction: column; gap: 13px;
-  transition: all .25s; position: relative; overflow: hidden;
-}
-.pc::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--accent-mid));
-  transform: scaleX(0); transform-origin: left; transition: transform .3s;
-}
-.pc:hover::before { transform: scaleX(1); }
-.pc:hover { border-color: var(--accent-mid); box-shadow: var(--shm); transform: translateY(-3px); }
-.pc-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.pc-ico-wrap {
-  width: 36px; height: 36px; border-radius: 9px;
-  background: var(--accent-lt); border: 1px solid var(--bd);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--accent); flex-shrink: 0;
-}
-.pc-badge { font-family: var(--mono); font-size: 10px; color: var(--t3); background: var(--surface); border: 1px solid var(--bd); padding: 4px 10px; border-radius: 20px; font-weight: 500; }
-.pc-name { font-size: 14.5px; font-weight: 700; color: var(--t1); letter-spacing: -.012em; line-height: 1.35; }
-.pc-org { font-size: 11px; color: var(--accent-dk); font-weight: 600; margin-top: 2px; }
-.pb { border-radius: 8px; padding: 11px 13px; }
-.pb.pr { background: var(--rose-lt); border: 1px solid #f9d6cc; border-left: 3px solid var(--rose); }
-.pb.ou { background: var(--green-lt); border: 1px solid #c3ead7; border-left: 3px solid var(--green); }
-.pb-lbl { font-family: var(--mono); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px; }
-.pb-lbl.pr { color: var(--rose); }
-.pb-lbl.ou { color: var(--green); }
-.pb p { font-size: 12px; color: var(--t2); line-height: 1.65; }
-.pc-st { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
-.pt { font-family: var(--mono); font-size: 9.5px; color: var(--t2); background: var(--surface); border: 1px solid var(--bd); padding: 2px 9px; border-radius: 5px; }
-
-/* ── ADR ──────────────────────────────────────────────── */
-#adr { background: var(--bg); }
-.adr-intro { font-size: 14.5px; color: var(--t2); max-width: 680px; line-height: 1.75; margin-bottom: 40px; }
-.adr-list { display: flex; flex-direction: column; gap: 18px; }
-.adrc {
-  background: var(--surface); border: 1px solid var(--bd); border-radius: var(--rl);
-  padding: 28px 30px; box-shadow: var(--sh); transition: all .2s;
-}
-.adrc:hover { box-shadow: var(--shm); border-color: var(--accent-mid); transform: translateY(-2px); }
-.adr-meta { display: flex; align-items: center; gap: 9px; margin-bottom: 11px; flex-wrap: wrap; }
-.adr-n {
-  font-family: var(--mono); font-size: 10px; font-weight: 600;
-  color: var(--accent-dk); background: var(--accent-lt); border: 1px solid var(--bd);
-  padding: 3px 10px; border-radius: 5px;
-}
-.adr-s {
-  font-family: var(--mono); font-size: 10px; font-weight: 600;
-  color: var(--green); background: var(--green-lt); border: 1px solid #c3ead7;
-  padding: 3px 10px; border-radius: 5px;
-}
-.adr-co {
-  font-family: var(--mono); font-size: 10px; color: var(--t3);
-  background: var(--surface2); border: 1px solid var(--bd);
-  padding: 3px 10px; border-radius: 5px;
-}
-.adr-title { font-size: 16px; font-weight: 700; color: var(--t1); letter-spacing: -.018em; margin-bottom: 10px; line-height: 1.4; }
-.adr-ctx { font-size: 13px; color: var(--t2); line-height: 1.72; margin-bottom: 18px; }
-.adr-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
-.adr-col { border-radius: 9px; padding: 14px 15px; border: 1px solid var(--bd); }
-.adr-col.c { background: var(--amber-lt); border-color: #f5e0a8; }
-.adr-col.d { background: var(--accent-lt); border-color: var(--bd); }
-.adr-col.k { background: var(--green-lt); border-color: #c3ead7; }
-.adr-ct { font-family: var(--mono); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 9px; display: flex; align-items: center; gap: 6px; }
-.adr-ct svg { flex-shrink: 0; }
-.adr-ct.c { color: var(--amber); }
-.adr-ct.d { color: var(--accent-dk); }
-.adr-ct.k { color: var(--green); }
-.adr-col ul { display: flex; flex-direction: column; gap: 0; }
-.adr-col li { font-size: 11.5px; color: var(--t2); line-height: 1.6; padding: 4px 0 4px 13px; position: relative; }
-.adr-col li + li { border-top: 1px dashed rgba(17,24,39,.07); }
-.adr-col li::before { content: '·'; position: absolute; left: 4px; color: var(--t4); }
-
-/* ── WRITING ──────────────────────────────────────────── */
-#writing { background: var(--surface); border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd); }
-.wg { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
-.wc {
-  background: var(--bg); border: 1px solid var(--bd); border-radius: var(--rl);
-  padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; transition: all .2s;
-}
-.wc:hover { border-color: var(--accent-mid); box-shadow: var(--shm); transform: translateY(-3px); background: var(--surface); }
-.w-topic { font-family: var(--mono); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--accent-dk); }
-.w-title { font-size: 14px; font-weight: 700; color: var(--t1); line-height: 1.4; letter-spacing: -.008em; }
-.w-exc { font-size: 12px; color: var(--t2); line-height: 1.65; }
-.w-link { font-size: 11.5px; color: var(--accent-dk); font-weight: 600; display: flex; align-items: center; gap: 5px; margin-top: 4px; }
-.w-link svg { color: var(--accent-mid); }
-.w-footer { margin-top: 26px; text-align: center; }
-.w-footer a {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 13px; font-weight: 600; color: var(--accent-dk);
-  border: 1.5px solid var(--accent-mid); padding: 10px 22px;
-  border-radius: var(--r); transition: all .15s;
-}
-.w-footer a:hover { background: var(--accent-lt); transform: translateY(-1px); }
-
-/* ── CERTIFICATIONS ───────────────────────────────────── */
-#certifications { background: var(--bg); }
-.aws-g { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 18px; }
-.cc {
-  background: var(--surface); border: 1px solid var(--bd); border-radius: var(--rl);
-  padding: 20px 12px; display: flex; flex-direction: column; align-items: center;
-  text-align: center; gap: 10px; box-shadow: var(--sh); transition: all .25s;
-}
-.cc:hover { border-color: var(--accent-mid); box-shadow: var(--shm); transform: translateY(-3px); }
-.cc img { width: 72px; height: 72px; object-fit: contain; border-radius: 50%; }
-.cc-ico { font-size: 38px; }
-.cc-name { font-size: 12px; font-weight: 700; color: var(--t1); line-height: 1.32; letter-spacing: -.005em; }
-.cc-iss { font-size: 10px; color: var(--t3); }
-.cc-yr { font-family: var(--mono); font-size: 10px; color: var(--accent-dk); background: var(--accent-lt); border: 1px solid var(--bd); padding: 3px 10px; border-radius: 20px; font-weight: 500; }
-.oth-certs { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
-.edu-card {
-  background: var(--surface); border: 1px solid var(--bd); border-radius: var(--rl);
-  padding: 24px 26px; display: flex; gap: 18px; box-shadow: var(--sh);
-  margin-bottom: 12px; transition: all .2s; border-left: 3px solid var(--accent);
-}
-.edu-card:hover { box-shadow: var(--shm); transform: translateY(-2px); }
-.edu-ico { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
-.edu-deg { font-size: 15px; font-weight: 700; color: var(--t1); letter-spacing: -.012em; margin-bottom: 4px; }
-.edu-sch { font-size: 12.5px; font-weight: 600; color: var(--accent-dk); margin-bottom: 6px; }
-.edu-mt { font-size: 12px; color: var(--t2); line-height: 1.65; }
-.edu-gpa { display: inline-block; margin-top: 8px; font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-lt); border: 1px solid #c3ead7; padding: 3px 10px; border-radius: 5px; }
-
-/* ── TESTIMONIALS ─────────────────────────────────────── */
-#testimonials { background: var(--surface); border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd); }
-.tg { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-.tc {
-  background: linear-gradient(160deg, var(--surface2) 0%, var(--bg) 100%);
-  border: 1px solid var(--bd); border-radius: var(--rl);
-  padding: 24px 22px; display: flex; flex-direction: column; gap: 16px; transition: all .2s;
-}
-.tc:hover { border-color: var(--accent-mid); box-shadow: var(--shm); transform: translateY(-2px); }
-.tc-q { font-size: 13px; color: var(--t2); line-height: 1.78; font-style: italic; position: relative; padding-left: 20px; }
-.tc-q::before {
-  content: '"'; position: absolute; left: 0; top: -8px; font-size: 34px;
-  color: var(--accent-mid); font-style: normal; font-weight: 800; line-height: 1;
-}
-.tc-au { display: flex; align-items: center; gap: 12px; margin-top: auto; }
-.tc-av {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-lt), var(--surface2));
-  border: 1.5px solid var(--accent-mid); display: flex; align-items: center;
-  justify-content: center; font-size: 12px; font-weight: 700; color: var(--accent-dk); flex-shrink: 0;
-}
-.tc-name { font-size: 12.5px; font-weight: 700; color: var(--t1); }
-.tc-role { font-size: 10.5px; color: var(--t3); margin-top: 1px; }
-
-/* ── ACHIEVEMENTS ─────────────────────────────────────── */
-#achievements { background: var(--bg); }
-.ach-g { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.ag { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--rl); padding: 22px 24px; box-shadow: var(--sh); transition: all .2s; }
-.ag:hover { border-color: var(--accent-mid); box-shadow: var(--shm); transform: translateY(-2px); }
-.ag-t {
-  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
-  color: var(--accent-dk); font-family: var(--mono); margin-bottom: 14px;
-  padding-bottom: 10px; border-bottom: 1px solid var(--bd);
-  display: flex; align-items: center; gap: 7px;
-}
-.ag-t svg { color: var(--accent); }
-.ai { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px dashed var(--bd); }
-.ai:last-child { border-bottom: none; padding-bottom: 0; }
-.ai:first-of-type { padding-top: 0; }
-.ai-ico { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
-.ai p { font-size: 12px; color: var(--t2); line-height: 1.62; }
-.ai strong { color: var(--t1); font-weight: 600; }
-
-/* ── CONTACT ──────────────────────────────────────────── */
-#contact {
-  background: linear-gradient(165deg, #f7f8f6 0%, #e6f4f2 50%, #daeae7 100%);
-  border-top: 1px solid var(--bd); text-align: center; position: relative; overflow: hidden;
-}
-#contact::before {
-  content: ''; position: absolute; top: -150px; left: 50%; transform: translateX(-50%);
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(91,191,181,.12) 0%, transparent 70%);
-  pointer-events: none;
-}
-#contact .wrap { position: relative; z-index: 1; }
-.c-sub { font-size: 15px; color: var(--t2); max-width: 480px; margin: 0 auto 32px; line-height: 1.72; }
-.c-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
-.cl {
-  display: flex; align-items: center; gap: 8px;
-  background: var(--surface); border: 1.5px solid var(--bd);
-  padding: 11px 20px; border-radius: var(--r);
-  font-size: 13px; font-weight: 600; color: var(--t2);
-  box-shadow: var(--sh); transition: all .15s;
-}
-.cl svg { color: var(--accent-mid); }
-.cl:hover { border-color: var(--accent-mid); color: var(--accent-dk); background: var(--accent-lt); transform: translateY(-2px); box-shadow: var(--shm); }
-
-/* ── FOOTER ───────────────────────────────────────────── */
-footer { background: var(--surface); border-top: 1px solid var(--bd); padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; }
-.ft { font-size: 11px; color: var(--t3); font-family: var(--mono); letter-spacing: .02em; }
-
-/* ── LOADING STATE ────────────────────────────────────── */
-.partial-loading {
-  display: flex; align-items: center; justify-content: center;
-  padding: 48px; color: var(--t4); font-family: var(--mono);
-  font-size: 12px; letter-spacing: .06em;
-}
-
-/* ── ANIMATIONS ───────────────────────────────────────── */
-.fade { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
-.fade.shown { opacity: 1; transform: none; }
-
-/* ── RESPONSIVE ───────────────────────────────────────── */
-@media (max-width: 860px) {
-  nav { padding: 0 20px; }
-  .nav-links {
-    display: none; position: absolute; top: 60px; left: 0; right: 0;
-    background: var(--surface); border-bottom: 1px solid var(--bd);
-    padding: 12px 20px; flex-direction: column; gap: 4px; box-shadow: var(--shm);
-  }
-  .nav-links.open { display: flex; }
-  .ham { display: flex; }
-  .wrap { padding: 0 20px; }
-  section { padding: 64px 0; }
-  .hero-wrap { grid-template-columns: 1fr; padding: 52px 20px; gap: 28px; }
-  .h-photo-img, .h-photo-inner { width: 200px; height: 240px; }
-  .h-stats { grid-template-columns: repeat(2, 1fr); }
-  .pillars { grid-template-columns: 1fr; }
-  .about-g { grid-template-columns: 1fr; gap: 28px; }
-  .sk-grid { grid-template-columns: 1fr 1fr; }
-  .proj-g { grid-template-columns: 1fr; }
-  .adr-3 { grid-template-columns: 1fr; }
-  .wg { grid-template-columns: 1fr; }
-  .aws-g { grid-template-columns: repeat(2,1fr); }
-  .oth-certs { grid-template-columns: 1fr; }
-  .tg { grid-template-columns: 1fr; }
-  .ach-g { grid-template-columns: 1fr; }
-  footer { flex-direction: column; gap: 8px; text-align: center; padding: 16px 20px; }
-}
-@media (max-width: 500px) {
-  .sk-grid { grid-template-columns: 1fr; }
-  .a-chips { grid-template-columns: 1fr; }
-  .h-stats { grid-template-columns: 1fr 1fr; }
-}
-
-/* ── TYPOGRAPHY (Claude-style) ─────────────────────────────
-   Serif for reading text and headings, sans for UI chrome,
-   JetBrains Mono for labels. Free stand-ins for Anthropic's
-   licensed fonts: Source Serif 4 + Inter + JetBrains Mono.   */
-:root { --serif: 'Source Serif 4', ui-serif, Georgia, Cambria, 'Times New Roman', serif; }
-body { font-family: var(--serif); font-size: 16px; }
-h1, .stitle { font-family: var(--serif); font-weight: 500; letter-spacing: -.02em; }
-.pc-name, .ec-title, .adr-title, .p-title, .w-title, .edu-deg, .acard h4, .nav-brand {
-  font-family: var(--serif); font-weight: 600; letter-spacing: -.005em;
-}
-nav, .nav-links a, .btn, .achip, .cl, footer, .h-role, .hs-l, .il, .sk-n, .leg,
-.tc-name, .tc-role, .cc-name, .cc-iss, .ec-co, .pc-org, .ec-prog-date {
-  font-family: var(--sans);
-}
-
-/* Serif sizing: lock to the text optical size and give reading text ~1px more */
-body, p, li { font-optical-sizing: none; font-variation-settings: "opsz" 16; }
-.h-tagline { font-size: 15.5px; }
-.at p { font-size: 15px; }
-.p-desc, .bul p, .adr-ctx, .tc-q { font-size: 14px; }
-.pb p, .w-exc, .ai p, .edu-mt { font-size: 13px; }
-.acard p, .anote p { font-size: 13.5px; }
-.adr-col li { font-size: 12.5px; }
-
-/* ── 2026 REDESIGN: skim-first layout ─────────────────────
-   Rule: every block says its point in one line; detail sits
-   behind <details class="more">.                            */
-.ssub-short { font-size: 15px; color: var(--t2); margin: -8px 0 28px; max-width: 620px; }
-#work { background: var(--surface); }
-
-.feat-g { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-.fc {
-  background: var(--bg); border: 1px solid var(--bd); border-radius: var(--rl);
-  padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 10px;
-  transition: box-shadow .2s, border-color .2s;
-}
-.fc:hover { box-shadow: var(--shm); border-color: var(--accent-mid); }
-.fc-badge { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--accent-dk); text-transform: uppercase; letter-spacing: .08em; }
-.fc-name { font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; color: var(--t1); }
-.fc-metric { font-family: var(--sans); font-size: 13px; color: var(--t2); line-height: 1.5; }
-.fc-metric span { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--accent-dk); }
-.fc-line { font-size: 15px; color: var(--t1); line-height: 1.6; }
-
-details.more { border-top: 1px dashed var(--bd2); padding-top: 8px; }
-details.more summary {
-  cursor: pointer; list-style: none; font-family: var(--sans); font-size: 12.5px; font-weight: 600;
-  color: var(--accent-dk); display: inline-flex; align-items: center; gap: 6px; user-select: none;
-}
-details.more summary::-webkit-details-marker { display: none; }
-details.more summary::before { content: '▸'; transition: transform .15s; display: inline-block; }
-details.more[open] summary::before { transform: rotate(90deg); }
-details.more > p { font-size: 14px; color: var(--t2); line-height: 1.65; margin-top: 8px; }
-details.more > p strong { color: var(--t1); }
-details.more[open] { padding-bottom: 4px; }
-
-.rows-h { font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--t3); margin: 40px 0 10px; }
-.rows { list-style: none; border-top: 1px solid var(--bd); }
-.rows li {
-  display: grid; grid-template-columns: 230px 1fr auto; gap: 18px; align-items: baseline;
-  padding: 12px 0; border-bottom: 1px solid var(--bd);
-}
-.rows b { font-family: var(--serif); font-size: 15.5px; font-weight: 600; color: var(--t1); }
-.rows span { font-size: 14px; color: var(--t2); line-height: 1.55; }
-.rows span a { color: var(--accent-dk); font-weight: 600; }
-.rows i { font-style: normal; font-family: var(--mono); font-size: 10.5px; color: var(--t3); white-space: nowrap; }
-
-.adr-sum { font-size: 14.5px; color: var(--t1); line-height: 1.6; margin-bottom: 10px; }
-.adrc details.more > .adr-ctx { margin-top: 10px; }
-
-.ab-g { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
-.ab-p { font-size: 16px; color: var(--t1); line-height: 1.7; }
-.ab-off { font-size: 14px; color: var(--t3); margin-top: 18px; }
-.how { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
-.how li { font-size: 15px; color: var(--t2); line-height: 1.6; padding-left: 16px; border-left: 2px solid var(--accent-mid); }
-.how b { color: var(--t1); font-weight: 600; }
-.ab-side { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--rl); padding: 6px 20px; }
-.kv { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px dashed var(--bd); }
-.kv:last-child { border-bottom: 0; }
-.kv-k { font-family: var(--mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--t3); padding-top: 2px; }
-.kv-v { font-family: var(--sans); font-size: 13.5px; color: var(--t1); line-height: 1.55; }
-
-@media (max-width: 860px) {
-  .feat-g, .ab-g { grid-template-columns: 1fr; }
-  .rows li { grid-template-columns: 1fr; gap: 3px; }
-  .rows i { order: -1; }
-}
-.arr { font-family: var(--sans); color: var(--t3); font-weight: 400; }
-@media (max-width: 860px) {
-  .h-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .hs { min-width: 0; padding: 12px 10px; }
-  .hs-n { font-size: 18px; }
-  .hs-l { font-size: 10.5px; }
-  .h-photo { display: none; }
-}
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chamindu Rathnaweera · Staff Software Engineer · Backend, Infrastructure &amp; Data Platforms</title>
+<meta name="description" content="Staff Software Engineer in Amsterdam. Backend, infrastructure and data platforms: live migrations, large-scale pipelines, AWS. Case studies with architecture and decisions." />
+<meta property="og:title" content="Chamindu Rathnaweera · Staff Software Engineer · Backend, Infrastructure &amp; Data Platforms" />
+<meta property="og:description" content="Staff Software Engineer in Amsterdam. Backend, infrastructure and data platforms: live migrations, large-scale pipelines, AWS. Case studies with architecture and decisions." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/site.css" />
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="./">Chamindu<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#work">Work</a>
+      <a href="./#decisions">Decisions</a>
+      <a href="./#about">About</a>
+      <a href="./#contact">Contact</a>
+      <button class="theme" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        <span class="i-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+      </button>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
 
-<nav>
-  <div class="nav-brand">Chamindu<em>.</em></div>
-  <div class="nav-links" id="nl">
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#adr">Decisions</a>
-    <a href="#about">About</a>
-    <a href="#contact" class="nav-cta">Contact</a>
+<section class="intro">
+  <h1>Hey, I'm Chamindu.</h1>
+  <p class="lede">I'm a <strong>Staff Software Engineer</strong> in Amsterdam. I build and run <strong>backend, infrastructure and data platforms</strong>, and move them to new architectures without switching them off.</p>
+  <div class="chips">
+    <span class="pill t-mint">Staff Engineer at Fashion Cloud</span>
+    <span class="pill t-sky">Amsterdam</span>
+    <span class="pill t-lav">Work-authorised in the Netherlands</span>
   </div>
-  <div class="ham" onclick="document.getElementById('nl').classList.toggle('open')">
-    <span></span><span></span><span></span>
-  </div>
-</nav>
+  <ol class="timeline">
+    <li><b>2018</b>Started in R&amp;D at <em>WSO2</em>, working on API management.</li>
+    <li><b>2022</b>Built a regulated <em>trust-accounting platform</em> for Australian real estate.</li>
+    <li><b>2023</b>Technical lead for a <em>13-engineer data platform</em> team.</li>
+    <li><b>2024</b>Joined <em>Fashion Cloud</em>. Staff Engineer since 2026, owning the Brand Data domain.</li>
+  </ol>
+  <div class="nums t-mint"><div class="num"><b>50M</b><span>records migrated on a live system</span></div><div class="num"><b>80M+</b><span>records a month through my pipeline</span></div><div class="num"><b>450M</b><span>API requests a month in my domain</span></div></div>
+</section>
 
-<div id="hero">
-  <div class="hero-wrap">
-    <div>
-      <div class="h-pill">
-        <span class="h-pill-dot"></span>
-        Amsterdam, Netherlands
-      </div>
-      <h1>Chamindu<br /><span>Rathnaweera</span></h1>
-      <p class="h-role"><strong>Staff Software Engineer</strong> · Backend, Infrastructure &amp; Data Platforms · Fashion Cloud</p>
-      <p class="h-tagline">
-        I build and run the platforms that move product data at scale: pipelines, APIs and the AWS infrastructure under them.
-        Eight years across API management, FinTech and data platforms. I own a domain end to end, from design to production.
-      </p>
-      <div class="h-stats">
-        <div class="hs">
-          <div class="hs-n">50M</div>
-          <div class="hs-l">Records migrated on a live system</div>
-        </div>
-        <div class="hs">
-          <div class="hs-n">80M+</div>
-          <div class="hs-l">Records/month through my pipeline</div>
-        </div>
-        <div class="hs">
-          <div class="hs-n">450M</div>
-          <div class="hs-l">API requests/month in my domain</div>
-        </div>
-      </div>
-      <div class="h-ctas">
-        <a href="#work" class="btn btn-p">See selected work ↓</a>
-        <a href="#contact" class="btn btn-g">Get in touch →</a>
-      </div>
-      <div class="h-socs">
-        <a href="https://github.com/Chamindu36" target="_blank" class="soc" title="GitHub">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-          </svg>
-        </a>
-        <a href="https://linkedin.com/in/chamindu-udakara" target="_blank" class="soc" title="LinkedIn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-          </svg>
-        </a>
-        <a href="https://medium.com/@cudakara" target="_blank" class="soc" title="Medium">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z" />
-          </svg>
-        </a>
-        <a href="mailto:cudakara@gmail.com" class="soc" title="Email">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-            <polyline points="22,6 12,13 2,6" />
-          </svg>
-        </a>
-      </div>
-    </div>
-    <!-- Profile photo -->
-    <div class="h-photo fade">
-      <img
-        src="photos/profile.jpg"
-        alt="Chamindu Rathnaweera"
-        class="h-photo-img"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-      />
-      <div class="h-photo-inner" style="display:none">
-        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-          <circle cx="12" cy="7" r="4" />
-        </svg>
-      </div>
-    </div>
-  </div>
+<h2 class="h-sec" id="work">Case studies <small>2026 at Fashion Cloud</small></h2>
+<ul class="work-list"><li><a class="work-item" href="work/live-migration/">
+    <span class="yr">2024–26</span>
+    <h3>Retiring a legacy pipeline without stopping it</h3>
+    <p>Moved 635 brands and ~50M records onto a new orchestrated pipeline while retailers kept receiving data. No big-bang cutover.</p>
+    <span class="tags"><span class="pill t-mint">Migration</span><span class="pill t-mint">Data platform</span><span class="pill t-mint">Technical lead</span></span>
+    <span class="go" aria-hidden="true">→</span>
+  </a></li><li><a class="work-item" href="work/product-data-service/">
+    <span class="yr">2026</span>
+    <h3>One source of truth for product data</h3>
+    <p>Replaced per-team copies of product data, and a 7-hour stale full sync, with one event-driven service that every domain reads from.</p>
+    <span class="tags"><span class="pill t-sky">Architecture</span><span class="pill t-sky">Event-driven</span><span class="pill t-sky">Architect & owner</span></span>
+    <span class="go" aria-hidden="true">→</span>
+  </a></li><li><a class="work-item" href="work/content-api/">
+    <span class="yr">2026</span>
+    <h3>Re-platforming a 450M request/month API</h3>
+    <p>Designed the next version of the retailer-facing content API and the marketing materials service, running next to the old ones so no client breaks.</p>
+    <span class="tags"><span class="pill t-butter">API design</span><span class="pill t-butter">Strangler pattern</span><span class="pill t-butter">Technical lead</span></span>
+    <span class="go" aria-hidden="true">→</span>
+  </a></li><li><a class="work-item" href="work/image-engine-cost/">
+    <span class="yr">2026</span>
+    <h3>Replacing a paid image service, and closing the cost leaks</h3>
+    <p>Built an in-house image engine with 0% failures against the vendor’s 23.6% at 59% lower cost, then went after the rest of the domain’s cloud bill.</p>
+    <span class="tags"><span class="pill t-peach">Cost</span><span class="pill t-peach">Performance</span><span class="pill t-peach">Design & build lead</span></span>
+    <span class="go" aria-hidden="true">→</span>
+  </a></li><li><a class="work-item" href="work/llm-support-agent/">
+    <span class="yr">2026</span>
+    <h3>An LLM support platform that can’t break production</h3>
+    <p>A tool-calling agent that answers pipeline support questions without hand-written queries, read-only by design: the model calls typed tools and never writes a query.</p>
+    <span class="tags"><span class="pill t-rose">AI agents</span><span class="pill t-rose">Platform</span><span class="pill t-rose">Designer & builder</span></span>
+    <span class="go" aria-hidden="true">→</span>
+  </a></li><li><a class="work-item" href="work/ai-code-review/">
+    <span class="yr">2026</span>
+    <h3>AI-assisted code review across engineering</h3>
+    <p>AI was producing pull requests faster than people could review them. I set up how the whole engineering org reviews with AI, and how we measure whether it helps.</p>
+    <span class="tags"><span class="pill t-lav">Org change</span><span class="pill t-lav">Developer productivity</span><span class="pill t-lav">Owner</span></span>
+    <span class="go" aria-hidden="true">→</span>
+  </a></li></ul>
+
+<h2 class="h-sec">Earlier <small>2022 – 2024</small></h2>
+<ul class="work-list"><li><a class="work-item" href="work/trust-accounting/">
+    <span class="yr">2022–23</span>
+    <h3>A regulated trust-accounting platform, migrated agency by agency</h3>
+    <p>Built a double-entry trust-accounting platform for $2M/month in regulated funds, and moved live agencies onto it without a single disruption.</p>
+    <span class="tags"><span class="pill t-butter">FinTech</span><span class="pill t-butter">Migration</span><span class="pill t-butter">Team lead</span></span>
+    <span class="go" aria-hidden="true">→</span>
+  </a></li><li><a class="work-item" href="work/data-lake/">
+    <span class="yr">2023–24</span>
+    <h3>One data lake instead of point-to-point integrations</h3>
+    <p>Led 13 engineers building a data lake that unified six SaaS platforms for a UK conveyancing firm. BI reports went from hours to minutes.</p>
+    <span class="tags"><span class="pill t-sky">Data platform</span><span class="pill t-sky">AWS</span><span class="pill t-sky">Technical lead</span></span>
+    <span class="go" aria-hidden="true">→</span>
+  </a></li></ul>
+
+<h2 class="h-sec">Also shipped in 2026</h2>
+<ul class="mini-list">
+  <li><span class="yr">2026</span><span><strong>AI product enrichment.</strong> Idempotent enrichment runs with per-brand rollout; cut the payload sent to the AI vendor by 95–97%.</span></li>
+  <li><span class="yr">2026</span><span><strong>AI image detection.</strong> Provenance flags on every product image, for EU AI-transparency rules.</span></li>
+  <li><span class="yr">2026</span><span><strong>Architecture fitness functions.</strong> Dependency rules enforced in CI, with a ratchet: existing violations baselined, new ones blocked.</span></li>
+</ul>
+
+<h2 class="h-sec" id="decisions">Decisions I'd make again</h2>
+<ol class="dec-list t-lav">
+  <li><strong>Orchestrate, don't choreograph.</strong><span>One orchestrator that knows every run beats a chain of services reacting to events. </span><a href="work/live-migration/#decisions">Live migration →</a></li>
+  <li><strong>Run old and new side by side, with a switch per customer.</strong><span>Parity checks before go-live, and a way back that is one switch. </span><a href="work/live-migration/#decisions">Live migration →</a></li>
+  <li><strong>Do the hardest customers first, by hand.</strong><span>Then turn the boring path into a tool, and only then automate it. </span><a href="work/live-migration/#decisions">Live migration →</a></li>
+  <li><strong>Let an LLM call tools, never write queries.</strong><span>Read-only by construction, not by prompt. </span><a href="work/llm-support-agent/#decisions">Support agent →</a></li>
+  <li><strong>Build the replacement next to the old API.</strong><span>Existing clients see no change; new clients move when it pays off for them. </span><a href="work/content-api/#decisions">Content API →</a></li>
+</ol>
+
+<h2 class="h-sec">Kind words</h2>
+<div class="quotes">
+  <blockquote class="quote"><p>“The expectations set for Chamindu and his team were huge, however through several cycles of design, development and testing they were able to deliver the most faultless software project I have ever been involved with.”</p><footer><b>Paul Nees</b> · Finance · Property · Technology</footer></blockquote>
+  <blockquote class="quote"><p>“When Chamindu is responsible for any activity he gives it his wholehearted attention and energy.”</p><footer><b>Dr. Dilini Thushara Kulawansa</b> · Academic · Researcher</footer></blockquote>
 </div>
 
-<section id="work">
-  <div class="wrap">
-    <div class="s-eyebrow">
-      <div class="s-icon">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-      </div>
-      <span class="slabel">selected work · 2026</span>
-    </div>
-    <h2 class="stitle">What I've Shipped</h2>
-    <div class="div"></div>
-    <p class="ssub-short">Four case studies. Each one reads in about 30 seconds; open it for how it worked.</p>
+<h2 class="h-sec" id="about">About</h2>
+<div class="about">
+  <p>I started in R&amp;D at WSO2 on API management, moved into regulated FinTech, then data platforms. The common thread is <strong>systems other people depend on, changed while they keep running</strong>. I write decisions down, I treat cost as a design input, and I'd rather ship a boring migration than an exciting outage.</p>
+  <p>Outside work: calisthenics (still chasing the front lever) and anime.</p>
+  <dl class="kv">
+    <div><dt>Stack</dt><dd>TypeScript · Node.js · Python · Go · Java</dd></div>
+    <div><dt>Data</dt><dd>Dagster · batch and event-driven pipelines · MongoDB · PostgreSQL</dd></div>
+    <div><dt>Cloud</dt><dd>AWS (ECS, Lambda, Kinesis, S3, SQS) · Terraform · CI/CD · Datadog</dd></div>
+    <div><dt>AI</dt><dd>Tool-calling agents · Bedrock · MCP · AI-assisted delivery</dd></div>
+    <div><dt>Certified</dt><dd>AWS Solutions Architect Professional, plus three more AWS · WSO2 API Manager</dd></div>
+    <div><dt>Education</dt><dd>BSc (Hons) IT, University of Moratuwa · 2nd highest GPA in faculty</dd></div>
+  </dl>
+</div>
 
-    <div class="feat-g">
+<h2 class="h-sec">Writing</h2>
+<ul class="mini-list">
+  <li><span class="yr">Medium</span><span><a href="https://medium.com/@cudakara">Code and component structure in practice</a></span></li>
+  <li><span class="yr">Medium</span><span><a href="https://medium.com/@cudakara/solace-broker-integration-with-wso2-api-manager-4f72410c5cba">Solace broker integration with WSO2 API Manager</a></span></li>
+  <li><span class="yr">Medium</span><span><a href="https://medium.com/@cudakara/wonder-how-far-the-wso2-api-manager-can-go-with-okta-d12e2e4881d4">How far can WSO2 API Manager go with Okta?</a></span></li>
+</ul>
 
-      <article class="fc fade">
-        <div class="fc-badge">Delivered · Led from POC</div>
-        <h3 class="fc-name">Retired a legacy pipeline without stopping it</h3>
-        <div class="fc-metric"><span>50M</span> records · <span>635</span> brands · <span>7 wks</span> vs a 3.5-month estimate</div>
-        <p class="fc-line">Moved every brand onto a new orchestrated pipeline while retailers kept receiving data. No big-bang cutover.</p>
-        <details class="more"><summary>How it worked</summary>
-          <p><strong>Problem.</strong> The legacy ETL was the company's source of product data, but it couldn't carry new data models and had become an operational and cost liability. Live retailers depended on it, so a rewrite-and-switch was not an option.</p>
-          <p><strong>Approach.</strong> Per-brand cutover switches, GTIN back-fills and data-parity gates before every release. The largest brand group was ~7.8M SKUs.</p>
-          <p><strong>Result.</strong> The new pipeline now handles 80M+ records a month; the legacy path is retired and its last parts are in phased removal.</p>
-        </details>
-        <div class="pc-st"><span class="pt">Dagster</span><span class="pt">Node.js / TS</span><span class="pt">AWS ECS</span><span class="pt">MongoDB</span><span class="pt">Terraform</span></div>
-      </article>
+<h2 class="h-sec" id="contact">Contact</h2>
+<p class="about"><span style="color:var(--muted)">Open to conversations about backend, platform and data architecture.</span></p>
+<div class="contact">
+  <a class="btn primary" href="mailto:cudakara@gmail.com">Email me</a>
+  <a class="btn" href="https://www.linkedin.com/in/chamindu-udakara/">LinkedIn</a>
+  <a class="btn" href="https://github.com/Chamindu36">GitHub</a>
+  <a class="btn" href="https://medium.com/@cudakara">Medium</a>
+</div>
 
-      <article class="fc fade">
-        <div class="fc-badge">Phase 1 live · Architect &amp; owner</div>
-        <h3 class="fc-name">One source of truth for product data</h3>
-        <div class="fc-metric"><span>~7h</span> end-to-end freshness vs a <span>24h</span> customer commitment</div>
-        <p class="fc-line">Replaced per-team copies of product data, and a 7-hour stale full-sync, with one event-driven service.</p>
-        <details class="more"><summary>How it worked</summary>
-          <p><strong>Problem.</strong> Each domain kept its own copy and derived style, colour and size variants its own way, so one product looked different on different surfaces.</p>
-          <p><strong>Approach.</strong> Three event streams (style, colour, size), a REST API, a consumer SDK on npm, a replay service with per-consumer authorization, an event catalog and SLOs. Presented to leadership and the engineering-wide architecture forum.</p>
-          <p><strong>Result.</strong> First production consumer live, load-tested at 2K GTINs per request.</p>
-        </details>
-        <div class="pc-st"><span class="pt">Kinesis</span><span class="pt">ECS Fargate</span><span class="pt">TypeScript</span><span class="pt">Data contracts</span><span class="pt">SLOs</span></div>
-      </article>
-
-      <article class="fc fade">
-        <div class="fc-badge">Phase 1 delivered · Design &amp; build lead</div>
-        <h3 class="fc-name">Replaced a paid image service in-house</h3>
-        <div class="fc-metric"><span>0</span> failures vs <span>23.6%</span> · <span>59%</span> lower cost · 745K images</div>
-        <p class="fc-line">Built our own image engine, proved it on 2.24 TB of production images, then removed the vendor from the pipeline.</p>
-        <details class="more"><summary>How it worked</summary>
-          <p><strong>Problem.</strong> The vendor needed 8 HTTPS calls per image through the NAT gateway, was the largest NAT cost in image processing, and failed on a meaningful share of images.</p>
-          <p><strong>Approach.</strong> A Sharp-based engine as a reusable package, validated side by side against the vendor on real production images.</p>
-          <p><strong>Result.</strong> Vendor removed from the pipeline; remaining phases planned with three other teams so the subscription can be cancelled.</p>
-        </details>
-        <div class="pc-st"><span class="pt">Sharp</span><span class="pt">Node.js</span><span class="pt">ECS</span><span class="pt">S3</span><span class="pt">Cost analysis</span></div>
-      </article>
-
-      <article class="fc fade">
-        <div class="fc-badge">Company-wide · Owner</div>
-        <h3 class="fc-name">AI-assisted code review across engineering</h3>
-        <div class="fc-metric"><span>3</span> pilot teams · merge-gating · <span>1.2h</span> median to first human review</div>
-        <p class="fc-line">AI was producing PRs faster than people could review them. I set up how the whole org reviews, and how we measure it.</p>
-        <details class="more"><summary>How it worked</summary>
-          <p><strong>Problem.</strong> Review quality varied by team and nobody could tell whether AI review actually helped.</p>
-          <p><strong>Approach.</strong> Wrote the operating model, a repo setup guide and a reusable metrics skill; ran pilots with three product teams; led the vendor evaluation when pricing changed.</p>
-          <p><strong>Result.</strong> AI review now gates merges on pilot repos; a security scan of the two main domain repos found no High or Critical issues.</p>
-        </details>
-        <div class="pc-st"><span class="pt">AI code review</span><span class="pt">GitHub Actions</span><span class="pt">Metrics</span><span class="pt">Org change</span></div>
-      </article>
-
-    </div>
-
-    <div class="rows-h">Also in 2026</div>
-    <ul class="rows fade">
-      <li><b>Content API re-platform</b><span>New design for an API serving ~450M requests/month: batch lookups of up to 2,000 GTINs, CDN media and per-retailer usage metering, running alongside v2.</span><i>In delivery</i></li>
-      <li><b>LLM support agent</b><span>Read-only by construction: 20 typed tools instead of model-written queries, on Bedrock and AgentCore behind MCP. Used by the data-integration team.</span><i>In production</i></li>
-      <li><b>AI product enrichment</b><span>Idempotent enrichment runs with per-brand rollout; cut the payload sent to the AI vendor by 95–97%.</span><i>Delivered</i></li>
-      <li><b>Cloud cost</b><span>Traced a recurring NAT Gateway leak and shipped the fix the same day; removed 393K stale documents and 92K orphaned images.</span><i>Ongoing</i></li>
-      <li><b>Marketing materials service</b><span>Shared auth package now used by two services; closed a cross-brand upload gap.</span><i>In delivery</i></li>
-      <li><b>AI image detection</b><span>Provenance flags on every product image for EU AI-transparency rules.</span><i>Delivered</i></li>
-    </ul>
-
-    <div class="rows-h">Earlier</div>
-    <ul class="rows fade">
-      <li><b>Product data pipeline rewrite</b><span>POC to production: 80M+ records/month from 600+ brands; the largest feed went from 2 days to under 3 hours.</span><i>2024–25</i></li>
-      <li><b>Data lake for a UK conveyancing firm</b><span>Led 13 engineers; unified six SaaS platforms, BI reports from hours to minutes.</span><i>2023–24</i></li>
-      <li><b>Trust accounting platform</b><span>Built from scratch for $2M/month in regulated funds; 50% less manual reconciliation; contributed to the company's acquisition.</span><i>2022–23</i></li>
-      <li><b>Event-API governance in WSO2 API Manager</b><span>Shipped the Solace broker integration in API Manager 4.1.0. <a href="https://medium.com/@cudakara/solace-broker-integration-with-wso2-api-manager-4f72410c5cba" target="_blank">Article ↗</a></span><i>2021</i></li>
-    </ul>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <span>© 2026 Chamindu Rathnaweera · Amsterdam</span>
+    <span class="foot-links"><a href="https://www.linkedin.com/in/chamindu-udakara/">LinkedIn</a><a href="https://github.com/Chamindu36">GitHub</a><a href="https://medium.com/@cudakara">Medium</a></span>
   </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <div class="s-eyebrow">
-      <div class="s-icon">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-      </div>
-      <span class="slabel">career</span>
-    </div>
-    <h2 class="stitle">Experience</h2>
-    <div class="div"></div>
-    <div class="tl">
-
-      <div class="ti fade">
-        <div class="td"></div>
-        <div class="ec current">
-          <div class="ec-top">
-            <div class="ec-title">Staff Software Engineer</div>
-            <div class="ec-ten">Jun 2024 – Present</div>
-          </div>
-          <div class="ec-co">Fashion Cloud &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Amsterdam</span></div>
-          <div class="ec-prog">
-            <div class="ec-prog-row"><span class="ec-prog-badge current">Staff</span><span class="ec-prog-date">Jan 2026 –</span></div>
-            <div class="ec-prog-row"><span class="ec-prog-badge past">Senior II</span><span class="ec-prog-date">Jul 2025</span></div>
-            <div class="ec-prog-row"><span class="ec-prog-badge past">Senior I</span><span class="ec-prog-date">Jun 2024</span></div>
-          </div>
-          <div class="bullets">
-            <div class="bul"><p>Own the <strong>Brand Data domain</strong>: the product data pipeline, the product data service and the retailer-facing Content API.</p></div>
-            <div class="bul"><p>Led the <strong>live retirement of the legacy pipeline</strong>: 50M records and 635 brands moved with no big-bang cutover.</p></div>
-            <div class="bul"><p>Built the new pipeline <strong>from POC to production</strong>: 80M+ records/month; largest feed from 2 days to under 3 hours.</p></div>
-            <div class="bul"><p>Set up the domain's <strong>ADR process, architecture retrospectives and CI fitness functions</strong>; led the company-wide AI code review initiative.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="ti fade">
-        <div class="td past"></div>
-        <div class="ec">
-          <div class="ec-top">
-            <div class="ec-title">Technical Lead</div>
-            <div class="ec-ten">Aug 2023 – May 2024</div>
-          </div>
-          <div class="ec-co">Allion Technologies &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Remote</span></div>
-          <div class="bullets">
-            <div class="bul"><p>Led <strong>13 engineers</strong> (software, data, QA, DevOps) building a data lake for a UK conveyancing firm, unifying six SaaS platforms.</p></div>
-            <div class="bul"><p>Moved an on-prem warehouse to <strong>AWS with incremental ETL</strong>; BI reports from hours to minutes.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="ti fade">
-        <div class="td past"></div>
-        <div class="ec">
-          <div class="ec-top">
-            <div class="ec-title">Associate Technical Lead <span class="arr">→</span> Senior Software Engineer</div>
-            <div class="ec-ten">Mar 2022 – Jul 2023</div>
-          </div>
-          <div class="ec-co">Different Technologies &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Remote · Australian FinTech</span></div>
-          <div class="bullets">
-            <div class="bul"><p>Built a <strong>trust accounting platform</strong> from scratch: $2M/month in regulated funds, 200K+ transactions/month, 50% less manual reconciliation.</p></div>
-            <div class="bul"><p>Led <strong>8 developers and 3 QA</strong>; the platform contributed to the company's acquisition.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="ti fade">
-        <div class="td past"></div>
-        <div class="ec">
-          <div class="ec-top">
-            <div class="ec-title">Trainee <span class="arr">→</span> Software Engineer <span class="arr">→</span> Senior Software Engineer (R&amp;D)</div>
-            <div class="ec-ten">2018–19 (trainee) · 2020 – 2022</div>
-          </div>
-          <div class="ec-co">WSO2 &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Colombo</span></div>
-          <div class="bullets">
-            <div class="bul"><p>Shipped <strong>event-API governance</strong> (Solace broker integration) in API Manager 4.1.0 and restructured the API Controller CLI for CI/CD.</p></div>
-            <div class="bul"><p>Rockstar Award for technical writing on AsyncAPI and API governance.</p></div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="adr">
-  <div class="wrap">
-    <div class="s-eyebrow">
-      <div class="s-icon">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-      </div>
-      <span class="slabel">architectural thinking</span>
-    </div>
-    <h2 class="stitle">Architecture Decision Records</h2>
-    <div class="div"></div>
-    <p class="adr-intro">Four real decisions, written generically. Each card states the decision in one line; open it for the constraints, options and trade-offs.</p>
-    <div class="adr-list">
-
-      <div class="adrc fade">
-        <div class="adr-meta">
-          <span class="adr-n">ADR-001</span>
-          <span class="adr-s">✓ Accepted</span>
-          <span class="adr-co">Fashion Cloud</span>
-        </div>
-        <div class="adr-title">Orchestration over Choreography for the New Product Data Pipeline at Fashion Cloud</div>
-        <p class="adr-sum">Decision: a Dagster asset graph owns orchestration, so every brand's run is visible and a retry touches only the failed step.</p>
-        <details class="more"><summary>Context, options &amp; trade-offs</summary>
-        <p class="adr-ctx">As the pipeline grew to handle dozens of brand integrations, the choreography model — where each service reacts to events and triggers the next step — became impossible to reason about. Failures were silent: a missing event meant a brand's data simply stopped flowing with no visibility. Debugging required tracing event chains across multiple services and CloudWatch log groups. The team couldn't confidently answer "has this brand's data been fully processed today?" without manual log inspection. We needed a model where the full execution plan was visible, failure points were explicit, and retries were surgical.</p>
-        <div class="adr-3">
-          <div class="adr-col c">
-            <div class="adr-ct c">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              Options Considered
-            </div>
-            <ul><li>Choreography via SQS/SNS event chains</li><li>AWS Step Functions (managed state machine)</li><li>Apache Airflow (Python, heavy ops overhead)</li><li>Dagster (code-first, asset-oriented model)</li></ul>
-          </div>
-          <div class="adr-col d">
-            <div class="adr-ct d">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              Decision
-            </div>
-            <ul><li>Orchestration via Dagster asset graph</li><li>Execution logic decoupled into Lambda workers</li><li>Dagster owns DAG scheduling, not business logic</li><li>Sensors for event-driven brand triggers</li><li>Datadog SLOs on asset materialisation</li></ul>
-          </div>
-          <div class="adr-col k">
-            <div class="adr-ct k">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              Consequences
-            </div>
-            <ul><li>✅ Full pipeline visibility — every step explicit</li><li>✅ Retries scoped to failed asset only</li><li>✅ "Has brand X processed?" answerable in seconds</li><li>✅ Unit-testable pipeline logic, no infra mocking</li><li>✅ Diagnosis: hours of log grep → minutes of graph</li><li>⚠️ Dagster learning curve for the team</li><li>⚠️ Orchestrator becomes a dependency to operate</li></ul>
-          </div>
-        </div>
-        </details>
-      </div>
-
-      <div class="adrc fade">
-        <div class="adr-meta">
-          <span class="adr-n">ADR-002</span>
-          <span class="adr-s">✓ Accepted</span>
-          <span class="adr-co">Fashion Cloud</span>
-        </div>
-        <div class="adr-title">Decouple Execution from Orchestration — Lambda Workers over Dagster-native Execution</div>
-        <p class="adr-sum">Decision: Dagster decides what runs and when; Lambda workers do the work, so logic deploys and scales on its own.</p>
-        <details class="more"><summary>Context, options &amp; trade-offs</summary>
-        <p class="adr-ctx">An early design had all pipeline business logic running inside Dagster ops directly. This created tight coupling: scaling execution meant scaling Dagster infrastructure, cold start times were unpredictable, and deploying logic changes required full pipeline redeployment. As processing complexity grew — image resizing, transformation rules, GTIN reconciliation — the cost of running all this inside the orchestrator became unsustainable. The question was where to draw the boundary between orchestration (what runs, in what order) and execution (how it runs).</p>
-        <div class="adr-3">
-          <div class="adr-col c">
-            <div class="adr-ct c">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              Options Considered
-            </div>
-            <ul><li>All logic inside Dagster ops (current state)</li><li>ECS task-per-step (heavy, slow cold start)</li><li>AWS Lambda workers per processing unit</li><li>Hybrid: Dagster for DAG + Lambda for logic</li></ul>
-          </div>
-          <div class="adr-col d">
-            <div class="adr-ct d">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              Decision
-            </div>
-            <ul><li>Dagster as orchestrator only — no business logic</li><li>Lambda workers own custom processing logic</li><li>Independent deploy cadence per worker</li><li>Per-brand parallelism via Lambda concurrency</li><li>Cost proportional to actual execution</li></ul>
-          </div>
-          <div class="adr-col k">
-            <div class="adr-ct k">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              Consequences
-            </div>
-            <ul><li>✅ Independent scaling per processing step</li><li>✅ Logic changes deploy without pipeline restart</li><li>✅ Pay-per-execution — no idle compute</li><li>✅ Serverless — zero server management</li><li>⚠️ Lambda cold starts on infrequent brands</li><li>⚠️ Distributed tracing spans orchestrator + workers</li></ul>
-          </div>
-        </div>
-        </details>
-      </div>
-
-      <div class="adrc fade">
-        <div class="adr-meta">
-          <span class="adr-n">ADR-003</span>
-          <span class="adr-s">✓ Accepted</span>
-          <span class="adr-co">Different Technologies</span>
-        </div>
-        <div class="adr-title">Phased Agency-by-Agency Migration Strategy for Live Double-Entry Trust Accounting System</div>
-        <p class="adr-sum">Decision: migrate one agency at a time behind balance-validation gates, never one cutover of live trust funds.</p>
-        <details class="more"><summary>Context, options &amp; trade-offs</summary>
-        <p class="adr-ctx">At Different Technologies (Australian real estate FinTech), the legacy property management platform used a single-entry accounting model with no audit trail integrity. The new system was a purpose-built double-entry trust accounting platform — every transaction balanced, every fund movement recorded, full Australian trust-accounting compliance. The challenge was migrating live agencies with $2M/month in active trust funds, without disrupting running financial operations or risking data integrity. A single big-bang cutover was not viable: one corrupted balance meant regulatory exposure and real financial loss for clients. The question was how to migrate safely across multiple agencies, each with years of historical transaction data and ongoing daily activity.</p>
-        <div class="adr-3">
-          <div class="adr-col c">
-            <div class="adr-ct c">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              Options Considered
-            </div>
-            <ul><li>Big-bang cutover for all agencies at once</li><li>Parallel-run both systems indefinitely</li><li>Agency-by-agency phased migration within maintenance windows</li><li>Shadow-write only (no authority transfer)</li></ul>
-          </div>
-          <div class="adr-col d">
-            <div class="adr-ct d">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              Decision
-            </div>
-            <ul><li>Agency-by-agency cutover within maintenance windows</li><li>Dual-write period per agency: writes to both systems</li><li>Balance reconciliation gates before authority transfer</li><li>Rollback path held open until validation passes</li><li>Historical data migrated and verified before go-live</li></ul>
-          </div>
-          <div class="adr-col k">
-            <div class="adr-ct k">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              Consequences
-            </div>
-            <ul><li>✅ Zero production disruption across all agencies</li><li>✅ Data integrity maintained — balances reconciled</li><li>✅ Rollback available throughout — no irreversible steps</li><li>✅ Each agency migration de-risked independently</li><li>✅ Platform scale contributed to company acquisition</li><li>⚠️ Extended migration timeline across agencies</li><li>⚠️ Dual-write coordination complexity per window</li></ul>
-          </div>
-        </div>
-        </details>
-      </div>
-
-      <div class="adrc fade">
-        <div class="adr-meta">
-          <span class="adr-n">ADR-004</span>
-          <span class="adr-s">✓ Accepted</span>
-          <span class="adr-co">Allion Technologies</span>
-        </div>
-        <div class="adr-title">Centralised Data Lake over Point-to-Point Integrations for Multi-Platform BI</div>
-        <p class="adr-sum">Decision: one data lake as the integration layer, turning N×M point-to-point integrations into N+M.</p>
-        <details class="more"><summary>Context, options &amp; trade-offs</summary>
-        <p class="adr-ctx">A client operating across six SaaS platforms (helpdesk, case management, telephony, workforce tracking, identity and HR) needed consolidated business intelligence. The naive approach — per-report API queries against each system — was already breaking at two platforms and would have created an N×M maintenance problem at six. Each source had its own rate limits, authentication model, and schema change cadence. The architecture decision was about where to absorb that complexity — in every report, or in a single integration layer.</p>
-        <div class="adr-3">
-          <div class="adr-col c">
-            <div class="adr-ct c">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              Options Considered
-            </div>
-            <ul><li>Per-report API integration (bespoke)</li><li>Platform webhooks → individual databases</li><li>Centralised ETL → unified data lake</li><li>Third-party iPaaS (Zapier / MuleSoft)</li></ul>
-          </div>
-          <div class="adr-col d">
-            <div class="adr-ct d">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              Decision
-            </div>
-            <ul><li>Centralised ETL per source into unified lake</li><li>Normalised schema layer for BI queries</li><li>Incremental sync + full-refresh fallback</li><li>Source-agnostic query interface</li></ul>
-          </div>
-          <div class="adr-col k">
-            <div class="adr-ct k">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              Consequences
-            </div>
-            <ul><li>✅ New BI reports = queries, not integrations</li><li>✅ N×M complexity reduced to N+M</li><li>✅ BI report generation: hours → minutes</li><li>✅ Historical data preserved and queryable</li><li>✅ New source systems: zero reporting layer changes</li><li>⚠️ Higher upfront engineering investment</li><li>⚠️ ETL maintenance per source system change</li></ul>
-          </div>
-        </div>
-        </details>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap">
-    <div class="s-eyebrow">
-      <div class="s-icon">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </div>
-      <span class="slabel">about</span>
-    </div>
-    <h2 class="stitle">How I Work</h2>
-    <div class="div"></div>
-
-    <div class="ab-g fade">
-      <div>
-        <p class="ab-p">I started in R&amp;D at WSO2 on API management, moved into regulated FinTech, then data platforms. Now I own a data domain in Amsterdam. The common thread: systems other people depend on, changed while they keep running.</p>
-        <ul class="how">
-          <li><b>No big-bang rewrites.</b> New systems run beside the ones they replace, with parity checks and a rollback path.</li>
-          <li><b>Decisions are written down.</b> Every major change ships with an ADR and a measured outcome.</li>
-          <li><b>Cost is a design input.</b> I track what each system costs and fix leaks the day I find them.</li>
-        </ul>
-        <p class="ab-p ab-off">Outside work: calisthenics (still chasing the front lever) and anime.</p>
-      </div>
-
-      <div class="ab-side">
-        <div class="kv"><div class="kv-k">Stack</div><div class="kv-v">TypeScript · Node.js · Python · Go · Java</div></div>
-        <div class="kv"><div class="kv-k">Data</div><div class="kv-v">Dagster · ETL / event-driven pipelines · MongoDB · PostgreSQL</div></div>
-        <div class="kv"><div class="kv-k">Cloud</div><div class="kv-v">AWS (ECS, Lambda, Kinesis, S3, SQS) · Terraform · CI/CD · Datadog</div></div>
-        <div class="kv"><div class="kv-k">APIs</div><div class="kv-v">REST · GraphQL · AsyncAPI · API management</div></div>
-        <div class="kv"><div class="kv-k">AI</div><div class="kv-v">Tool-calling agents · Bedrock · MCP · AI-assisted SDLC</div></div>
-        <div class="kv"><div class="kv-k">Certified</div><div class="kv-v">AWS Solutions Architect Professional + 3 more AWS · WSO2 API Manager</div></div>
-        <div class="kv"><div class="kv-k">Education</div><div class="kv-v">BSc (Hons) IT, University of Moratuwa · 2nd highest GPA in faculty</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="testimonials">
-  <div class="wrap">
-    <div class="s-eyebrow">
-      <div class="s-icon">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      </div>
-      <span class="slabel">recommendations</span>
-    </div>
-    <h2 class="stitle">What People Say</h2>
-    <div class="div"></div>
-    <div class="tg">
-      <div class="tc fade">
-        <div class="tc-q">The expectations set for Chamindu and his team were huge, however through several cycles of design, development and testing they were able to deliver the most faultless software project I have ever been involved with. I unreservedly recommend Chamindu for his technical expertise, work ethic and leadership.</div>
-        <div class="tc-au"><div class="tc-av">PN</div><div><div class="tc-name">Paul Nees</div><div class="tc-role">Finance · Property · Technology</div></div></div>
-      </div>
-      <div class="tc fade">
-        <div class="tc-q">Chamindu demonstrated exemplary leadership by successfully leading a team in designing, building, and implementing a Trust Accounting system handling $2M/month across 10,000+ properties. His automation reduced manual efforts by 50% and ensured compliance with financial regulations.</div>
-        <div class="tc-au"><div class="tc-av">HW</div><div><div class="tc-name">Haritha Wickremasinghe</div><div class="tc-role">Technical Lead · Consultant</div></div></div>
-      </div>
-      <div class="tc fade">
-        <div class="tc-q">A noteworthy trait I have often observed: when Chamindu is responsible for any activity he gives it his wholehearted attention and energy. He received the highest grade (A+) for the second year project and went on to publish research at the University of Westminster, London.</div>
-        <div class="tc-au"><div class="tc-av">DK</div><div><div class="tc-name">Dr. Dilini Thushara Kulawansa</div><div class="tc-role">Academic · Researcher · Award-Winning Scientist</div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="writing">
-  <div class="wrap">
-    <div class="s-eyebrow">
-      <div class="s-icon">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-      </div>
-      <span class="slabel">writing</span>
-    </div>
-    <h2 class="stitle">Articles</h2>
-    <div class="div"></div>
-    <div class="wg">
-      <a href="https://medium.com/@cudakara" target="_blank" class="wc fade" style="text-decoration:none">
-        <div class="w-topic">Software Architecture</div>
-        <div class="w-title">Code and Component Structure in Practice: Bridging Design Principles with Real-World Engineering</div>
-        <div class="w-link">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Read on Medium
-        </div>
-      </a>
-      <a href="https://medium.com/@cudakara/solace-broker-integration-with-wso2-api-manager-4f72410c5cba" target="_blank" class="wc fade" style="text-decoration:none">
-        <div class="w-topic">API Management · AsyncAPI</div>
-        <div class="w-title">Solace Broker Integration With WSO2 API Manager</div>
-        <div class="w-link">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Read on Medium
-        </div>
-      </a>
-      <a href="https://medium.com/@cudakara/wonder-how-far-the-wso2-api-manager-can-go-with-okta-d12e2e4881d4" target="_blank" class="wc fade" style="text-decoration:none">
-        <div class="w-topic">Identity & API Security</div>
-        <div class="w-title">How Far Can WSO2 API Manager Go With Okta?</div>
-        <div class="w-link">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Read on Medium
-        </div>
-      </a>
-      <a href="https://medium.com/@cudakara/aws-ccp-certification-essentials-part-10-understanding-aws-pricing-billing-and-governance-and-aaaffb60fa8f" target="_blank" class="wc fade" style="text-decoration:none">
-        <div class="w-topic">AWS · Cloud Infrastructure</div>
-        <div class="w-title">AWS Certification Essentials — Pricing, Billing & Governance</div>
-        <div class="w-link">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Read on Medium
-        </div>
-      </a>
-    </div>
-    <div class="w-footer">
-      <a href="https://medium.com/@cudakara" target="_blank">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
-        View all articles on Medium
-      </a>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="s-eyebrow">
-      <div class="s-icon">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      </div>
-      <span class="slabel">let's connect</span>
-    </div>
-    <h2 class="stitle">Get In Touch</h2>
-    <div class="div" style="margin-left:auto;margin-right:auto"></div>
-    <p class="c-sub">Open to engineering conversations and architecture discussions. Based in Amsterdam.</p>
-    <div class="c-links">
-      <a href="mailto:cudakara@gmail.com" class="cl">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        cudakara@gmail.com
-      </a>
-      <a href="https://linkedin.com/in/chamindu-udakara" target="_blank" class="cl">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://github.com/Chamindu36" target="_blank" class="cl">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        GitHub
-      </a>
-      <a href="https://medium.com/@cudakara" target="_blank" class="cl">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
-        Medium
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span class="ft">© 2026 Chamindu Rathnaweera · Amsterdam</span>
-  <span class="ft">Staff Software Engineer · Backend, Infrastructure & Data Platforms</span>
 </footer>
-
-<script>
-/* =========================================================
-   PORTFOLIO — Chamindu Rathnaweera
-   main.js — behaviour: partial loading, scroll fade, nav
-   ========================================================= */
-
-/* ── Lucide icon sprite (inline, tree-shaken subset) ─────
-   We inline only the icons we use, as tiny SVG strings.
-   Referenced via icons.get('name') → SVG string.          */
-const icons = {
-  // Section icons
-  cpu:           `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>`,
-  user:          `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
-  layers:        `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
-  briefcase:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/></svg>`,
-  box:           `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`,
-  'git-branch':  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`,
-  pen:           `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
-  award:         `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>`,
-  cloud:         `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`,
-  mail:          `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
-  'map-pin':     `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-  'external-link': `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
-  'chevron-right': `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
-  // Bullet point
-  'arrow-right': `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
-  // ADR column headers
-  'help-circle': `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
-  'check-square': `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
-  'alert-circle': `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`,
-  // Chips
-  graduation:    `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
-  zap:           `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-  robot:         `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>`,
-  // About cards
-  database:      `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
-  'refresh-cw':  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
-  users:         `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-  // Achievements
-  star:          `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-  trophy:        `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>`,
-  // Contact
-  linkedin:      `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`,
-  github:        `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>`,
-  medium:        `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>`,
-};
-
-/* Helper: get SVG string for an icon name */
-function icon(name) {
-  return icons[name] || '';
-}
-
-/* ── PARTIAL LOADER ───────────────────────────────────────
-   Fetches each partial HTML file and injects it into the
-   corresponding <div data-partial="name"> slot.          */
-async function loadPartials() {
-  const slots = document.querySelectorAll('[data-partial]');
-  const loads = Array.from(slots).map(async (slot) => {
-    const name = slot.dataset.partial;
-    try {
-      const res = await fetch(`partials/${name}.html`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      slot.innerHTML = await res.text();
-    } catch (err) {
-      slot.innerHTML = `<div class="partial-loading">⚠ Failed to load ${name}</div>`;
-      console.error(`Partial "${name}" failed:`, err);
-    }
-  });
-  await Promise.all(loads);
-}
-
-/* ── SCROLL FADE IN ───────────────────────────────────────
-   Re-initialise after partials are injected.             */
-function initFade() {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); } });
-  }, { threshold: 0.05, rootMargin: '0px 0px -32px 0px' });
-  document.querySelectorAll('.fade').forEach((el, i) => {
-    el.style.transitionDelay = (i % 6) * 55 + 'ms';
-    io.observe(el);
-  });
-}
-
-/* ── ACTIVE NAV ───────────────────────────────────────────*/
-function initNav() {
-  const secs = document.querySelectorAll('section[id], div[id]');
-  const nas  = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let cur = '';
-    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
-    nas.forEach(a => {
-      a.classList.remove('on');
-      if (a.getAttribute('href') === '#' + cur) a.classList.add('on');
-    });
-  }, { passive: true });
-}
-
-/* ── BOOTSTRAP ────────────────────────────────────────────*/
-
-/* Export icon helper so partials can use it via window.icon */
-window.icon = icon;
-
-// Inlined build: partials are already in DOM, run directly
-document.addEventListener('DOMContentLoaded', () => {
-  initFade();
-  initNav();
-});
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
