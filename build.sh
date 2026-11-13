@@ -26,16 +26,12 @@ PARTIALS_DIR="$SCRIPT_DIR/partials"
 # Ordered list of partials (must match data-partial order in index.html)
 PARTIALS=(
   hero
-  expertise
-  about
-  skills
-  experience
   projects
+  experience
   adr
-  writing
-  certifications
+  about
   testimonials
-  achievements
+  writing
   contact
 )
 
@@ -67,13 +63,10 @@ cat >> "$OUT" << 'HTML_AFTER_CSS'
 <nav>
   <div class="nav-brand">Chamindu<em>.</em></div>
   <div class="nav-links" id="nl">
-    <a href="#expertise">Expertise</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
+    <a href="#work">Work</a>
     <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#adr">Architecture</a>
-    <a href="#writing">Writing</a>
+    <a href="#adr">Decisions</a>
+    <a href="#about">About</a>
     <a href="#contact" class="nav-cta">Contact</a>
   </div>
   <div class="ham" onclick="document.getElementById('nl').classList.toggle('open')">

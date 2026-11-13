@@ -4,111 +4,34 @@
       <div class="s-icon">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
       </div>
-      <span class="slabel">career timeline</span>
+      <span class="slabel">career</span>
     </div>
-    <h2 class="stitle">Work Experience</h2>
+    <h2 class="stitle">Experience</h2>
     <div class="div"></div>
     <div class="tl">
 
-      <!-- FASHION CLOUD -->
       <div class="ti fade">
         <div class="td"></div>
         <div class="ec current">
           <div class="ec-top">
-            <div class="ec-title">Fashion Cloud &nbsp;·&nbsp; <span style="font-weight:500;color:var(--t2)">Jun 2024 – Present</span></div>
-            <div style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--t3)">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Amsterdam, Netherlands
-            </div>
+            <div class="ec-title">Staff Software Engineer</div>
+            <div class="ec-ten">Jun 2024 – Present</div>
           </div>
-          <!-- Progression -->
+          <div class="ec-co">Fashion Cloud &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Amsterdam</span></div>
           <div class="ec-prog">
-            <div class="ec-prog-row">
-              <span class="ec-prog-badge current">Staff SE</span>
-              <span class="ec-prog-date">Jan 2026 – Present</span>
-            </div>
-            <div class="ec-prog-row">
-              <span class="ec-prog-badge past">SSE II</span>
-              <span class="ec-prog-date">Jul 2025 – Jan 2026</span>
-            </div>
-            <div class="ec-prog-row">
-              <span class="ec-prog-badge past">SSE I</span>
-              <span class="ec-prog-date">Jun 2024 – Jul 2025</span>
-            </div>
+            <div class="ec-prog-row"><span class="ec-prog-badge current">Staff</span><span class="ec-prog-date">Jan 2026 –</span></div>
+            <div class="ec-prog-row"><span class="ec-prog-badge past">Senior II</span><span class="ec-prog-date">Jul 2025</span></div>
+            <div class="ec-prog-row"><span class="ec-prog-badge past">Senior I</span><span class="ec-prog-date">Jun 2024</span></div>
           </div>
-          <!-- Impact bar (2026) -->
-          <div class="ibar">
-            <div class="ic"><div class="in">50M</div><div class="il">Records migrated on the live system (635 brands)</div></div>
-            <div class="ic rs"><div class="in rs">450M</div><div class="il">Requests/month on the Content API being re-architected</div></div>
-            <div class="ic am"><div class="in am">80M+</div><div class="il">Records per month through the pipeline</div></div>
-            <div class="ic gn"><div class="in gn">0 vs 23.6%</div><div class="il">Image processing failures, in-house engine vs third-party service</div></div>
-          </div>
-
-          <div class="role-lbl">Staff Engineer · Backend, Infrastructure &amp; Data Platforms · Brand Data domain owner — Jan 2026 – Present</div>
           <div class="bullets">
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p><strong>Retired the legacy product-data pipeline</strong>: on the project from the POC and led the migration. Migrated ~50M product records and <strong>635 brands</strong> on the live system onto the new Dagster-based pipeline (now 80M+ records/month) using per-brand cutover switches and data-parity gates, with no big-bang switchover. The final migration wave shipped in <strong>~7 weeks against a 3.5-month estimate</strong>.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Architected the <strong>Product Data Service</strong> as the single source of truth for product data across the company: style, colour and size event streams, a REST API, an npm SDK, replay, and SLOs. It replaced per-domain copies and a 7-hour legacy full-sync fallback with event-driven delivery and a published freshness SLO (<strong>~7h end-to-end, inside the 24h commitment made to customers</strong>). Presented it to the leadership council and the engineering-wide architecture forum; an internal team's marketplace integration is the first consumer in production.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Wrote the target architecture and leadership memo for <strong>Content API v3</strong>, which re-platforms an API serving <strong>~450M requests/month</strong>. v3 adds batch lookups (up to 2,000 GTINs per call, replacing a pattern where 87% of calls fetched one GTIN), CDN delivery to remove image streaming that drives <strong>a major share of AWS data-transfer-out cost</strong>, and per-retailer usage metering. It runs alongside v2 so existing clients see no change. Also led the <strong>Marketing Materials Service rewrite</strong> and shipped its foundations: a shared authentication and authorization package and a fix for a cross-brand upload gap.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p><strong>Replaced a third-party image service</strong> with an in-house Sharp engine, validated on 745K images: <strong>0 failures vs 23.6%, at 59% lower cost</strong>, removing the main NAT cost driver in image processing. Traced and fixed a <strong>recurring NAT Gateway cost leak</strong> the same day it was found, and deleted 393K stale product documents and 92K orphaned images.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Shipped an <strong>AI product enrichment service</strong> on top of an external AI vendor, cutting the image payload sent to the vendor by 95–97%. Added <strong>AI-image detection</strong> for EU AI-transparency, and took an <strong>LLM support agent</strong> from POC to production: a read-only-by-construction design that uses typed tools instead of letting the model write database queries, on AWS AgentCore + Bedrock with an MCP gateway and isolated personas.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Led the company-wide <strong>AI-assisted code review initiative</strong> (operating model, metrics, pilots with 3 teams, merge gating). Set up the domain's <strong>Architecture Decision Record (ADR) process and quarterly architecture retrospectives</strong>, and introduced <strong>architecture fitness functions</strong> enforced in CI, which went live with zero violations. Onboarded and mentored new engineers in the domain.</p>
-            </div>
-          </div>
-
-          <div class="role-lbl">Senior Software Engineer — Jun 2024 – Jan 2026</div>
-          <div class="bullets">
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Built a <strong>POC from scratch</strong> for the new product data pipeline — designing the Dagster asset graph model, proving the brand-by-brand execution model, and validating that the asset-oriented approach could handle the full schema variation across global brands.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Implemented the <strong>MVP and production rollout</strong> of the rewritten pipeline — processing 80M+ records per month from 600+ fashion brands with asset-scoped retries, typed schema contracts per brand, and custom logic decoupled into Lambda workers. <strong>The largest brand feed dropped from 2 days to under 3 hours</strong> end-to-end.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Designed and enforced the <strong>canonical domain model</strong> across product stocks, GTINs, SKUs, prices, and images — establishing typed schema contracts between upstream brand feeds and downstream consumer APIs, reducing new brand onboarding from weeks to days.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Led the onboarding of the <strong>most complex brand integration</strong> in the catalogue — used deliberately as a stress test of the new architecture's flexibility, confirming the system could handle the full range of feed formats without pipeline core changes.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Introduced <strong>structured logging across stock import flows</strong> — enabling precise per-brand traceability and dramatically reducing debugging time for data delivery issues — and built custom AI prompt skills and playbooks adopted across the team.</p>
-            </div>
-          </div>
-
-          <div class="anote">
-            <div class="anote-lbl">2026 Highlight — How I Approach Migrations</div>
-            <p>No big-bang rewrites. Every major 2026 change ran <strong>alongside the system it replaced</strong>: brands switched over one at a time to the new pipeline, Content API v3 runs next to v2 so existing clients don't break, and usage limits run in shadow mode before they're enforced. Each one shipped with an ADR, a rollback path and a measured outcome.</p>
-          </div>
-          <div class="stags">
-            <span class="stag">Node.js</span><span class="stag">TypeScript</span><span class="stag">Dagster</span>
-            <span class="stag">AWS ECS / Lambda</span><span class="stag">Kinesis</span><span class="stag">Bedrock / AgentCore</span>
-            <span class="stag">MongoDB</span><span class="stag">Terraform</span><span class="stag">Datadog</span>
+            <div class="bul"><p>Own the <strong>Brand Data domain</strong>: the product data pipeline, the product data service and the retailer-facing Content API.</p></div>
+            <div class="bul"><p>Led the <strong>live retirement of the legacy pipeline</strong>: 50M records and 635 brands moved with no big-bang cutover.</p></div>
+            <div class="bul"><p>Built the new pipeline <strong>from POC to production</strong>: 80M+ records/month; largest feed from 2 days to under 3 hours.</p></div>
+            <div class="bul"><p>Set up the domain's <strong>ADR process, architecture retrospectives and CI fitness functions</strong>; led the company-wide AI code review initiative.</p></div>
           </div>
         </div>
       </div>
 
-      <!-- ALLION -->
       <div class="ti fade">
         <div class="td past"></div>
         <div class="ec">
@@ -117,165 +40,39 @@
             <div class="ec-ten">Aug 2023 – May 2024</div>
           </div>
           <div class="ec-co">Allion Technologies &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Remote</span></div>
-          <div class="ibar">
-            <div class="ic"><div class="in">13</div><div class="il">Engineers across 4 disciplines</div></div>
-            <div class="ic rs"><div class="in rs">6</div><div class="il">Platforms unified</div></div>
-            <div class="ic am"><div class="in am">1</div><div class="il">Data lake, built from scratch</div></div>
-          </div>
           <div class="bullets">
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Technical Lead for a <strong>data lake and BI integration</strong> for a UK conveyancing firm — designed and delivered a unified data platform integrating six operational SaaS tools (helpdesk, case management, telephony, workforce tracking, identity and HR) into a single queryable lake, enabling real-time business intelligence for the first time.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Led a cross-functional team of <strong>13 engineers: 5 Software Engineers, 4 Data Engineers, 3 QA, and 2 DevOps</strong> — running architecture reviews, defining cross-discipline technical standards, and unblocking engineers across a complex multi-source integration programme.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Owned all <strong>AWS infrastructure architecture decisions</strong> — ETL pipeline topology, data landing zones, normalisation layers, and the query interface — ensuring the platform was extensible to future source systems without re-architecture of the reporting layer.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Migrated an <strong>on-premises data warehouse to a cloud-native data lake on AWS</strong> — replacing brittle nightly batch jobs with incremental ETL pipelines. BI report generation time dropped <strong>from hours to minutes</strong>, unblocking the business intelligence function and enabling on-demand analytics for the first time.</p>
-            </div>
-          </div>
-          <div class="anote">
-            <div class="anote-lbl">Architecture Highlight</div>
-            <p>Chose <strong>centralised ETL + data lake</strong> over point-to-point API integration — reducing integration complexity from N×M to N+M. Every new BI report became a query against one schema, not a new integration project. New source systems could be added with zero impact on the reporting layer.</p>
-          </div>
-          <div class="stags">
-            <span class="stag">Node.js</span><span class="stag">NestJS</span><span class="stag">AWS</span>
-            <span class="stag">MySQL</span><span class="stag">MongoDB</span><span class="stag">ETL</span><span class="stag">Data Lake</span>
+            <div class="bul"><p>Led <strong>13 engineers</strong> (software, data, QA, DevOps) building a data lake for a UK conveyancing firm, unifying six SaaS platforms.</p></div>
+            <div class="bul"><p>Moved an on-prem warehouse to <strong>AWS with incremental ETL</strong>; BI reports from hours to minutes.</p></div>
           </div>
         </div>
       </div>
 
-      <!-- DIFFERENT TECH -->
       <div class="ti fade">
         <div class="td past"></div>
         <div class="ec">
           <div class="ec-top">
-            <div class="ec-title">Associate Technical Lead → Senior Software Engineer</div>
+            <div class="ec-title">Associate Technical Lead <span class="arr">→</span> Senior Software Engineer</div>
             <div class="ec-ten">Mar 2022 – Jul 2023</div>
           </div>
-          <div class="ec-co">Different Technologies &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Remote · Australian Market</span></div>
-          <div class="ibar">
-            <div class="ic"><div class="in">$2M</div><div class="il">/month in trust funds</div></div>
-            <div class="ic rs"><div class="in rs">1,000+</div><div class="il">Properties on platform</div></div>
-            <div class="ic am"><div class="in am">50%</div><div class="il">Manual effort eliminated</div></div>
-            <div class="ic gn"><div class="in gn">200K</div><div class="il">Monthly transactions</div></div>
-          </div>
+          <div class="ec-co">Different Technologies &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Remote · Australian FinTech</span></div>
           <div class="bullets">
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Architected and built a <strong>Trust Accounting platform from scratch</strong> — a double-entry accounting system managing $2M/month in real estate trust funds across 1,000+ properties, with full Australian trust-accounting compliance and audit trail integrity from day one.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Designed <strong>automated financial reconciliation</strong> processing 200,000+ monthly transactions — eliminating 50% of manual effort and reducing compliance risk through automated daily and monthly audit report generation.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Executed a <strong>phased, zero-disruption data migration</strong> from legacy property management systems — agency-by-agency cutover with data validation gates protecting live financial operations throughout the transition.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Built the <strong>B2B API layer</strong> enabling external property management firms to integrate directly with the trust accounting platform — extending to a partner ecosystem without re-architecture of the core system.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Led a team of <strong>8 developers and 3 QA engineers</strong> — sprint planning, architecture reviews, and full delivery ownership across all financial modules from core double-entry accounting to compliance reporting.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>The platform's <strong>scale, compliance posture, and financial integrity</strong> directly contributed to the company's acquisition — demonstrating what production-grade engineering at a FinTech looks like when it matters most.</p>
-            </div>
-          </div>
-          <div class="stags">
-            <span class="stag">React</span><span class="stag">Node.js</span><span class="stag">TypeScript</span>
-            <span class="stag">GraphQL</span><span class="stag">MongoDB</span><span class="stag">AWS Serverless</span>
+            <div class="bul"><p>Built a <strong>trust accounting platform</strong> from scratch: $2M/month in regulated funds, 200K+ transactions/month, 50% less manual reconciliation.</p></div>
+            <div class="bul"><p>Led <strong>8 developers and 3 QA</strong>; the platform contributed to the company's acquisition.</p></div>
           </div>
         </div>
       </div>
 
-      <!-- WSO2 SENIOR -->
       <div class="ti fade">
         <div class="td past"></div>
         <div class="ec">
           <div class="ec-top">
-            <div class="ec-title">Senior Software Engineer (R&D)</div>
-            <div class="ec-ten">Nov 2021 – Mar 2022</div>
+            <div class="ec-title">Trainee <span class="arr">→</span> Software Engineer <span class="arr">→</span> Senior Software Engineer (R&amp;D)</div>
+            <div class="ec-ten">2018–19 (trainee) · 2020 – 2022</div>
           </div>
-          <div class="ec-co">WSO2 Lanka (PVT) Ltd &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Colombo, Sri Lanka</span></div>
+          <div class="ec-co">WSO2 &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Colombo</span></div>
           <div class="bullets">
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Delivered the <strong>Solace Pub/Sub+ broker integration with WSO2 API Manager</strong> — enabling enterprises to govern, secure, and manage AsyncAPI event-driven APIs through standard API management tooling, shipped as a flagship feature in WSO2 API Manager 4.1.0.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Extended CI/CD tooling for WSO2 API Controller to support <strong>JSON Array Object Output for migration tasks</strong>, significantly reducing effort for enterprise teams managing large API portfolios across environments.</p>
-            </div>
-          </div>
-          <div class="stags">
-            <span class="stag">Java</span><span class="stag">Spring Boot</span><span class="stag">GoLang</span>
-            <span class="stag">Solace PubSub+</span><span class="stag">AsyncAPI</span><span class="stag">PostgreSQL</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- WSO2 SE -->
-      <div class="ti fade">
-        <div class="td past"></div>
-        <div class="ec">
-          <div class="ec-top">
-            <div class="ec-title">Software Engineer (R&D)</div>
-            <div class="ec-ten">Mar 2020 – Nov 2021</div>
-          </div>
-          <div class="ec-co">WSO2 Lanka (PVT) Ltd &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Colombo, Sri Lanka</span></div>
-          <div class="bullets">
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Fully restructured the <strong>WSO2 API Controller Go CLI tool</strong> for the 4.1.0 release — introducing a new deployment directory model and first-class CI/CD pipeline support for API Products, adopted across thousands of enterprise WSO2 deployments globally.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Built a <strong>centralised org-name registry service</strong> for WSO2 Choreo using GoLang and Ballerina — enabling organisations to share cloud services across providers through a single registration layer.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Won the <strong>Rockstar Award</strong> for technical writing contributions to WSO2 — recognised for published articles on AsyncAPI integration and API governance that became reference material for enterprise teams.</p>
-            </div>
-          </div>
-          <div class="stags">
-            <span class="stag">Java</span><span class="stag">GoLang</span><span class="stag">Ballerina</span>
-            <span class="stag">React</span><span class="stag">CosmosDB</span><span class="stag">REST APIs</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- WSO2 TRAINEE -->
-      <div class="ti fade">
-        <div class="td past"></div>
-        <div class="ec">
-          <div class="ec-top">
-            <div class="ec-title">Trainee Software Engineer (R&D)</div>
-            <div class="ec-ten">Aug 2018 – Feb 2019</div>
-          </div>
-          <div class="ec-co">WSO2 Lanka (PVT) Ltd &nbsp;·&nbsp; <span class="loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Colombo, Sri Lanka</span></div>
-          <div class="bullets">
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Implemented <strong>Certificate-based, Cookie-based, and Basic authentication</strong> for WSO2 API Manager Micro-gateway — first production-shipped contributions as part of the 3.0.0 major release.</p>
-            </div>
-            <div class="bul">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              <p>Conducted POC and feasibility analysis on <strong>gRPC protocol support</strong> for APIM Micro-gateway, informing the product roadmap decision on protocol extensibility.</p>
-            </div>
-          </div>
-          <div class="stags">
-            <span class="stag">Java</span><span class="stag">Go</span><span class="stag">gRPC</span><span class="stag">OAuth2</span>
+            <div class="bul"><p>Shipped <strong>event-API governance</strong> (Solace broker integration) in API Manager 4.1.0 and restructured the API Controller CLI for CI/CD.</p></div>
+            <div class="bul"><p>Rockstar Award for technical writing on AsyncAPI and API governance.</p></div>
           </div>
         </div>
       </div>

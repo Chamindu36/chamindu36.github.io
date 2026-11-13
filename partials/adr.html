@@ -8,7 +8,7 @@
     </div>
     <h2 class="stitle">Architecture Decision Records</h2>
     <div class="div"></div>
-    <p class="adr-intro">A selection of real architectural decisions I've worked through — written generically to protect proprietary context. Each one documents the constraints, the options evaluated, the decision made, and the consequences accepted.</p>
+    <p class="adr-intro">Four real decisions, written generically. Each card states the decision in one line; open it for the constraints, options and trade-offs.</p>
     <div class="adr-list">
 
       <div class="adrc fade">
@@ -18,6 +18,8 @@
           <span class="adr-co">Fashion Cloud</span>
         </div>
         <div class="adr-title">Orchestration over Choreography for the New Product Data Pipeline at Fashion Cloud</div>
+        <p class="adr-sum">Decision: a Dagster asset graph owns orchestration, so every brand's run is visible and a retry touches only the failed step.</p>
+        <details class="more"><summary>Context, options &amp; trade-offs</summary>
         <p class="adr-ctx">As the pipeline grew to handle dozens of brand integrations, the choreography model — where each service reacts to events and triggers the next step — became impossible to reason about. Failures were silent: a missing event meant a brand's data simply stopped flowing with no visibility. Debugging required tracing event chains across multiple services and CloudWatch log groups. The team couldn't confidently answer "has this brand's data been fully processed today?" without manual log inspection. We needed a model where the full execution plan was visible, failure points were explicit, and retries were surgical.</p>
         <div class="adr-3">
           <div class="adr-col c">
@@ -42,6 +44,7 @@
             <ul><li>✅ Full pipeline visibility — every step explicit</li><li>✅ Retries scoped to failed asset only</li><li>✅ "Has brand X processed?" answerable in seconds</li><li>✅ Unit-testable pipeline logic, no infra mocking</li><li>✅ Diagnosis: hours of log grep → minutes of graph</li><li>⚠️ Dagster learning curve for the team</li><li>⚠️ Orchestrator becomes a dependency to operate</li></ul>
           </div>
         </div>
+        </details>
       </div>
 
       <div class="adrc fade">
@@ -51,6 +54,8 @@
           <span class="adr-co">Fashion Cloud</span>
         </div>
         <div class="adr-title">Decouple Execution from Orchestration — Lambda Workers over Dagster-native Execution</div>
+        <p class="adr-sum">Decision: Dagster decides what runs and when; Lambda workers do the work, so logic deploys and scales on its own.</p>
+        <details class="more"><summary>Context, options &amp; trade-offs</summary>
         <p class="adr-ctx">An early design had all pipeline business logic running inside Dagster ops directly. This created tight coupling: scaling execution meant scaling Dagster infrastructure, cold start times were unpredictable, and deploying logic changes required full pipeline redeployment. As processing complexity grew — image resizing, transformation rules, GTIN reconciliation — the cost of running all this inside the orchestrator became unsustainable. The question was where to draw the boundary between orchestration (what runs, in what order) and execution (how it runs).</p>
         <div class="adr-3">
           <div class="adr-col c">
@@ -75,6 +80,7 @@
             <ul><li>✅ Independent scaling per processing step</li><li>✅ Logic changes deploy without pipeline restart</li><li>✅ Pay-per-execution — no idle compute</li><li>✅ Serverless — zero server management</li><li>⚠️ Lambda cold starts on infrequent brands</li><li>⚠️ Distributed tracing spans orchestrator + workers</li></ul>
           </div>
         </div>
+        </details>
       </div>
 
       <div class="adrc fade">
@@ -84,6 +90,8 @@
           <span class="adr-co">Different Technologies</span>
         </div>
         <div class="adr-title">Phased Agency-by-Agency Migration Strategy for Live Double-Entry Trust Accounting System</div>
+        <p class="adr-sum">Decision: migrate one agency at a time behind balance-validation gates, never one cutover of live trust funds.</p>
+        <details class="more"><summary>Context, options &amp; trade-offs</summary>
         <p class="adr-ctx">At Different Technologies (Australian real estate FinTech), the legacy property management platform used a single-entry accounting model with no audit trail integrity. The new system was a purpose-built double-entry trust accounting platform — every transaction balanced, every fund movement recorded, full Australian trust-accounting compliance. The challenge was migrating live agencies with $2M/month in active trust funds, without disrupting running financial operations or risking data integrity. A single big-bang cutover was not viable: one corrupted balance meant regulatory exposure and real financial loss for clients. The question was how to migrate safely across multiple agencies, each with years of historical transaction data and ongoing daily activity.</p>
         <div class="adr-3">
           <div class="adr-col c">
@@ -108,6 +116,7 @@
             <ul><li>✅ Zero production disruption across all agencies</li><li>✅ Data integrity maintained — balances reconciled</li><li>✅ Rollback available throughout — no irreversible steps</li><li>✅ Each agency migration de-risked independently</li><li>✅ Platform scale contributed to company acquisition</li><li>⚠️ Extended migration timeline across agencies</li><li>⚠️ Dual-write coordination complexity per window</li></ul>
           </div>
         </div>
+        </details>
       </div>
 
       <div class="adrc fade">
@@ -117,6 +126,8 @@
           <span class="adr-co">Allion Technologies</span>
         </div>
         <div class="adr-title">Centralised Data Lake over Point-to-Point Integrations for Multi-Platform BI</div>
+        <p class="adr-sum">Decision: one data lake as the integration layer, turning N×M point-to-point integrations into N+M.</p>
+        <details class="more"><summary>Context, options &amp; trade-offs</summary>
         <p class="adr-ctx">A client operating across six SaaS platforms (helpdesk, case management, telephony, workforce tracking, identity and HR) needed consolidated business intelligence. The naive approach — per-report API queries against each system — was already breaking at two platforms and would have created an N×M maintenance problem at six. Each source had its own rate limits, authentication model, and schema change cadence. The architecture decision was about where to absorb that complexity — in every report, or in a single integration layer.</p>
         <div class="adr-3">
           <div class="adr-col c">
@@ -141,6 +152,7 @@
             <ul><li>✅ New BI reports = queries, not integrations</li><li>✅ N×M complexity reduced to N+M</li><li>✅ BI report generation: hours → minutes</li><li>✅ Historical data preserved and queryable</li><li>✅ New source systems: zero reporting layer changes</li><li>⚠️ Higher upfront engineering investment</li><li>⚠️ ETL maintenance per source system change</li></ul>
           </div>
         </div>
+        </details>
       </div>
 
     </div>

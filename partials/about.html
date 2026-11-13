@@ -4,57 +4,30 @@
       <div class="s-icon">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </div>
-      <span class="slabel">about me</span>
+      <span class="slabel">about</span>
     </div>
-    <h2 class="stitle">The Engineer Behind The Systems</h2>
+    <h2 class="stitle">How I Work</h2>
     <div class="div"></div>
-    <div class="about-g fade">
-      <div class="at">
-        <p>I'm a <strong>Staff Software Engineer at Fashion Cloud</strong> in Amsterdam, working across <strong>backend, infrastructure and data platforms</strong>. I own the Brand Data domain: the product data pipeline (80M+ records a month from 600+ brands), a product data service that distributes that data across the company, and the retailer-facing Content API. I design the services, the AWS infrastructure behind them in Terraform, and the data contracts between them, and I work across product, platform and data teams to get them adopted.</p>
-        <p>My path started in Sri Lanka — graduating with <strong>second highest GPA in my faculty</strong> at the University of Moratuwa. I spent several years in R&D at <strong>WSO2</strong>, working on API management and event-driven integrations across the API Manager product. From there I moved into FinTech, building a <strong>double-entry trust accounting platform</strong> handling $2M/month in Australian real estate funds — including a phased, zero-disruption migration from legacy systems — work that contributed to the company being fully acquired. After that I led a 13-engineer cross-functional team at <strong>Allion Technologies</strong> as Technical Lead, designing and delivering a data lake integrating six operational platforms from scratch. That progression — API systems, regulated financial software, data platforms — is what brought me to Amsterdam and to architecting data infrastructure at scale.</p>
-        <p>I have a strong bias toward <strong>systems that explain themselves</strong> — observable pipelines, documented architecture decisions, codebases that new engineers can reason about on day one. I use AI tooling as a practical engineering accelerator where it adds clear value.</p>
-        <p>Outside work: deep into <strong>calisthenics</strong>, working toward a front lever, and watching anime while pretending it doesn't take up significant mental RAM.</p>
-        <div class="a-chips">
-          <div class="achip">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <div><strong>Amsterdam</strong>, Netherlands</div>
-          </div>
-          <div class="achip">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <div><strong>BSc IT Hons</strong> · Moratuwa</div>
-          </div>
-          <div class="achip">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-            <div><strong>4× AWS</strong> Certified</div>
-          </div>
-          <div class="achip">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <div><strong>AI Tooling</strong> · Team Practices</div>
-          </div>
-        </div>
+
+    <div class="ab-g fade">
+      <div>
+        <p class="ab-p">I started in R&amp;D at WSO2 on API management, moved into regulated FinTech, then data platforms. Now I own a data domain in Amsterdam. The common thread: systems other people depend on, changed while they keep running.</p>
+        <ul class="how">
+          <li><b>No big-bang rewrites.</b> New systems run beside the ones they replace, with parity checks and a rollback path.</li>
+          <li><b>Decisions are written down.</b> Every major change ships with an ADR and a measured outcome.</li>
+          <li><b>Cost is a design input.</b> I track what each system costs and fix leaks the day I find them.</li>
+        </ul>
+        <p class="ab-p ab-off">Outside work: calisthenics (still chasing the front lever) and anime.</p>
       </div>
-      <div class="a-cards">
-        <div class="acard">
-          <div class="acard-h">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            <h4>Data Platform Architecture</h4>
-          </div>
-          <p>End-to-end data system design — from ingestion contracts with upstream brands, through transformation pipelines, to delivery guarantees for downstream consumers. Observability and fault tolerance are requirements, not afterthoughts. I design for the 3am incident, not just the happy path.</p>
-        </div>
-        <div class="acard">
-          <div class="acard-h">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-            <h4>Migration Engineering</h4>
-          </div>
-          <p>Production migrations under load — data model migrations, platform rewrites, architectural transitions — each with zero-downtime cutover, data consistency validation, and rollback strategies. At the scale of a 50M-record migration on a live system and the sensitivity of regulated financial data.</p>
-        </div>
-        <div class="acard">
-          <div class="acard-h">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <h4>Technical Leadership</h4>
-          </div>
-          <p>Leading a team at Fashion Cloud and contributing to cross-team architecture decisions. I build engineering standards that outlast the immediate project — ADRs, custom AI prompt playbooks, and practices the team carries forward. I apply AI tooling pragmatically: where it reduces friction, not for its own sake.</p>
-        </div>
+
+      <div class="ab-side">
+        <div class="kv"><div class="kv-k">Stack</div><div class="kv-v">TypeScript · Node.js · Python · Go · Java</div></div>
+        <div class="kv"><div class="kv-k">Data</div><div class="kv-v">Dagster · ETL / event-driven pipelines · MongoDB · PostgreSQL</div></div>
+        <div class="kv"><div class="kv-k">Cloud</div><div class="kv-v">AWS (ECS, Lambda, Kinesis, S3, SQS) · Terraform · CI/CD · Datadog</div></div>
+        <div class="kv"><div class="kv-k">APIs</div><div class="kv-v">REST · GraphQL · AsyncAPI · API management</div></div>
+        <div class="kv"><div class="kv-k">AI</div><div class="kv-v">Tool-calling agents · Bedrock · MCP · AI-assisted SDLC</div></div>
+        <div class="kv"><div class="kv-k">Certified</div><div class="kv-v">AWS Solutions Architect Professional + 3 more AWS · WSO2 API Manager</div></div>
+        <div class="kv"><div class="kv-k">Education</div><div class="kv-v">BSc (Hons) IT, University of Moratuwa · 2nd highest GPA in faculty</div></div>
       </div>
     </div>
   </div>

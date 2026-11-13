@@ -72,7 +72,7 @@ async function loadPartials() {
    Re-initialise after partials are injected.             */
 function initFade() {
   const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); } });
   }, { threshold: 0.05, rootMargin: '0px 0px -32px 0px' });
   document.querySelectorAll('.fade').forEach((el, i) => {
     el.style.transitionDelay = (i % 6) * 55 + 'ms';
