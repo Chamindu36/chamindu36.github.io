@@ -25,6 +25,7 @@ console.log(`Building → ${OUT}`);
 write('index.html', layout({
   description: 'Staff Software Engineer in Amsterdam. Backend, infrastructure and data platforms: live migrations, large-scale pipelines, AWS. Case studies with architecture and decisions.',
   body: home(WORK),
+  bodyClass: 'home',
 }));
 
 // Case studies, with previous/next links

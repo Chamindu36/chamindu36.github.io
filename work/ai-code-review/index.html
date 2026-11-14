@@ -4,22 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AI-assisted code review across engineering · Chamindu Rathnaweera</title>
-<meta name="description" content="AI was producing pull requests faster than people could review them. I set up how the whole engineering org reviews with AI, and how we measure whether it helps." />
+<meta name="description" content="AI was producing pull requests faster than people could review them. I designed how the whole engineering org reviews with AI, and how we measure whether it helps." />
 <meta property="og:title" content="AI-assisted code review across engineering · Chamindu Rathnaweera" />
-<meta property="og:description" content="AI was producing pull requests faster than people could review them. I set up how the whole engineering org reviews with AI, and how we measure whether it helps." />
+<meta property="og:description" content="AI was producing pull requests faster than people could review them. I designed how the whole engineering org reviews with AI, and how we measure whether it helps." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../../assets/site.css" />
-<script>
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', t);
-  })();
-</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,9 +23,6 @@
       <a href="../.././#decisions">Decisions</a>
       <a href="../.././#about">About</a>
       <a href="../.././#contact">Contact</a>
-      <button class="theme" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-        <span class="i-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
-      </button>
     </nav>
   </div>
 </header>
@@ -42,35 +31,57 @@
   <header class="cs-head">
     <div class="eyebrow"><span>2026</span><span>·</span><span class="pill t-lav">Company-wide</span></div>
     <h1>AI-assisted code review across engineering</h1>
-    <p class="lede">AI-assisted development was producing pull requests faster than people could review them, review quality differed from team to team, and nobody could say whether AI review was actually helping. I owned the company-wide answer.</p>
+    <p class="lede">AI-assisted development was producing pull requests faster than people could review them, review quality differed between teams, and nobody could say whether AI review actually helped. I owned the company-wide answer: an operating model, a pilot, and metrics that decide whether to widen it.</p>
   </header>
-<dl class="facts"><div><dt>Role</dt><dd>Research lead and owner, across the whole engineering organisation</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Pilots</dt><dd>Three product teams</dd></div><div><dt>Stack</dt><dd>AI review tooling · GitHub Actions · a metrics skill</dd></div></dl>
-<div class="nums t-lav"><div class="num"><b>3</b><span>pilot teams</span></div><div class="num"><b>1.2h</b><span>median time to first human review</span></div><div class="num"><b>0</b><span>High or Critical findings in the security scan</span></div></div>
+<dl class="facts"><div><dt>Role</dt><dd>Research lead and owner, across the whole engineering organisation</dd></div><div><dt>Timeline</dt><dd>2026 · trial in my team, then a pilot with two more teams</dd></div><div><dt>Pilot</dt><dd>Two product teams, 2–3 repos each, a technical representative per team</dd></div><div><dt>Stack</dt><dd>AI review tooling · agent rules and skills · GitHub Actions · a metrics skill</dd></div></dl>
+<div class="nums t-lav"><div class="num"><b>3</b><span>teams: my own, plus two pilot teams</span></div><div class="num"><b>≥50%</b><span>actionable comments needed before widening</span></div><div class="num"><b>1.2h</b><span>median to first human review, my domain</span></div></div>
 <ul class="toc">
-  <li><a href="#approach">Approach</a></li><li><a href="#decisions">Key decisions</a></li><li><a href="#outcome">Outcome</a></li>
+  <li><a href="#principle">Principle</a></li><li><a href="#model">Operating model</a></li><li><a href="#metrics">Measuring it</a></li>
+  <li><a href="#decisions">Key decisions</a></li><li><a href="#lessons">What we learned</a></li><li><a href="#outcome">Outcome</a></li>
 </ul>
 
-<section class="cs-sec" id="approach"><h2><a href="#approach">Approach</a></h2>
-<p>Rolling out a tool is the easy part. Changing how a whole engineering organisation reviews code takes an operating model, a setup that is easy to copy, and numbers that show whether it is working.</p>
-<figure class="fig"><svg class="dg" viewBox="0 0 760 260" role="img" aria-label="AI-assisted review flow" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><line class="dg-edge" x1="150" y1="68" x2="197" y2="68" marker-end="url(#ah)"/><line class="dg-edge" x1="370" y1="68" x2="417" y2="68" marker-end="url(#ah)"/><line class="dg-edge" x1="570" y1="68" x2="617" y2="68" marker-end="url(#ah)"/><line class="dg-edge dashed" x1="285" y1="96" x2="285" y2="162" marker-end="url(#ah)"/><line class="dg-edge dashed" x1="495" y1="96" x2="495" y2="162" marker-end="url(#ah)"/><g class="dg-node t-plain"><rect x="20" y="40" width="130" height="56" rx="12"/><text class="dg-label" x="85" y="72.5" text-anchor="middle">Pull request</text></g><g class="dg-node t-lav"><rect x="200" y="40" width="170" height="56" rx="12"/><text class="dg-label" x="285" y="65" text-anchor="middle">AI review</text><text class="dg-sub" x="285" y="82" text-anchor="middle">repo-level rules</text></g><g class="dg-node t-mint"><rect x="420" y="40" width="150" height="56" rx="12"/><text class="dg-label" x="495" y="65" text-anchor="middle">Human review</text><text class="dg-sub" x="495" y="82" text-anchor="middle">focus on design</text></g><g class="dg-node t-butter"><rect x="620" y="40" width="120" height="56" rx="12"/><text class="dg-label" x="680" y="65" text-anchor="middle">Merge</text><text class="dg-sub" x="680" y="82" text-anchor="middle">gated</text></g><g class="dg-node t-sky"><rect x="200" y="165" width="370" height="72" rx="12"/><text class="dg-label" x="385" y="190.5" text-anchor="middle">Metrics</text><text class="dg-sub" x="385" y="207.5" text-anchor="middle">labels · actionable comments</text><text class="dg-sub" x="385" y="222.5" text-anchor="middle">review rounds · time to first review</text></g></svg><figcaption>AI review runs first so human reviewers can focus on design. Both feed the same metrics.</figcaption></figure>
+<section class="cs-sec" id="principle"><h2><a href="#principle">Principle</a></h2>
+<div class="callout t-lav"><p>The goal is the best <strong>review process</strong>, not a particular tool. <strong>No pull request merges on AI review alone.</strong> Humans keep merge authority, and existing CI, static analysis and coverage gates stay as they are.</p></div>
+</section>
+
+<section class="cs-sec" id="model"><h2><a href="#model">Operating model</a></h2>
+<figure class="fig"><svg class="dg" viewBox="0 0 760 300" role="img" aria-label="Three levels of review" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><line class="dg-edge" x1="170" y1="152" x2="228.38589364123442" y2="60.52876662873277" marker-end="url(#ah)"/><line class="dg-edge" x1="170" y1="152" x2="227" y2="152" marker-end="url(#ah)"/><line class="dg-edge" x1="170" y1="152" x2="228.38589364123442" y2="243.47123337126723" marker-end="url(#ah)"/><line class="dg-edge" x1="450" y1="236" x2="508.1410671342629" y2="162.3546482966003" marker-end="url(#ah)"/><line class="dg-edge" x1="620" y1="152" x2="647" y2="152" marker-end="url(#ah)"/><line class="dg-edge" x1="450" y1="246" x2="507" y2="246" marker-end="url(#ah)"/><g class="dg-node t-butter"><rect x="20" y="120" width="150" height="64" rx="12"/><text class="dg-label" x="95" y="149" text-anchor="middle">One standards file</text><text class="dg-sub" x="95" y="166" text-anchor="middle">per repo</text></g><g class="dg-node t-lav"><rect x="230" y="30" width="220" height="56" rx="12"/><text class="dg-label" x="340" y="55" text-anchor="middle">1 · While coding</text><text class="dg-sub" x="340" y="72" text-anchor="middle">standards as agent rules</text></g><g class="dg-node t-lav"><rect x="230" y="124" width="220" height="56" rx="12"/><text class="dg-label" x="340" y="149" text-anchor="middle">2 · Before the PR</text><text class="dg-sub" x="340" y="166" text-anchor="middle">AI self-review, size check</text></g><g class="dg-node t-lav"><rect x="230" y="218" width="220" height="56" rx="12"/><text class="dg-label" x="340" y="243" text-anchor="middle">3 · On the PR</text><text class="dg-sub" x="340" y="260" text-anchor="middle">AI reviewer, repo config</text></g><g class="dg-node t-mint"><rect x="510" y="124" width="110" height="56" rx="12"/><text class="dg-label" x="565" y="149" text-anchor="middle">Human</text><text class="dg-sub" x="565" y="166" text-anchor="middle">approves</text></g><g class="dg-node t-plain"><rect x="650" y="124" width="90" height="56" rx="12"/><text class="dg-label" x="695" y="156.5" text-anchor="middle">Merge</text></g><g class="dg-node t-sky"><rect x="510" y="218" width="230" height="56" rx="12"/><text class="dg-label" x="625" y="243" text-anchor="middle">Labels → metrics</text><text class="dg-sub" x="625" y="260" text-anchor="middle">tune the config weekly</text></g></svg><figcaption>One standards file per repo feeds all three levels, so the agent writing code and the reviewer checking it work from the same rules.</figcaption></figure>
 <ul>
-  <li><strong>Operating model:</strong> what the AI reviews, what humans still own, and when a comment blocks a merge.</li>
-  <li><strong>Repo setup guide</strong>, so any team can switch it on in one sitting.</li>
-  <li><strong>A reusable metrics skill</strong> that reports, per repo and time window, how comments are labelled, how many were actionable, how many review rounds a PR needed, and how long it waited for a human.</li>
+  <li><strong>Level 1, while coding.</strong> Scan the codebase for the practices it already follows, verify them with the tech lead, and encode them as rules the coding agent reads.</li>
+  <li><strong>Level 2, before the PR.</strong> An AI self-review against team standards. The PR description states what the AI did and what context it was given, and PRs over about 400 lines of real change get split or justified.</li>
+  <li><strong>Level 3, on the PR.</strong> An AI reviewer with a repo-specific config, started small and grown monthly from the label data.</li>
+  <li><strong>A technical representative per team</strong> owns the loop, about 2–3 hours a week. Whoever resolves a comment labels it: noise, inaccurate, or a real finding by severity.</li>
 </ul>
 </section>
 
+<section class="cs-sec" id="metrics"><h2><a href="#metrics">Measuring it</a></h2>
+<div class="tbl-wrap"><table>
+  <thead><tr><th>Kind</th><th>Metrics</th></tr></thead>
+  <tbody>
+    <tr><td>Primary</td><td>Time to review and merge · PR size · review rounds per PR · human comments per PR · post-merge rework</td></tr>
+    <tr><td>Guardrail</td><td>Actionable-comment ratio · approvals without comment on non-trivial PRs · reviewer load</td></tr>
+    <tr><td>Learning loop</td><td>Weekly label counts: real findings vs noise · corrections captured per review</td></tr>
+  </tbody>
+</table></div>
+<p>Metrics are measured at the process level, <strong>never per person</strong>. Once a metric is tied to an individual it gets gamed, and the data stops meaning anything.</p>
+</section>
+
 <section class="cs-sec" id="decisions"><h2><a href="#decisions">Key decisions</a></h2>
-<div class="decision"><h3>Measure before scaling</h3><p>Pilots with three product teams came first, with the same metrics everywhere. The decision to go wider was made on those numbers, not on how the tool felt.</p><p class="tradeoff"><span>Trade-off</span>Slower rollout than switching it on for everyone.</p></div>
-<div class="decision"><h3>Let AI review block merges on pilot repos</h3><p>Advisory comments are easy to ignore. Making them part of the merge gate on pilot repos showed whether the comments were worth acting on.</p><p class="tradeoff"><span>Trade-off</span>Noisy rules block real work, so they had to be tuned per repo.</p></div>
-<div class="decision"><h3>Re-evaluate vendors when pricing changes</h3><p>When the vendor raised prices, I ran a new evaluation instead of renewing by default. The metrics made the comparison concrete.</p><p class="tradeoff"><span>Trade-off</span>Evaluation time, on top of running the pilots.</p></div>
+<div class="decision"><h3>Baseline first, then a small pilot</h3><p>Each pilot repo was measured for about a week before anything changed, so results compare a team to its own past, not to another team. A dip in weeks one and two was expected and called out in advance.</p><p class="tradeoff"><span>Trade-off</span>Slower than switching it on for everyone.</p></div>
+<div class="decision"><h3>A go/no-go gate on noise</h3><p>Noise is the main reason teams abandon AI review. The pilot only widens once at least half of AI comments are actionable. If it doesn’t get there in a month, we go back to the drawing board, and a second tool is tried on one repo against the same labelled data.</p><p class="tradeoff"><span>Trade-off</span>A hard gate can stop a rollout leadership wants. That is the point.</p></div>
+<div class="decision"><h3>Tune weekly, not once per cycle</h3><p>With a few weeks to earn reviewers’ trust, a noisy config has to be fixed fast. Reps review the labels weekly and feed changes back into the config.</p><p class="tradeoff"><span>Trade-off</span>Ongoing time from each team’s representative.</p></div>
+</section>
+
+<section class="cs-sec" id="lessons"><h2><a href="#lessons">What we learned</a></h2>
+<div class="lesson"><h3>Standards reached the reviewer but not the coding agent</h3><p>Teams that already had agent rules found the new standards only reached the PR reviewer. The agent writing the code kept its old assumptions, so a repo generated code that its own config then flagged.</p><p class="change"><span>Next time</span>Treat it as reconciliation, not generation: one canonical standards file per repo, and a skill that syncs every AI-facing artifact from it and surfaces conflicts instead of duplicating them.</p></div>
 </section>
 
 <section class="cs-sec" id="outcome"><h2><a href="#outcome">Outcome</a></h2>
 <ul>
-  <li>AI review now blocks merges on pilot repos.</li>
-  <li>A security scan of the domain’s two main repos found no High or Critical issues.</li>
-  <li>In my home domain, the median time to first human review is <strong>1.2 hours</strong>.</li>
+  <li>AI review is a required step on pilot repos; humans still approve every merge.</li>
+  <li>A security scan of my domain’s two main repos found no High or Critical issues.</li>
+  <li>In my domain, the median time to first human review is <strong>1.2 hours</strong>.</li>
+  <li>Led the vendor re-evaluation when pricing changed, using the labelled data rather than impressions. We kept the current tool and are building our own review skills to cover what it does, so the process doesn’t depend on one vendor.</li>
 </ul>
 </section>
 <nav class="pager" aria-label="More case studies">
@@ -84,6 +95,5 @@
     <span class="foot-links"><a href="https://www.linkedin.com/in/chamindu-udakara/">LinkedIn</a><a href="https://github.com/Chamindu36">GitHub</a><a href="https://medium.com/@cudakara">Medium</a></span>
   </div>
 </footer>
-<script src="../../assets/site.js"></script>
 </body>
 </html>

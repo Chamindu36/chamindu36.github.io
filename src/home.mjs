@@ -1,4 +1,4 @@
-import { SITE, nums } from './lib.mjs';
+import { SITE } from './lib.mjs';
 
 export function home(WORK) {
   const featured = WORK.filter((w) => !w.earlier);
@@ -13,25 +13,23 @@ export function home(WORK) {
   </a></li>`;
 
   return `
-<section class="intro">
-  <h1>Hey, I'm Chamindu.</h1>
-  <p class="lede">I'm a <strong>${SITE.role}</strong> in Amsterdam. I build and run <strong>backend, infrastructure and data platforms</strong>, and move them to new architectures without switching them off.</p>
-  <div class="chips">
-    <span class="pill t-mint">Staff Engineer at Fashion Cloud</span>
-    <span class="pill t-sky">Amsterdam</span>
-    <span class="pill t-lav">Work-authorised in the Netherlands</span>
+<section class="hero">
+  <div>
+    <span class="h-pill"><i></i>Amsterdam, Netherlands · work-authorised</span>
+    <h1>Chamindu <span>Rathnaweera</span></h1>
+    <p class="h-role"><strong>${SITE.role}</strong> · ${SITE.focus}</p>
+    <p class="h-tag">I build and run the platforms that move product data at scale, and move them to new architectures without switching them off. Eight years across API management, FinTech and data platforms.</p>
+    <div class="h-stats">
+      <div class="h-stat t-mint"><b>50M</b><span>records migrated on a live system</span></div>
+      <div class="h-stat t-lav"><b>80M+</b><span>records a month through my pipeline</span></div>
+      <div class="h-stat t-peach"><b>450M</b><span>API requests a month in my domain</span></div>
+    </div>
+    <div class="h-ctas">
+      <a class="btn solid" href="#work">View my work ↓</a>
+      <a class="btn" href="#contact">Get in touch →</a>
+    </div>
   </div>
-  <ol class="timeline">
-    <li><b>2018</b>Started in R&amp;D at <em>WSO2</em>, working on API management.</li>
-    <li><b>2022</b>Built a regulated <em>trust-accounting platform</em> for Australian real estate.</li>
-    <li><b>2023</b>Technical lead for a <em>13-engineer data platform</em> team.</li>
-    <li><b>2024</b>Joined <em>Fashion Cloud</em>. Staff Engineer since 2026, owning the Brand Data domain.</li>
-  </ol>
-  ${nums([
-    ['50M', 'records migrated on a live system'],
-    ['80M+', 'records a month through my pipeline'],
-    ['450M', 'API requests a month in my domain'],
-  ])}
+  <div class="h-photo"><img src="assets/profile.jpg" alt="Chamindu Rathnaweera" width="380" height="380" /></div>
 </section>
 
 <h2 class="h-sec" id="work">Case studies <small>2026 at Fashion Cloud</small></h2>
@@ -59,11 +57,18 @@ export function home(WORK) {
 <h2 class="h-sec">Kind words</h2>
 <div class="quotes">
   <blockquote class="quote"><p>“The expectations set for Chamindu and his team were huge, however through several cycles of design, development and testing they were able to deliver the most faultless software project I have ever been involved with.”</p><footer><b>Paul Nees</b> · Finance · Property · Technology</footer></blockquote>
+  <blockquote class="quote"><p>“Chamindu demonstrated exemplary leadership by successfully leading a team in designing, building, and implementing a Trust Accounting system handling $2M/month across 10,000+ properties. His automation reduced manual efforts by 50% and ensured compliance with financial regulations.”</p><footer><b>Haritha Wickremasinghe</b> · Technical Lead · Consultant</footer></blockquote>
   <blockquote class="quote"><p>“When Chamindu is responsible for any activity he gives it his wholehearted attention and energy.”</p><footer><b>Dr. Dilini Thushara Kulawansa</b> · Academic · Researcher</footer></blockquote>
 </div>
 
 <h2 class="h-sec" id="about">About</h2>
 <div class="about">
+  <ol class="timeline" style="margin:0 0 28px">
+    <li><b>2018</b>Started in R&amp;D at <em>WSO2</em>, working on API management.</li>
+    <li><b>2022</b>Built a regulated <em>trust-accounting platform</em> for Australian real estate.</li>
+    <li><b>2023</b>Technical lead for a <em>13-engineer data platform</em> team.</li>
+    <li><b>2024</b>Joined <em>Fashion Cloud</em>. Staff Engineer since 2026, owning the Brand Data domain.</li>
+  </ol>
   <p>I started in R&amp;D at WSO2 on API management, moved into regulated FinTech, then data platforms. The common thread is <strong>systems other people depend on, changed while they keep running</strong>. I write decisions down, I treat cost as a design input, and I'd rather ship a boring migration than an exciting outage.</p>
   <p>Outside work: calisthenics (still chasing the front lever) and anime.</p>
   <dl class="kv">

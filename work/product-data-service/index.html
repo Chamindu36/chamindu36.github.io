@@ -4,22 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>One source of truth for product data · Chamindu Rathnaweera</title>
-<meta name="description" content="Replaced per-team copies of product data, and a 7-hour stale full sync, with one event-driven service that every domain reads from." />
+<meta name="description" content="Replaced several drifting copies of product data, and a 7-hour stale full sync, with one service that publishes each product once, at the level each team needs." />
 <meta property="og:title" content="One source of truth for product data · Chamindu Rathnaweera" />
-<meta property="og:description" content="Replaced per-team copies of product data, and a 7-hour stale full sync, with one event-driven service that every domain reads from." />
+<meta property="og:description" content="Replaced several drifting copies of product data, and a 7-hour stale full sync, with one service that publishes each product once, at the level each team needs." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../../assets/site.css" />
-<script>
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', t);
-  })();
-</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,9 +23,6 @@
       <a href="../.././#decisions">Decisions</a>
       <a href="../.././#about">About</a>
       <a href="../.././#contact">Contact</a>
-      <button class="theme" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-        <span class="i-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
-      </button>
     </nav>
   </div>
 </header>
@@ -42,36 +31,57 @@
   <header class="cs-head">
     <div class="eyebrow"><span>2026</span><span>·</span><span class="pill t-sky">Phase 1 live</span></div>
     <h1>One source of truth for product data</h1>
-    <p class="lede">Every domain kept its own copy of product data and worked out product variants its own way, so the same product looked different on different surfaces. I designed the service that replaced those copies.</p>
+    <p class="lede">Product data was processed well, but there was no way to hand it to the rest of the company. Every team kept its own copy and derived product variants its own way, so the same product looked different depending on where a retailer looked. I designed the service that replaces those copies.</p>
   </header>
-<dl class="facts"><div><dt>Role</dt><dd>Architect and owner</dd></div><div><dt>Timeline</dt><dd>2026 · phase 1 live</dd></div><div><dt>Audience</dt><dd>Presented to the leadership council and the engineering-wide architecture forum</dd></div><div><dt>Stack</dt><dd>Kinesis · ECS Fargate · TypeScript · OpenAPI · event catalog · SLOs</dd></div></dl>
-<div class="nums t-sky"><div class="num"><b>~7h</b><span>end-to-end freshness</span></div><div class="num"><b>24h</b><span>freshness promised to customers</span></div><div class="num"><b>2K</b><span>products per request, load-tested</span></div></div>
+<dl class="facts"><div><dt>Role</dt><dd>Architect and owner · took it through the leadership council and the engineering-wide architecture forum</dd></div><div><dt>Timeline</dt><dd>2026 · phase 1 live, phases 2–3 planned</dd></div><div><dt>Consumers</dt><dd>Search, ordering surfaces, analytics, showroom, the retailer-facing API</dd></div><div><dt>Stack</dt><dd>Kinesis · ECS Fargate · Lambda · TypeScript SDK on npm · OpenAPI · event catalog · SLO dashboard</dd></div></dl>
+<div class="nums t-sky"><div class="num"><b>~7h</b><span>end-to-end freshness (5h processing + 2h delivery)</span></div><div class="num"><b>24h</b><span>freshness promised to customers</span></div><div class="num"><b>3</b><span>consuming services live, 5 more planned</span></div></div>
 <ul class="toc">
-  <li><a href="#context">Context</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#decisions">Key decisions</a></li><li><a href="#outcome">Outcome</a></li>
+  <li><a href="#context">Context</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#decisions">Key decisions</a></li>
+  <li><a href="#phases">Phases</a></li><li><a href="#open">Open questions</a></li><li><a href="#outcome">Outcome</a></li>
 </ul>
 
 <section class="cs-sec" id="context"><h2><a href="#context">Context</a></h2>
-<p>Product data has three natural levels: a <strong>style</strong>, its <strong>colours</strong>, and their <strong>sizes</strong>. Each team that needed product data copied it and derived those levels with its own logic. The copies drifted, so a product could show different variants depending on where you looked.</p>
-<p>The fallback for keeping copies in step was a legacy full sync that took about seven hours and served stale data in the meantime. That put the company’s 24-hour freshness promise to customers, a company-level goal for 2026, at risk.</p>
+<p>Product data has three natural levels: a <strong>style</strong> is the garment, a <strong>colour</strong> is that garment in one colour, and a <strong>size</strong> is one sellable item. Different teams work at different levels, and because nobody handed them those levels, each team derived them with its own logic.</p>
+<p>The problems this caused:</p>
+<ul>
+  <li><strong>Inconsistency.</strong> Copies synced on their own schedules, so a retailer could see one thing on one surface and something else on another. Nobody could say how current the data was on a given surface.</li>
+  <li><strong>Stale data.</strong> When the event queue backed up, one consumer fell back to a full sync that took about seven hours and served old data meanwhile. That put the company’s 24-hour freshness promise to customers at risk.</li>
+  <li><strong>“Colour” and “size” meant different things</strong> to different teams, so two teams could disagree about the same product.</li>
+  <li><strong>Every new capability needed a migration per consumer.</strong> Product video, for example, existed in the data but reached no customer-facing surface.</li>
+  <li><strong>Deletions didn’t propagate</strong>: consumers kept serving a removed product until their next full sync.</li>
+</ul>
 </section>
 
 <section class="cs-sec" id="architecture"><h2><a href="#architecture">Architecture</a></h2>
-<figure class="fig"><svg class="dg" viewBox="0 0 760 330" role="img" aria-label="Product data service" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect class="dg-group" x="230" y="20" width="280" height="290" rx="14"/><text class="dg-glabel" x="244" y="40">Product data service</text><line class="dg-edge" x1="180" y1="168" x2="257" y2="168" marker-end="url(#ah)"/><text class="dg-elabel" x="218.5" y="161" text-anchor="middle">publishes</text><line class="dg-edge" x1="480" y1="82" x2="567.0001851680402" y2="81.03333127591067" marker-end="url(#ah)"/><line class="dg-edge" x1="480" y1="168" x2="567.0016652790625" y2="165.0999444906979" marker-end="url(#ah)"/><line class="dg-edge" x1="480" y1="248" x2="567.0001851680402" y2="247.03333127591065" marker-end="url(#ah)"/><g class="dg-node t-mint"><rect x="20" y="140" width="160" height="56" rx="12"/><text class="dg-label" x="100" y="165" text-anchor="middle">Product pipeline</text><text class="dg-sub" x="100" y="182" text-anchor="middle">ingests brand feeds</text></g><g class="dg-node t-sky"><rect x="260" y="56" width="220" height="64" rx="12"/><text class="dg-label" x="370" y="85" text-anchor="middle">Event streams</text><text class="dg-sub" x="370" y="102" text-anchor="middle">style · colour · size</text></g><g class="dg-node t-sky"><rect x="260" y="140" width="220" height="56" rx="12"/><text class="dg-label" x="370" y="165" text-anchor="middle">Query API + SDK</text><text class="dg-sub" x="370" y="182" text-anchor="middle">one contract, typed</text></g><g class="dg-node t-sky"><rect x="260" y="220" width="220" height="56" rx="12"/><text class="dg-label" x="370" y="245" text-anchor="middle">Replay</text><text class="dg-sub" x="370" y="262" text-anchor="middle">backfill per consumer</text></g><g class="dg-node t-plain"><rect x="570" y="56" width="170" height="50" rx="12"/><text class="dg-label" x="655" y="85.5" text-anchor="middle">Retailer API</text></g><g class="dg-node t-plain"><rect x="570" y="140" width="170" height="50" rx="12"/><text class="dg-label" x="655" y="169.5" text-anchor="middle">Marketplace feeds</text></g><g class="dg-node t-plain"><rect x="570" y="222" width="170" height="50" rx="12"/><text class="dg-label" x="655" y="251.5" text-anchor="middle">Other domains</text></g></svg><figcaption>The pipeline publishes once. Consumers subscribe to events, query the API through an SDK, or replay history to backfill.</figcaption></figure>
-<p>The service publishes product data <strong>once, at each of the three levels</strong>, and gives consumers three ways to read it: subscribe to the event streams, query the API, or replay past events to build their own view.</p>
+<figure class="fig"><svg class="dg" viewBox="0 0 760 230" role="img" aria-label="Before: copies of product data" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect class="dg-group" x="10" y="10" width="740" height="210" rx="14"/><text class="dg-glabel" x="24" y="30">Before</text><line class="dg-edge" x1="180" y1="118" x2="237" y2="118" marker-end="url(#ah)"/><line class="dg-edge" x1="410" y1="118" x2="477.6573935716709" y2="63.874085142663276" marker-end="url(#ah)"/><line class="dg-edge" x1="410" y1="118" x2="477" y2="118" marker-end="url(#ah)"/><line class="dg-edge dashed" x1="180" y1="140" x2="477.01908302900324" y2="173.66216274328704" marker-end="url(#ah)"/><g class="dg-node t-mint"><rect x="30" y="90" width="150" height="56" rx="12"/><text class="dg-label" x="105" y="115" text-anchor="middle">Product pipeline</text><text class="dg-sub" x="105" y="132" text-anchor="middle">source of truth</text></g><g class="dg-node t-peach"><rect x="240" y="90" width="170" height="56" rx="12"/><text class="dg-label" x="325" y="115" text-anchor="middle">Platform copy</text><text class="dg-sub" x="325" y="132" text-anchor="middle">size level, patched</text></g><g class="dg-node t-peach"><rect x="480" y="40" width="250" height="44" rx="12"/><text class="dg-label" x="605" y="66.5" text-anchor="middle">Domain A derives colours</text></g><g class="dg-node t-peach"><rect x="480" y="96" width="250" height="44" rx="12"/><text class="dg-label" x="605" y="122.5" text-anchor="middle">Domain B derives sizes</text></g><g class="dg-node t-peach"><rect x="480" y="152" width="250" height="44" rx="12"/><text class="dg-label" x="605" y="178.5" text-anchor="middle">Domain C: separate path</text></g></svg><figcaption>Before: a downstream copy everyone treated as the truth, with each team re-deriving the levels it needed.</figcaption></figure>
+<figure class="fig"><svg class="dg" viewBox="0 0 760 330" role="img" aria-label="After: one service, three levels" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect class="dg-group" x="230" y="20" width="280" height="290" rx="14"/><text class="dg-glabel" x="244" y="40">Product data service</text><line class="dg-edge" x1="180" y1="168" x2="257" y2="168" marker-end="url(#ah)"/><text class="dg-elabel" x="218.5" y="161" text-anchor="middle">publishes</text><line class="dg-edge" x1="480" y1="82" x2="567.0001851680402" y2="81.03333127591067" marker-end="url(#ah)"/><line class="dg-edge" x1="480" y1="168" x2="567.0016652790625" y2="165.0999444906979" marker-end="url(#ah)"/><line class="dg-edge" x1="480" y1="248" x2="567.0001851680402" y2="247.03333127591065" marker-end="url(#ah)"/><g class="dg-node t-mint"><rect x="20" y="140" width="160" height="56" rx="12"/><text class="dg-label" x="100" y="165" text-anchor="middle">Product pipeline</text><text class="dg-sub" x="100" y="182" text-anchor="middle">processes once</text></g><g class="dg-node t-sky"><rect x="260" y="56" width="220" height="64" rx="12"/><text class="dg-label" x="370" y="85" text-anchor="middle">Three event streams</text><text class="dg-sub" x="370" y="102" text-anchor="middle">style · colour · size</text></g><g class="dg-node t-sky"><rect x="260" y="140" width="220" height="56" rx="12"/><text class="dg-label" x="370" y="165" text-anchor="middle">REST API + SDK</text><text class="dg-sub" x="370" y="182" text-anchor="middle">typed contract</text></g><g class="dg-node t-sky"><rect x="260" y="220" width="220" height="56" rx="12"/><text class="dg-label" x="370" y="245" text-anchor="middle">Replay + full copy</text><text class="dg-sub" x="370" y="262" text-anchor="middle">bootstrap or recover</text></g><g class="dg-node t-plain"><rect x="570" y="56" width="170" height="50" rx="12"/><text class="dg-label" x="655" y="78" text-anchor="middle">Colour-level users</text><text class="dg-sub" x="655" y="95" text-anchor="middle">analytics</text></g><g class="dg-node t-plain"><rect x="570" y="140" width="170" height="50" rx="12"/><text class="dg-label" x="655" y="162" text-anchor="middle">Size-level users</text><text class="dg-sub" x="655" y="179" text-anchor="middle">showroom</text></g><g class="dg-node t-plain"><rect x="570" y="222" width="170" height="50" rx="12"/><text class="dg-label" x="655" y="244" text-anchor="middle">Retailer API</text><text class="dg-sub" x="655" y="261" text-anchor="middle">style level</text></g></svg><figcaption>After: the owning domain publishes each level once. Teams subscribe to the level they work at, query the API, or replay history to rebuild their view.</figcaption></figure>
 </section>
 
 <section class="cs-sec" id="decisions"><h2><a href="#decisions">Key decisions</a></h2>
-<div class="decision"><h3>One stream per product level</h3><p>Style, colour and size each get their own stream, so a consumer that only needs styles doesn’t process millions of size updates, and nobody has to re-derive the levels.</p><p class="tradeoff"><span>Trade-off</span>Three streams to operate and keep consistent instead of one.</p></div>
-<div class="decision"><h3>Contracts first: OpenAPI, an event catalog and an SDK on npm</h3><p>Adoption across domains is the hard part, not the code. A published contract and a typed SDK make the right integration the easy one.</p><p class="tradeoff"><span>Trade-off</span>Contracts have to be versioned and kept backwards-compatible from day one.</p></div>
-<div class="decision"><h3>Replay instead of full syncs</h3><p>A new consumer backfills by replaying events, with authorization checked per consumer, rather than waiting for a seven-hour full sync.</p><p class="tradeoff"><span>Trade-off</span>Event history has to be retained and replay protected, so one consumer cannot read another’s scope.</p></div>
-<div class="decision"><h3>Freshness as a published SLO</h3><p>Freshness is measured end to end and published, so “is the data fresh?” has a number behind it, not an opinion.</p><p class="tradeoff"><span>Trade-off</span>Publishing an SLO means owning it when it is missed.</p></div>
+<div class="decision"><h3>Centralise the definition of a product, not what teams do with it</h3><p>The service delivers the product. Presentation, merchandising rules, a team’s own metrics, and per-customer field mapping stay with the team that owns them. Otherwise the service becomes the place every team’s business logic goes to hide.</p><p class="tradeoff"><span>Trade-off</span>Teams still own some transformation code. The boundary has to be defended in every review.</p></div>
+<div class="decision"><h3>One stream per product level</h3><p>Style, colour and size each get their own stream, so a team that works at colour level never processes size updates, and never re-derives a level itself.</p><p class="tradeoff"><span>Trade-off</span>Three streams to operate and keep consistent instead of one.</p></div>
+<div class="decision"><h3>Contracts agreed before building, not reviewed after</h3><p>Publishing “colour” defines what a colour is for the whole company. If a team disagrees after integrating, the fix is re-opening a company-wide definition with code already written against it. So the contracts went through sign-off with the leads of the consuming teams first.</p><p class="tradeoff"><span>Trade-off</span>Slower start. Agreement takes longer than review.</p></div>
+<div class="decision"><h3>Backwards compatible from day one</h3><p>The existing distribution path keeps running, and the platform’s own copy stays in place and simply gets fresher. Teams move to the new streams on their own schedule.</p><p class="tradeoff"><span>Trade-off</span>Two paths to run until the last consumer moves.</p></div>
+<div class="decision"><h3>Freshness as a published SLO</h3><p>The target is ready about seven hours after processing starts: roughly five to process with media, up to two to build and deliver. It is published on a dashboard teams can see, so nobody has to ask how fresh their data is.</p><p class="tradeoff"><span>Trade-off</span>We can measure what we publish, but not whether a consumer has stored it. The SLO covers delivery, not consumption.</p></div>
+</section>
+
+<section class="cs-sec" id="phases"><h2><a href="#phases">Phases</a></h2>
+<ul class="phases">
+  <li><span class="when">Phase 1 · live</span><span><b>Streams on all three levels, REST API, contracts agreed.</b> First consumer in production.</span></li>
+  <li><span class="when">Phase 2</span><span><b>Consumer tooling with replay, and an on-demand full or filtered copy.</b> The new retailer-facing API becomes a consumer, collapsing a multi-step chain into one.</span></li>
+  <li><span class="when">Phase 3</span><span><b>Remaining teams onboard directly.</b> Retailer features on top: image-change notifications and on-demand image variants.</span></li>
+</ul>
+</section>
+
+<section class="cs-sec" id="open"><h2><a href="#open">Open questions I took to leadership</a></h2>
+<div class="lesson"><h3>What does it mean for a product to be deleted?</h3><p>Has it stopped existing, or is it no longer orderable but still referenceable from last season’s orders? Engineering can’t pick that answer, and whatever is decided becomes the deletion contract for the whole company.</p><p class="change"><span>Next time</span>Decide deletion semantics and retention before publishing delete events, not after consumers have built on a guess.</p></div>
 </section>
 
 <section class="cs-sec" id="outcome"><h2><a href="#outcome">Outcome</a></h2>
 <ul>
-  <li>End-to-end freshness of about <strong>7 hours, well inside the 24-hour promise</strong>.</li>
-  <li>First production consumer live: an internal team’s marketplace image integration, load-tested at 2,000 products per request.</li>
-  <li>The retailer-facing API rewrite reads from this service instead of keeping another copy (see <a href="../content-api/">Content API</a>).</li>
+  <li>Freshness of about <strong>7 hours end to end, well inside the 24-hour promise</strong>.</li>
+  <li><strong>Three consuming services live</strong>, with the remaining five planned. The first was an internal team generating marketplace-specific image variants from the API, load-tested at 2,000 products per request.</li>
+  <li>The retailer-facing API rewrite reads from this service instead of keeping a third copy (see <a href="../content-api/">Content API</a>).</li>
 </ul>
 </section>
 <nav class="pager" aria-label="More case studies">
@@ -85,6 +95,5 @@
     <span class="foot-links"><a href="https://www.linkedin.com/in/chamindu-udakara/">LinkedIn</a><a href="https://github.com/Chamindu36">GitHub</a><a href="https://medium.com/@cudakara">Medium</a></span>
   </div>
 </footer>
-<script src="../../assets/site.js"></script>
 </body>
 </html>

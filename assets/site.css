@@ -1,6 +1,6 @@
 /* =========================================================
    Chamindu Rathnaweera — portfolio
-   Minimal reading layout · pastel tones · light / dark
+   Minimal reading layout · pastel tones · light
    ========================================================= */
 
 :root {
@@ -28,25 +28,6 @@
   --shadow: 0 1px 2px rgba(36, 35, 43, .04), 0 4px 16px rgba(36, 35, 43, .04);
 }
 
-[data-theme='dark'] {
-  --bg: #16151c;
-  --surface: #1e1d26;
-  --text: #ecebf2;
-  --muted: #a6a4b3;
-  --faint: #6f6d7c;
-  --line: #2c2b36;
-  --link: #8fdcc4;
-
-  --mint-bg: #1d3730;   --mint-ink: #9fe0c8;
-  --lav-bg: #2a2547;    --lav-ink: #c9beff;
-  --peach-bg: #40281e;  --peach-ink: #ffbe9c;
-  --butter-bg: #3a3218; --butter-ink: #f0d779;
-  --sky-bg: #1c3046;    --sky-ink: #a9d1f6;
-  --rose-bg: #3e222e;   --rose-ink: #f4aac8;
-
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3);
-}
-
 /* ── base ─────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
@@ -55,7 +36,6 @@ body {
   margin: 0; background: var(--bg); color: var(--text);
   font-family: var(--serif); font-size: 18px; line-height: 1.7;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-  transition: background-color .2s, color .2s;
 }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -77,10 +57,6 @@ img, svg { max-width: 100%; }
 .nav { display: flex; align-items: center; gap: 4px; font-family: var(--sans); font-size: 14px; }
 .nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; }
 .nav a:hover { color: var(--text); background: var(--line); }
-.theme { margin-left: 6px; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
-.theme:hover { color: var(--text); }
-.i-moon { display: none; } [data-theme='dark'] .i-sun { display: none; } [data-theme='dark'] .i-moon { display: inline; }
-.i-sun, .i-moon { line-height: 0; }
 
 .site-foot { border-top: 1px solid var(--line); margin-top: 96px; padding: 28px 0 40px; font-family: var(--sans); font-size: 13px; color: var(--faint); }
 .foot-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -268,4 +244,51 @@ td:first-child { font-weight: 600; white-space: nowrap; }
   .num { padding: 12px; }
   .num b { font-size: 21px; }
   .num span { font-size: 12px; }
+}
+
+/* ── hero (home) ──────────────────────────────────────── */
+body.home {
+  background:
+    radial-gradient(900px 560px at 5% -5%, #d6efe4 0%, transparent 62%),
+    radial-gradient(700px 480px at 95% 0%, #ebe6fb 0%, transparent 60%),
+    radial-gradient(600px 400px at 60% 40%, #fde7dc55 0%, transparent 60%),
+    var(--bg);
+  background-repeat: no-repeat;
+}
+body.home .site-head { background: color-mix(in srgb, var(--bg) 70%, transparent); border-bottom-color: transparent; }
+body.home .head-row { max-width: 1148px; }
+.hero {
+  width: min(1100px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%);
+  display: grid; grid-template-columns: 1.45fr 1fr; gap: 56px; align-items: center; padding: 64px 0 40px;
+}
+.h-pill { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 13.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; box-shadow: var(--shadow); }
+.h-pill i { width: 8px; height: 8px; border-radius: 50%; background: #6fcf9f; box-shadow: 0 0 0 4px #dff3ea; }
+.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(48px, 7vw, 84px); line-height: 1.02; letter-spacing: -.03em; margin: 24px 0 22px; }
+.hero h1 span { display: block; color: var(--mint-ink); }
+.h-role { font-family: var(--sans); font-size: 18px; color: var(--muted); margin-bottom: 18px; }
+.h-role strong { color: var(--text); font-weight: 600; }
+.h-tag { font-size: 19px; color: var(--muted); line-height: 1.65; max-width: 620px; }
+.h-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 170px)); gap: 12px; margin: 28px 0 30px; }
+.h-stat { background: var(--tone-bg); border-radius: 16px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--tone-ink) 14%, transparent); }
+.h-stat b { display: block; font-family: var(--mono); font-weight: 500; font-size: 26px; color: var(--tone-ink); letter-spacing: -.02em; line-height: 1.2; }
+.h-stat span { display: block; font-family: var(--sans); font-size: 13px; color: var(--tone-ink); opacity: .85; line-height: 1.4; margin-top: 4px; }
+.h-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.h-ctas .btn { padding: 13px 22px; font-size: 15.5px; border-radius: 14px; }
+.btn.solid { background: var(--mint-ink); color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(42, 111, 95, .22); }
+.btn.solid:hover { background: #235e51; }
+.h-photo { position: relative; justify-self: center; width: 100%; max-width: 380px; }
+.h-photo::before { content: ''; position: absolute; inset: -14px -14px 14px 14px; border-radius: 30px; background: linear-gradient(135deg, var(--lav-bg), var(--peach-bg)); z-index: 0; }
+.h-photo img { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 26px; border: 6px solid #fff; box-shadow: 0 18px 40px rgba(36, 35, 43, .12); }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; }
+  .h-photo { order: -1; justify-self: start; max-width: 150px; }
+  .h-photo::before { inset: -8px -8px 8px 8px; border-radius: 22px; }
+  .h-photo img { border-radius: 20px; border-width: 4px; }
+  .hero h1 { margin-top: 18px; }
+  .h-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .h-stat { padding: 12px; }
+  .h-stat b { font-size: 20px; }
+  .h-stat span { font-size: 11.5px; }
+  .h-role { font-size: 16px; } .h-tag { font-size: 17.5px; }
 }

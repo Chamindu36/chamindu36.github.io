@@ -9,7 +9,7 @@ const ICON = {
  * Wrap page content in the shared shell.
  * root: relative path back to site root ('' for home, '../../' for /work/slug/)
  */
-export function layout({ title, description, body, root = '', path = '/' }) {
+export function layout({ title, description, body, root = '', path = '/', bodyClass = '' }) {
   const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.role} · ${SITE.focus}`;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -23,18 +23,10 @@ export function layout({ title, description, body, root = '', path = '/' }) {
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="${root}assets/site.css" />
-<script>
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', t);
-  })();
-</script>
 </head>
-<body>
+<body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
@@ -44,9 +36,6 @@ export function layout({ title, description, body, root = '', path = '/' }) {
       <a href="${root}./#decisions">Decisions</a>
       <a href="${root}./#about">About</a>
       <a href="${root}./#contact">Contact</a>
-      <button class="theme" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-        <span class="i-sun">${ICON.sun}</span><span class="i-moon">${ICON.moon}</span>
-      </button>
     </nav>
   </div>
 </header>
@@ -59,7 +48,6 @@ ${body}
     <span class="foot-links"><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.github}">GitHub</a><a href="${SITE.medium}">Medium</a></span>
   </div>
 </footer>
-<script src="${root}assets/site.js"></script>
 </body>
 </html>
 `;
