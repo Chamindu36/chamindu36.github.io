@@ -48,6 +48,7 @@ ${body}
     <span class="foot-links"><a href="${SITE.linkedin}">LinkedIn</a><a href="${SITE.github}">GitHub</a><a href="${SITE.medium}">Medium</a></span>
   </div>
 </footer>
+<script src="${root}assets/site.js"></script>
 </body>
 </html>
 `;

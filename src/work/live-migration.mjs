@@ -48,7 +48,7 @@ export default {
   slug: 'live-migration',
   year: '2024–26',
   title: 'Retiring a legacy pipeline without stopping it',
-  short: 'Moved 635 brands and ~50M records onto a new orchestrated pipeline while retailers kept receiving data. No big-bang cutover.',
+  short: 'Moved 600+ brands and ~50M records onto a new orchestrated pipeline while retailers kept receiving data. No big-bang cutover.',
   lede: 'The company’s product data ran through a legacy event-driven pipeline that was hard to debug and could not carry new data models. Over two years we built its replacement and moved every brand across, one at a time, on a live system.',
   status: 'Completed Oct 2026',
   tone: 'mint',
@@ -61,7 +61,7 @@ ${facts([
   ['Stack', 'Dagster · Node.js / TypeScript · AWS ECS · MongoDB · S3 · Terraform'],
 ])}
 ${nums([
-  ['635', 'brands migrated'],
+  ['600+', 'brands migrated'],
   ['~50M', 'records moved on a live system'],
   ['0', 'rollbacks after go-live'],
   ['2 days → ≤5h', 'largest feed, end to end'],

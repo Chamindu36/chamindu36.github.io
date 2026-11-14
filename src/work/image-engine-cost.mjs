@@ -43,14 +43,14 @@ export default {
   body: () => `
 ${facts([
   ['Role', 'Discovery, design and implementation lead · cost investigation lead'],
-  ['Timeline', '2026 · phase 1 delivered; phases 2–3 with three other teams'],
-  ['Partners', 'Platform team and finance; three teams for the vendor exit'],
+  ['Timeline', '2026 · phase 1 delivered'],
+  ['Partners', 'Platform team and finance'],
   ['Stack', 'Node.js · Sharp (libvips) · ECS Fargate · S3 · VPC endpoints · Terraform'],
 ])}
 ${nums([
   ['0%', 'failures, vs 23.6% with the vendor'],
   ['−59%', 'cost of a 745K-image migration'],
-  ['−80%', 'vendor usage so far'],
+  ['745K', 'production images in the side-by-side test'],
 ], 'peach')}
 <ul class="toc">
   <li><a href="#context">Context</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#decisions">Key decisions</a></li>
@@ -93,12 +93,12 @@ ${section('results', 'Results', `
   <thead><tr><th>Measure</th><th>Vendor</th><th>In-house engine</th></tr></thead>
   <tbody>
     <tr><td>Failures (1,000-image benchmark)</td><td>23.6%</td><td>0%</td></tr>
-    <tr><td>Network-gateway cost for processing</td><td>about two-thirds of the migration bill</td><td>zero</td></tr>
+    <tr><td>Network-gateway cost for processing</td><td>the largest line</td><td>zero</td></tr>
     <tr><td>Total cost, 745K-image migration</td><td>baseline</td><td>59% lower</td></tr>
     <tr><td>Wall-clock time per 1,000 images</td><td>~10 min, adjusted for retries</td><td>~25 min, still being tuned</td></tr>
   </tbody>
 </table></div>
-<p>Across the company, use of the vendor is down to about 20% of what it was; the rest moves as the other teams finish their phases. The engine is slower per batch today, and the table says so. It is cheaper, it doesn’t fail, and the remaining gap came down from 6× to 2.4× through configuration alone.</p>
+<p>The engine is slower per batch today, and the table says so. It is cheaper, it doesn’t fail, and the remaining gap came down from 6× to 2.4× through configuration alone.</p>
 `)}
 
 ${section('lessons', 'What went wrong', `
@@ -108,13 +108,13 @@ ${lesson('The first production run took 48 seconds per image',
 `)}
 
 ${section('cost', 'The wider cost work', `
-<p>Large migrations caused network and storage spikes that nobody could explain, and there was no cost breakdown per system. What I changed:</p>
+<p>Large migrations caused cost spikes nobody could explain, and there was no cost breakdown per system. What I changed:</p>
 <ul>
-  <li><strong>Found a recurring network cost leak</strong>: monitoring sidecars were pulling their images over the public internet. I shipped a fix using a private image registry the same day.</li>
-  <li><strong>Moved download-heavy jobs to public subnets</strong>, so they no longer pay gateway fees, and recorded the decision in an ADR.</li>
+  <li><strong>Found a recurring network-cost leak</strong> and shipped the fix the same day.</li>
+  <li><strong>Moved download-heavy jobs</strong> so they no longer pay network-gateway fees, and recorded the decision in an ADR.</li>
   <li><strong>Added cost tagging per system</strong>, so the bill can be split by what caused it.</li>
-  <li><strong>Deleted 393K stale product documents and 92K orphaned images.</strong></li>
-  <li>Co-own the domain’s cost-reduction plan: about a fifth of the monthly infrastructure bill saved so far, with a further quarter targeted.</li>
+  <li><strong>Cleaned up stale data and orphaned files</strong> left behind by earlier systems.</li>
+  <li>Co-own the domain’s cost-reduction plan.</li>
 </ul>
 <div class="callout t-peach"><p><strong>The lesson I took from it:</strong> cost has to be visible before the expensive work starts, not after. Tagging and a cost model now come before any large migration, alongside the data parity check.</p></div>
 `)}

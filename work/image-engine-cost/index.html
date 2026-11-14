@@ -33,8 +33,8 @@
     <h1>Replacing a paid image service, and closing the cost leaks</h1>
     <p class="lede">Product images were resized by a third-party service. It throttled us during large migrations, failed on almost a quarter of images, and every image crossed the paid network gateway twice. Replacing it was the first step of a wider push to make the domain’s cloud costs visible and smaller.</p>
   </header>
-<dl class="facts"><div><dt>Role</dt><dd>Discovery, design and implementation lead · cost investigation lead</dd></div><div><dt>Timeline</dt><dd>2026 · phase 1 delivered; phases 2–3 with three other teams</dd></div><div><dt>Partners</dt><dd>Platform team and finance; three teams for the vendor exit</dd></div><div><dt>Stack</dt><dd>Node.js · Sharp (libvips) · ECS Fargate · S3 · VPC endpoints · Terraform</dd></div></dl>
-<div class="nums t-peach"><div class="num"><b>0%</b><span>failures, vs 23.6% with the vendor</span></div><div class="num"><b>−59%</b><span>cost of a 745K-image migration</span></div><div class="num"><b>−80%</b><span>vendor usage so far</span></div></div>
+<dl class="facts"><div><dt>Role</dt><dd>Discovery, design and implementation lead · cost investigation lead</dd></div><div><dt>Timeline</dt><dd>2026 · phase 1 delivered</dd></div><div><dt>Partners</dt><dd>Platform team and finance</dd></div><div><dt>Stack</dt><dd>Node.js · Sharp (libvips) · ECS Fargate · S3 · VPC endpoints · Terraform</dd></div></dl>
+<div class="nums t-peach"><div class="num"><b>0%</b><span>failures, vs 23.6% with the vendor</span></div><div class="num"><b>−59%</b><span>cost of a 745K-image migration</span></div><div class="num"><b>745K</b><span>production images in the side-by-side test</span></div></div>
 <ul class="toc">
   <li><a href="#context">Context</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#decisions">Key decisions</a></li>
   <li><a href="#results">Results</a></li><li><a href="#lessons">What went wrong</a></li><li><a href="#cost">The wider cost work</a></li>
@@ -66,12 +66,12 @@
   <thead><tr><th>Measure</th><th>Vendor</th><th>In-house engine</th></tr></thead>
   <tbody>
     <tr><td>Failures (1,000-image benchmark)</td><td>23.6%</td><td>0%</td></tr>
-    <tr><td>Network-gateway cost for processing</td><td>about two-thirds of the migration bill</td><td>zero</td></tr>
+    <tr><td>Network-gateway cost for processing</td><td>the largest line</td><td>zero</td></tr>
     <tr><td>Total cost, 745K-image migration</td><td>baseline</td><td>59% lower</td></tr>
     <tr><td>Wall-clock time per 1,000 images</td><td>~10 min, adjusted for retries</td><td>~25 min, still being tuned</td></tr>
   </tbody>
 </table></div>
-<p>Across the company, use of the vendor is down to about 20% of what it was; the rest moves as the other teams finish their phases. The engine is slower per batch today, and the table says so. It is cheaper, it doesn’t fail, and the remaining gap came down from 6× to 2.4× through configuration alone.</p>
+<p>The engine is slower per batch today, and the table says so. It is cheaper, it doesn’t fail, and the remaining gap came down from 6× to 2.4× through configuration alone.</p>
 </section>
 
 <section class="cs-sec" id="lessons"><h2><a href="#lessons">What went wrong</a></h2>
@@ -79,18 +79,18 @@
 </section>
 
 <section class="cs-sec" id="cost"><h2><a href="#cost">The wider cost work</a></h2>
-<p>Large migrations caused network and storage spikes that nobody could explain, and there was no cost breakdown per system. What I changed:</p>
+<p>Large migrations caused cost spikes nobody could explain, and there was no cost breakdown per system. What I changed:</p>
 <ul>
-  <li><strong>Found a recurring network cost leak</strong>: monitoring sidecars were pulling their images over the public internet. I shipped a fix using a private image registry the same day.</li>
-  <li><strong>Moved download-heavy jobs to public subnets</strong>, so they no longer pay gateway fees, and recorded the decision in an ADR.</li>
+  <li><strong>Found a recurring network-cost leak</strong> and shipped the fix the same day.</li>
+  <li><strong>Moved download-heavy jobs</strong> so they no longer pay network-gateway fees, and recorded the decision in an ADR.</li>
   <li><strong>Added cost tagging per system</strong>, so the bill can be split by what caused it.</li>
-  <li><strong>Deleted 393K stale product documents and 92K orphaned images.</strong></li>
-  <li>Co-own the domain’s cost-reduction plan: about a fifth of the monthly infrastructure bill saved so far, with a further quarter targeted.</li>
+  <li><strong>Cleaned up stale data and orphaned files</strong> left behind by earlier systems.</li>
+  <li>Co-own the domain’s cost-reduction plan.</li>
 </ul>
 <div class="callout t-peach"><p><strong>The lesson I took from it:</strong> cost has to be visible before the expensive work starts, not after. Tagging and a cost model now come before any large migration, alongside the data parity check.</p></div>
 </section>
 <nav class="pager" aria-label="More case studies">
-    <a href="../../work/content-api/"><small>← Previous</small><span>Re-platforming a 450M request/month API</span></a>
+    <a href="../../work/content-api/"><small>← Previous</small><span>Re-platforming a high-traffic content API</span></a>
     <a class="next" href="../../work/llm-support-agent/"><small>Next →</small><span>An LLM support platform that can’t break production</span></a>
   </nav></article>
 </main>
@@ -100,5 +100,6 @@
     <span class="foot-links"><a href="https://www.linkedin.com/in/chamindu-udakara/">LinkedIn</a><a href="https://github.com/Chamindu36">GitHub</a><a href="https://medium.com/@cudakara">Medium</a></span>
   </div>
 </footer>
+<script src="../../assets/site.js"></script>
 </body>
 </html>

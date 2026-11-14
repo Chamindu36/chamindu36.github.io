@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Re-platforming a 450M request/month API · Chamindu Rathnaweera</title>
-<meta name="description" content="Designed the next retailer-facing content API and the marketing materials service, running next to the old ones so no client breaks, and adding usage-based plans the business can price on." />
-<meta property="og:title" content="Re-platforming a 450M request/month API · Chamindu Rathnaweera" />
-<meta property="og:description" content="Designed the next retailer-facing content API and the marketing materials service, running next to the old ones so no client breaks, and adding usage-based plans the business can price on." />
+<title>Re-platforming a high-traffic content API · Chamindu Rathnaweera</title>
+<meta name="description" content="Leading the next version of a customer-facing content API that serves hundreds of millions of requests a month, built next to the old one so no client breaks." />
+<meta property="og:title" content="Re-platforming a high-traffic content API · Chamindu Rathnaweera" />
+<meta property="og:description" content="Leading the next version of a customer-facing content API that serves hundreds of millions of requests a month, built next to the old one so no client breaks." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,73 +30,52 @@
 <article><a class="crumb" href="../.././#work">← All work</a>
   <header class="cs-head">
     <div class="eyebrow"><span>2026</span><span>·</span><span class="pill t-butter">In delivery</span></div>
-    <h1>Re-platforming a 450M request/month API</h1>
-    <p class="lede">Retailers pull product data and images into their systems through the Content API, about 450 million requests a month, served from inside the backend monolith. The core problems were in its contract, not its code, so fixing it meant a new version. I lead the project: the system design, the data contracts and the business case are mine, and I build the hardest parts myself.</p>
+    <h1>Re-platforming a high-traffic content API</h1>
+    <p class="lede">Customers pull product data and images into their own systems through a content API serving hundreds of millions of requests a month. Its biggest problems were in its contract, not its code, so fixing them meant a new version. I lead the project: the system design and data contracts are mine, I made the case for it to the business, and I build the hardest parts myself.</p>
   </header>
-<dl class="facts"><div><dt>Role</dt><dd>Project lead · architecture, design, data contracts and business buy-in · hands-on on auth, scalability and caching</dd></div><div><dt>Timeline</dt><dd>2026 · phases 0–1 shaped, in delivery</dd></div><div><dt>Scope</dt><dd>52 legacy endpoints; content API v3; marketing materials rewrite</dd></div><div><dt>Stack</dt><dd>NestJS · ECS · Lambda · SQS · CloudFront · MongoDB · Terraform</dd></div></dl>
-<div class="nums t-butter"><div class="num"><b>~450M</b><span>requests a month (peaks ~1,600/s)</span></div><div class="num"><b>87%</b><span>of calls fetched a single product</span></div><div class="num"><b>30–40%</b><span>of the cloud data-transfer bill from image streaming</span></div><div class="num"><b>2,000</b><span>products per batch call in v3</span></div></div>
+<dl class="facts"><div><dt>Role</dt><dd>Project lead · architecture, design, data contracts and business buy-in · hands-on on authentication, scalability and caching</dd></div><div><dt>Timeline</dt><dd>2026 · in delivery</dd></div><div><dt>Scale</dt><dd>Hundreds of millions of requests a month</dd></div><div><dt>Stack</dt><dd>TypeScript · NestJS · AWS (ECS, Lambda, CloudFront) · MongoDB · Terraform</dd></div></dl>
+<div class="nums t-butter"><div class="num"><b>400M+</b><span>requests a month</span></div><div class="num"><b>Most</b><span>calls fetched one product at a time</span></div><div class="num"><b>1</b><span>source of product data, instead of a private copy</span></div></div>
 <ul class="toc">
   <li><a href="#context">Context</a></li><li><a href="#why">Why a new version</a></li><li><a href="#architecture">Architecture</a></li>
-  <li><a href="#decisions">Key decisions</a></li><li><a href="#marketing">Marketing materials</a></li><li><a href="#phases">Phases</a></li><li><a href="#risks">Risks</a></li><li><a href="#role">My role</a></li>
+  <li><a href="#decisions">Key decisions</a></li><li><a href="#lessons">What I’d flag</a></li><li><a href="#role">My role</a></li>
 </ul>
 
 <section class="cs-sec" id="context"><h2><a href="#context">Context</a></h2>
 <ul>
-  <li><strong>No batch lookup.</strong> 87% of calls asked for exactly one product.</li>
-  <li><strong>A third copy of product data</strong>, kept in sync by events with no ordering guarantee.</li>
-  <li><strong>Images streamed through backend tasks</strong> instead of a CDN: 30–40% of the cloud data-transfer-out bill, and no way to afford video.</li>
-  <li><strong>Polling, not push.</strong> Retailers called again and again with an “updated since” filter that moved on any write. Deletions were never communicated.</li>
-  <li><strong>No full sync</strong> for a new retailer; we advised them not to try.</li>
-  <li><strong>Requests counted, data not.</strong> Plans existed, but the architecture couldn’t say how much a retailer pulled or enforce a limit.</li>
-  <li><strong>API keys in URLs</strong>, where they end up in logs.</li>
+  <li><strong>No batch lookup.</strong> Most calls asked for a single product, so clients made one request per product.</li>
+  <li><strong>A private copy of the data.</strong> The API read from its own copy, kept in sync by events with no ordering guarantee.</li>
+  <li><strong>Media served by application servers</strong> instead of a CDN: expensive, and not something that would scale to video.</li>
+  <li><strong>Polling instead of reliable change tracking.</strong> Clients asked again and again for what had changed, and the answer wasn’t always reliable.</li>
+  <li><strong>Shared compute.</strong> Content traffic competed with other parts of the platform for the same servers.</li>
 </ul>
 </section>
 
-<section class="cs-sec" id="why"><h2><a href="#why">Why a new version, not more work on v2</a></h2>
-<div class="callout t-butter"><p>Image IDs, keys in the URL, offset paging and what “updated since” means are all part of v2’s <strong>contract</strong>. Moving images to a CDN alone breaks v2 clients. If the contract changes either way, versioning it is cleaner and safer than changing it under existing integrations.</p></div>
+<section class="cs-sec" id="why"><h2><a href="#why">Why a new version, not more work on the old one</a></h2>
+<div class="callout t-butter"><p>Paging, identifiers and change semantics were all part of the API’s <strong>contract</strong>. Even moving images to a CDN would have broken existing clients. If the contract changes either way, versioning it is cleaner and safer than changing it under live integrations.</p></div>
 </section>
 
 <section class="cs-sec" id="architecture"><h2><a href="#architecture">Architecture</a></h2>
-<figure class="fig"><svg class="dg" viewBox="0 0 760 360" role="img" aria-label="Content API v3 and Marketing Materials Service" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect class="dg-group" x="210" y="20" width="330" height="320" rx="14"/><text class="dg-glabel" x="224" y="40">Runs side by side</text><line class="dg-edge" x1="160" y1="158" x2="237.85199958113986" y2="82.09430040838862" marker-end="url(#ah)"/><line class="dg-edge" x1="160" y1="158" x2="237.1575231630384" y2="184.04066406752546" marker-end="url(#ah)"/><text class="dg-elabel" x="190.5787615815192" y="193.0203320337627" text-anchor="middle">moves over</text><line class="dg-edge" x1="510" y1="165" x2="587.9439059029851" y2="82.18459997807841" marker-end="url(#ah)"/><text class="dg-elabel" x="548.9719529514925" y="116.5922999890392" text-anchor="middle">reads</text><line class="dg-edge" x1="510" y1="186" x2="587" y2="186" marker-end="url(#ah)"/><text class="dg-elabel" x="548.5" y="179" text-anchor="middle">links</text><line class="dg-edge dashed" x1="510" y1="210" x2="587.7422699158793" y2="278.0244861763944" marker-end="url(#ah)"/><line class="dg-edge dashed" x1="510" y1="290" x2="587.0084020703347" y2="295.7756301552751" marker-end="url(#ah)"/><g class="dg-node t-plain"><rect x="20" y="130" width="140" height="56" rx="12"/><text class="dg-label" x="90" y="155" text-anchor="middle">Retailers</text><text class="dg-sub" x="90" y="172" text-anchor="middle">ERPs, PIMs, shops</text></g><g class="dg-node t-peach"><rect x="240" y="52" width="270" height="56" rx="12"/><text class="dg-label" x="375" y="77" text-anchor="middle">API v2 (frozen)</text><text class="dg-sub" x="375" y="94" text-anchor="middle">inside the monolith</text></g><g class="dg-node t-butter"><rect x="240" y="150" width="270" height="70" rx="12"/><text class="dg-label" x="375" y="174.5" text-anchor="middle">API v3</text><text class="dg-sub" x="375" y="191.5" text-anchor="middle">who may see what</text><text class="dg-sub" x="375" y="206.5" text-anchor="middle">usage counted per retailer</text></g><g class="dg-node t-rose"><rect x="240" y="262" width="270" height="56" rx="12"/><text class="dg-label" x="375" y="287" text-anchor="middle">Marketing materials service</text><text class="dg-sub" x="375" y="304" text-anchor="middle">API + Lambda worker fleet</text></g><g class="dg-node t-sky"><rect x="590" y="52" width="150" height="56" rx="12"/><text class="dg-label" x="665" y="77" text-anchor="middle">Product data</text><text class="dg-sub" x="665" y="94" text-anchor="middle">what exists</text></g><g class="dg-node t-plain"><rect x="590" y="158" width="150" height="56" rx="12"/><text class="dg-label" x="665" y="183" text-anchor="middle">CDN</text><text class="dg-sub" x="665" y="200" text-anchor="middle">delivers the files</text></g><g class="dg-node t-lav"><rect x="590" y="262" width="150" height="56" rx="12"/><text class="dg-label" x="665" y="287" text-anchor="middle">Shared auth + plans</text><text class="dg-sub" x="665" y="304" text-anchor="middle">packages</text></g></svg><figcaption>v3 decides who may see what, the product data service answers what exists, and the CDN delivers the files. v2 keeps running untouched.</figcaption></figure>
+<figure class="fig"><svg class="dg" viewBox="0 0 760 300" role="img" aria-label="New API running next to the old one" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect class="dg-group" x="210" y="20" width="330" height="260" rx="14"/><text class="dg-glabel" x="224" y="40">Runs side by side</text><line class="dg-edge" x1="160" y1="138" x2="237.57116866981684" y2="81.7609027143828" marker-end="url(#ah)"/><line class="dg-edge" x1="160" y1="138" x2="237.7282544414468" y2="205.04061945574787" marker-end="url(#ah)"/><text class="dg-elabel" x="190.8641272207234" y="193.52030972787395" text-anchor="middle">moves over</text><line class="dg-edge" x1="510" y1="190" x2="587.3438062914862" y2="149.39450169696977" marker-end="url(#ah)"/><text class="dg-elabel" x="548.671903145743" y="162.69725084848488" text-anchor="middle">reads</text><line class="dg-edge" x1="510" y1="228" x2="587.023166369859" y2="237.62789579623237" marker-end="url(#ah)"/><text class="dg-elabel" x="548.5115831849296" y="225.81394789811617" text-anchor="middle">links</text><g class="dg-node t-plain"><rect x="20" y="110" width="140" height="56" rx="12"/><text class="dg-label" x="90" y="142.5" text-anchor="middle">API clients</text></g><g class="dg-node t-peach"><rect x="240" y="52" width="270" height="56" rx="12"/><text class="dg-label" x="375" y="77" text-anchor="middle">Current API (frozen)</text><text class="dg-sub" x="375" y="94" text-anchor="middle">inside a monolith</text></g><g class="dg-node t-butter"><rect x="240" y="172" width="270" height="70" rx="12"/><text class="dg-label" x="375" y="204" text-anchor="middle">New API</text><text class="dg-sub" x="375" y="221" text-anchor="middle">own service, own compute</text></g><g class="dg-node t-sky"><rect x="590" y="120" width="150" height="56" rx="12"/><text class="dg-label" x="665" y="145" text-anchor="middle">Product data</text><text class="dg-sub" x="665" y="162" text-anchor="middle">single source</text></g><g class="dg-node t-plain"><rect x="590" y="210" width="150" height="56" rx="12"/><text class="dg-label" x="665" y="235" text-anchor="middle">CDN</text><text class="dg-sub" x="665" y="252" text-anchor="middle">serves the files</text></g></svg><figcaption>The new API runs as its own service next to the old one. It reads product data from the single shared source and hands out CDN links for media.</figcaption></figure>
 </section>
 
 <section class="cs-sec" id="decisions"><h2><a href="#decisions">Key decisions</a></h2>
-<div class="decision"><h3>Build v3 next to v2, and freeze v2</h3><p>Today’s keys and integrations keep working. Retailers move in groups, those with the most usage first, so a small group covers most of the traffic. v2’s infrastructure is right-sized as traffic leaves, and its retirement date is set jointly with management and customer success.</p><p class="tradeoff"><span>Trade-off</span>Two APIs to run until the last retailer moves.</p></div>
-<div class="decision"><h3>Read from the shared product data service, keep no copy</h3><p>v3 reads from the <a href="../product-data-service/">product data service</a> through its published interfaces. No fourth copy, and every surface shows the same product.</p><p class="tradeoff"><span>Trade-off</span>v3’s availability depends on that service, so it is load-tested before any retailer moves.</p></div>
-<div class="decision"><h3>Return links, let the CDN serve the bytes</h3><p>The API returns CDN links for every image size and for video. Backend tasks stop streaming files, popular files come from cache, and video costs the same to deliver as images. Every link carries a usage key, so bytes served by the CDN still count against the retailer who asked.</p><p class="tradeoff"><span>Trade-off</span>Clients change how they fetch media, which is part of why migration is client by client.</p></div>
-<div class="decision"><h3>Count everything; enforce in shadow mode first</h3><p>Requests, downloads and bytes are counted per retailer and content type. Existing plans keep working across v2 and v3 together. New limits start in shadow mode, recording what would have been blocked, and are switched on per dimension once real numbers exist.</p><p class="tradeoff"><span>Trade-off</span>A period where limits exist but don’t bite, so the data has to be watched.</p></div>
+<div class="decision"><h3>Build the new version next to the old one, and freeze the old one</h3><p>Existing integrations keep working untouched. Clients move over in groups, starting with the heaviest users, so a small group covers most of the traffic, and the old API is scaled down as traffic leaves.</p><p class="tradeoff"><span>Trade-off</span>Two APIs to run until the last client moves.</p></div>
+<div class="decision"><h3>Read from the shared product data service, keep no copy</h3><p>The new API reads from the <a href="../product-data-service/">product data service</a> through its published interfaces, so every surface shows the same product.</p><p class="tradeoff"><span>Trade-off</span>Its availability now depends on that service, so it is load-tested before any client moves.</p></div>
+<div class="decision"><h3>Return links, let the CDN serve the bytes</h3><p>The API returns CDN links for every image size and for video. Application servers stop streaming files, popular files come from cache, and video becomes affordable to deliver.</p><p class="tradeoff"><span>Trade-off</span>Clients change how they fetch media, which is part of why migration happens client by client.</p></div>
+<div class="decision"><h3>Batch lookups and reliable change tracking</h3><p>Clients can fetch many products in one call, and they receive only real changes, deletions included.</p><p class="tradeoff"><span>Trade-off</span>A new contract to document, with a migration guide for every change.</p></div>
+<div class="decision"><h3>Service-based architecture with clear domain boundaries</h3><p>Content becomes its own service with its own compute, built with domain-driven design. A second service for brand media files was designed the same way, and the two share authentication through one package.</p><p class="tradeoff"><span>Trade-off</span>More services to operate than one monolith module.</p></div>
 </section>
 
-<section class="cs-sec" id="marketing"><h2><a href="#marketing">Marketing materials service</a></h2>
-<p>Brands’ marketing files and videos lived in the monolith too, with an authorization gap: <strong>a content manager could upload into another brand</strong>. The rewrite moves them into one service with its own database:</p>
-<ul>
-  <li><strong>Two deployables, because the work has two shapes.</strong> An API on ECS for requests people wait on, and a fleet of single-purpose Lambdas for bulk uploads, video, ZIPs, email and scheduled jobs. Bursty marketing work costs nothing when idle.</li>
-  <li><strong>Never half-save.</strong> Side effects (rights grants, events, deletes) are written to an outbox in the same transaction as the file, and a relay delivers them. A crash between two steps can no longer leave data out of sync.</li>
-  <li><strong>When in doubt, hide.</strong> If an exclusivity grant hasn’t landed yet, the file stays hidden from retailers. The old behaviour was the opposite.</li>
-  <li><strong>Safe to run twice.</strong> Every worker message and every email carries an idempotency key.</li>
-  <li><strong>A shared auth and plans package</strong> used by both this service and API v3, so product content and marketing material follow the same tiers. Brand-scoped write checks are designed in to <strong>close the cross-brand upload gap</strong>, independent of the later exclusivity work.</li>
-</ul>
-</section>
-
-<section class="cs-sec" id="phases"><h2><a href="#phases">Phases</a></h2>
-<ul class="phases">
-  <li><span class="when">Phase 0 · shaped</span><span><b>Foundation:</b> authentication with header tokens, entitlements, plans, usage tracking, reliable change detection.</span></li>
-  <li><span class="when">Phase 1 · shaped</span><span><b>Product endpoints:</b> batch lookups, multi-language, images and video via CDN, custom image variants. v3 can go live here.</span></li>
-  <li><span class="when">Phase 2</span><span><b>Full and filtered catalog sync, and pushed updates</b> (webhooks with replay) instead of polling.</span></li>
-  <li><span class="when">Phases 3–4</span><span><b>Per-retailer media rules, documentation, migration guides and rollout.</b></span></li>
-</ul>
-</section>
-
-<section class="cs-sec" id="risks"><h2><a href="#risks">Risks I’m managing</a></h2>
-<div class="lesson"><h3>Cross-team dependencies set the pace</h3><p>Retailer credentials, access rights and exclusivity rules live with another team. The December timeline depends on their capacity as much as ours, so the dependency went to leadership as an explicit prioritisation question rather than a hope.</p><p class="change"><span>Next time</span>Name cross-team dependencies in the decision memo, with an owner and a date, before committing to a timeline.</p></div>
+<section class="cs-sec" id="lessons"><h2><a href="#lessons">What I’d flag</a></h2>
+<div class="lesson"><h3>Cross-team dependencies set the pace</h3><p>Parts of the new API depend on work owned by another team. I raised the dependency with leadership as an explicit prioritisation question rather than hoping it would land in time.</p><p class="change"><span>Next time</span>Name cross-team dependencies in the decision document, with an owner and a date, before committing to a timeline.</p></div>
 </section>
 
 <section class="cs-sec" id="role"><h2><a href="#role">My role</a></h2>
 <ul>
-  <li><strong>Lead and architect.</strong> High-level system design, the architecture, and the data contracts with the product data service and with retailers.</li>
-  <li><strong>Business buy-in.</strong> Wrote the case for a new version, took it to leadership, and agreed the migration plan with management and customer success.</li>
+  <li><strong>Lead and architect.</strong> High-level system design, the architecture, and the data contracts.</li>
+  <li><strong>Business buy-in.</strong> Made the case for a new version to leadership, and aligned the migration plan with the business.</li>
   <li><strong>Hands-on where it was riskiest:</strong> authentication, scalability and caching.</li>
-  <li><strong>Engineering standards.</strong> Service-based architecture and domain-driven design across both services, and reviews of the team’s code and designs.</li>
+  <li><strong>Engineering standards.</strong> Service-based architecture and domain-driven design, plus reviews of the team’s code and designs.</li>
 </ul>
 </section>
 <nav class="pager" aria-label="More case studies">
@@ -110,5 +89,6 @@
     <span class="foot-links"><a href="https://www.linkedin.com/in/chamindu-udakara/">LinkedIn</a><a href="https://github.com/Chamindu36">GitHub</a><a href="https://medium.com/@cudakara">Medium</a></span>
   </div>
 </footer>
+<script src="../../assets/site.js"></script>
 </body>
 </html>

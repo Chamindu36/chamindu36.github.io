@@ -94,7 +94,6 @@ ${lesson('Standards reached the reviewer but not the coding agent',
 ${section('outcome', 'Outcome', `
 <ul>
   <li>AI review is a required step on pilot repos; humans still approve every merge.</li>
-  <li>A security scan of my domain’s two main repos found no High or Critical issues.</li>
   <li>In my domain, the median time to first human review is <strong>1.2 hours</strong>.</li>
   <li>Led the vendor re-evaluation when pricing changed, using the labelled data rather than impressions. We kept the current tool and are building our own review skills to cover what it does, so the process doesn’t depend on one vendor.</li>
 </ul>

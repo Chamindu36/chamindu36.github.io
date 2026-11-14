@@ -19,10 +19,11 @@ export function home(WORK) {
     <h1>Chamindu <span>Rathnaweera</span></h1>
     <p class="h-role"><strong>${SITE.role}</strong> · ${SITE.focus}</p>
     <p class="h-tag">I build and run the platforms that move product data at scale, and move them to new architectures without switching them off. Eight years across API management, FinTech and data platforms.</p>
-    <div class="h-stats">
-      <div class="h-stat t-mint"><b>50M</b><span>records migrated on a live system</span></div>
-      <div class="h-stat t-lav"><b>80M+</b><span>records a month through my pipeline</span></div>
-      <div class="h-stat t-peach"><b>450M</b><span>API requests a month in my domain</span></div>
+    <div class="h-skills">
+      <div class="h-skill t-mint"><b>System &amp; API design</b><span>APIs serving 400M+ requests a month</span></div>
+      <div class="h-skill t-lav"><b>Data platforms</b><span>80M+ records a month through my pipeline</span></div>
+      <div class="h-skill t-peach"><b>Live migrations</b><span>50M records moved, no big-bang cutover</span></div>
+      <div class="h-skill t-sky"><b>AWS &amp; Terraform</b><span>Solutions Architect Professional</span></div>
     </div>
     <div class="h-ctas">
       <a class="btn solid" href="#work">View my work ↓</a>
@@ -67,7 +68,7 @@ export function home(WORK) {
     <li><b>2018</b>Started in R&amp;D at <em>WSO2</em>, working on API management.</li>
     <li><b>2022</b>Built a regulated <em>trust-accounting platform</em> for Australian real estate.</li>
     <li><b>2023</b>Technical lead for a <em>13-engineer data platform</em> team.</li>
-    <li><b>2024</b>Joined <em>Fashion Cloud</em>. Staff Engineer since 2026, owning the Brand Data domain.</li>
+    <li><b>2024</b>Joined <em>Fashion Cloud</em>. Staff Engineer since 2026, owning the product data domain.</li>
   </ol>
   <p>I started in R&amp;D at WSO2 on API management, moved into regulated FinTech, then data platforms. The common thread is <strong>systems other people depend on, changed while they keep running</strong>. I write decisions down, I treat cost as a design input, and I'd rather ship a boring migration than an exciting outage.</p>
   <p>Outside work: calisthenics (still chasing the front lever) and anime.</p>
@@ -91,7 +92,7 @@ export function home(WORK) {
 <h2 class="h-sec" id="contact">Contact</h2>
 <p class="about"><span style="color:var(--muted)">Open to conversations about backend, platform and data architecture.</span></p>
 <div class="contact">
-  <a class="btn primary" href="mailto:${SITE.email}">Email me</a>
+  <span class="email-box"><a href="mailto:${SITE.email}">${SITE.email}</a><button type="button" class="copy" data-copy="${SITE.email}">Copy</button></span>
   <a class="btn" href="${SITE.linkedin}">LinkedIn</a>
   <a class="btn" href="${SITE.github}">GitHub</a>
   <a class="btn" href="${SITE.medium}">Medium</a>
