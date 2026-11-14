@@ -33,7 +33,7 @@ Requires Node 18+. No `npm install` needed.
 
 1. Copy `src/work/data-lake.mjs` to `src/work/<new-slug>.mjs` and edit it.
 2. Add it to `src/work/index.mjs`.
-3. Run `node build.mjs`.
+3. Run `node build.mjs`. 
 
 Diagrams are conceptual boxes and arrows drawn by `diagram()` in `src/lib.mjs`.
 Keep them generic: no internal system, customer or vendor names.
