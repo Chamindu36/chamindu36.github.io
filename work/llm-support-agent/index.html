@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>An LLM support platform that can’t break production · Chamindu Rathnaweera</title>
-<meta name="description" content="A read-only tool-calling agent that cut ad-hoc support questions to engineers by 56%. The model calls typed tools and never writes a query." />
+<meta name="description" content="Persona-scoped AI assistants on a managed agent runtime. Questions reaching engineers dropped ~84%. The model calls read-only tools and never writes a query." />
 <meta property="og:title" content="An LLM support platform that can’t break production · Chamindu Rathnaweera" />
-<meta property="og:description" content="A read-only tool-calling agent that cut ad-hoc support questions to engineers by 56%. The model calls typed tools and never writes a query." />
+<meta property="og:description" content="Persona-scoped AI assistants on a managed agent runtime. Questions reaching engineers dropped ~84%. The model calls read-only tools and never writes a query." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,6 +22,7 @@
       <a href="../.././#work">Work</a>
       <a href="../.././#decisions">Decisions</a>
       <a href="../.././#about">About</a>
+      <a href="../.././#writing">Writing</a>
       <a href="../.././#contact">Contact</a>
     </nav>
   </div>
@@ -31,17 +32,17 @@
   <header class="cs-head">
     <div class="eyebrow"><span>2026</span><span>·</span><span class="pill t-rose">In production</span></div>
     <h1>An LLM support platform that can’t break production</h1>
-    <p class="lede">Answering one support question, like “why does this product show a different colour?”, took several manual queries across many pipeline stages and a deep knowledge of the data model. I built an agent that answers these questions safely: first as a proof of concept, then on a managed agent platform in production.</p>
+    <p class="lede">Answering one support question, like “why does this product show a different colour?”, took several manual queries across many pipeline stages and a deep knowledge of the data model. I built an assistant that answers these questions safely, first as a stateless proof of concept, then as persona-scoped agents on AWS AgentCore, one deployment per team.</p>
   </header>
-<dl class="facts"><div><dt>Role</dt><dd>Designer and builder · decisions recorded in ADRs</dd></div><div><dt>Timeline</dt><dd>2026 · proof of concept, then a managed platform</dd></div><div><dt>Users</dt><dd>Internal support engineers</dd></div><div><dt>Stack</dt><dd>LLM tool calling · MCP · AWS managed agent runtime · Lambda · Terraform</dd></div></dl>
-<div class="nums t-rose"><div class="num"><b>−56%</b><span>ad-hoc support questions to engineers</span></div><div class="num"><b>30–45</b><span>chats a week</span></div><div class="num"><b>17/20</b><span>on the first benchmark</span></div></div>
+<dl class="facts"><div><dt>Role</dt><dd>Designer and builder · decisions recorded in ADRs</dd></div><div><dt>Timeline</dt><dd>2026 · proof of concept, then a managed agent runtime</dd></div><div><dt>Users</dt><dd>Internal support and operations teams, one persona each</dd></div><div><dt>Stack</dt><dd>Python (Strands) · AWS AgentCore · Bedrock · MCP · VPC Lattice · Lambda · Terraform</dd></div></dl>
+<div class="nums t-rose"><div class="num"><b>~84%</b><span>fewer questions reaching an engineer</span></div><div class="num"><b>78.8%</b><span>right on a 500+ question test set, first run</span></div><div class="num"><b>~5×</b><span>cheaper per question after prompt and tool tuning</span></div><div class="num"><b>Hours</b><span>to add a new persona</span></div></div>
 <ul class="toc">
   <li><a href="#context">Context</a></li><li><a href="#options">Options</a></li><li><a href="#architecture">Architecture</a></li>
-  <li><a href="#decisions">Key decisions</a></li><li><a href="#lessons">Trade-offs</a></li><li><a href="#outcome">Outcome</a></li>
+  <li><a href="#decisions">Key decisions</a></li><li><a href="#lessons">Trade-offs</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#writeup">Write-up</a></li>
 </ul>
 
 <section class="cs-sec" id="context"><h2><a href="#context">Context</a></h2>
-<p>Support questions about product data cross many pipeline stages, some in collections with more than 100 million documents. Each answer took several hand-written queries and someone who knew the schema well, which made those few people a bottleneck.</p>
+<p>Support questions about product data cross many pipeline stages, some in collections with more than 100 million documents. Each answer took several hand-written queries and someone who knew the schema well, which made those few people a bottleneck. None of the questions were hard. Each one just cost an engineer a context switch.</p>
 </section>
 
 <section class="cs-sec" id="options"><h2><a href="#options">Options we weighed</a></h2>
@@ -50,34 +51,40 @@
   <tbody>
     <tr><td>Rule-based query builder</td><td>Rejected: too many question shapes, and every new one needs code</td></tr>
     <tr><td>LLM writes database queries</td><td>Rejected: it can produce destructive or expensive queries against production</td></tr>
-    <tr><td>LLM calls typed tools</td><td>Chosen: the model picks the tools; our code runs them</td></tr>
+    <tr><td>LLM calls typed tools</td><td>Chosen: the model picks the tools; deterministic code runs them</td></tr>
   </tbody>
 </table></div>
 </section>
 
 <section class="cs-sec" id="architecture"><h2><a href="#architecture">Architecture</a></h2>
-<figure class="fig"><svg class="dg" viewBox="0 0 760 330" role="img" aria-label="LLM support agent" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect class="dg-group" x="360" y="20" width="390" height="290" rx="14"/><text class="dg-glabel" x="374" y="40">Read-only by construction</text><line class="dg-edge" x1="170" y1="95" x2="197" y2="95" marker-end="url(#ah)"/><line class="dg-edge" x1="330" y1="92" x2="387" y2="92" marker-end="url(#ah)"/><line class="dg-edge" x1="550" y1="92" x2="577" y2="92" marker-end="url(#ah)"/><line class="dg-edge" x1="470" y1="124" x2="470" y2="157" marker-end="url(#ah)"/><line class="dg-edge" x1="560" y1="216" x2="560" y2="241" marker-end="url(#ah)"/><text class="dg-elabel" x="612" y="232.5" text-anchor="middle">read only</text><g class="dg-node t-rose"><rect x="20" y="70" width="150" height="50" rx="12"/><text class="dg-label" x="95" y="99.5" text-anchor="middle">Support engineers</text></g><g class="dg-node t-lav"><rect x="200" y="62" width="130" height="66" rx="12"/><text class="dg-label" x="265" y="92" text-anchor="middle">Internal API</text><text class="dg-sub" x="265" y="109" text-anchor="middle">sessions</text></g><g class="dg-node t-butter"><rect x="390" y="60" width="160" height="64" rx="12"/><text class="dg-label" x="470" y="89" text-anchor="middle">Agent runtime</text><text class="dg-sub" x="470" y="106" text-anchor="middle">managed, per session</text></g><g class="dg-node t-butter"><rect x="580" y="60" width="150" height="64" rx="12"/><text class="dg-label" x="655" y="96.5" text-anchor="middle">Model</text></g><g class="dg-node t-mint"><rect x="390" y="160" width="340" height="56" rx="12"/><text class="dg-label" x="560" y="185" text-anchor="middle">Typed tools</text><text class="dg-sub" x="560" y="202" text-anchor="middle">fixed, read-only queries</text></g><g class="dg-node t-plain"><rect x="390" y="244" width="340" height="50" rx="12"/><text class="dg-label" x="560" y="266" text-anchor="middle">Pipeline data</text><text class="dg-sub" x="560" y="283" text-anchor="middle">many stages · 100M+ documents</text></g></svg><figcaption>The model can only call typed, read-only tools. It never sees the database or its credentials.</figcaption></figure>
-<p>The proof of concept ran the agent loop inside our own API. Moving to a managed agent platform removed hundreds of lines of hand-maintained loop code, and added conversation memory and managed tracing.</p>
+<figure class="fig"><svg class="dg" viewBox="0 0 760 330" role="img" aria-label="Persona-scoped support agent" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs><rect class="dg-group" x="360" y="20" width="390" height="290" rx="14"/><text class="dg-glabel" x="374" y="40">One persona · read-only by default</text><line class="dg-edge" x1="170" y1="95" x2="197" y2="95" marker-end="url(#ah)"/><line class="dg-edge" x1="330" y1="92" x2="387" y2="92" marker-end="url(#ah)"/><line class="dg-edge" x1="550" y1="92" x2="577" y2="92" marker-end="url(#ah)"/><line class="dg-edge" x1="470" y1="124" x2="470" y2="157" marker-end="url(#ah)"/><line class="dg-edge" x1="560" y1="216" x2="560" y2="241" marker-end="url(#ah)"/><text class="dg-elabel" x="612" y="232.5" text-anchor="middle">read only</text><g class="dg-node t-rose"><rect x="20" y="70" width="150" height="50" rx="12"/><text class="dg-label" x="95" y="92" text-anchor="middle">Internal teams</text><text class="dg-sub" x="95" y="109" text-anchor="middle">one persona each</text></g><g class="dg-node t-lav"><rect x="200" y="62" width="130" height="66" rx="12"/><text class="dg-label" x="265" y="92" text-anchor="middle">Internal API</text><text class="dg-sub" x="265" y="109" text-anchor="middle">auth · sessions</text></g><g class="dg-node t-butter"><rect x="390" y="60" width="160" height="64" rx="12"/><text class="dg-label" x="470" y="89" text-anchor="middle">Agent runtime</text><text class="dg-sub" x="470" y="106" text-anchor="middle">prompt · hints · budget</text></g><g class="dg-node t-butter"><rect x="580" y="60" width="150" height="64" rx="12"/><text class="dg-label" x="655" y="89" text-anchor="middle">Model</text><text class="dg-sub" x="655" y="106" text-anchor="middle">own inference profile</text></g><g class="dg-node t-mint"><rect x="390" y="160" width="340" height="56" rx="12"/><text class="dg-label" x="560" y="185" text-anchor="middle">Tool gateway (MCP)</text><text class="dg-sub" x="560" y="202" text-anchor="middle">only this persona’s tools</text></g><g class="dg-node t-plain"><rect x="390" y="244" width="340" height="50" rx="12"/><text class="dg-label" x="560" y="266" text-anchor="middle">Existing APIs and MCP servers</text><text class="dg-sub" x="560" y="283" text-anchor="middle">never a database directly</text></g></svg><figcaption>Every persona runs the same agent code with its own prompt, tool gateway, IAM role, inference profile, budget and hints file. The model never sees a credential or a database.</figcaption></figure>
+<p>The proof of concept was a stateless endpoint: a cheap intent classifier narrowed the tools, and simple questions went to a small model while multi-step ones went to a large one. It proved the idea and showed what was missing: memory, an agent loop, cost control and limits. Moving to a managed agent runtime gave us per-session isolation, conversation memory and tracing, and an open-source agent framework replaced 300+ lines of loop code with about 80 lines of configuration.</p>
 </section>
 
 <section class="cs-sec" id="decisions"><h2><a href="#decisions">Key decisions</a></h2>
-<div class="decision"><h3>Read-only by construction, not by prompt</h3><p>The model can only call typed tools, each running a known read query. Write operations don’t exist in the tool layer, so no configuration or prompt can enable them.</p><p class="tradeoff"><span>Trade-off</span>A question outside the tool set can’t be answered until someone adds a tool.</p></div>
-<div class="decision"><h3>Least privilege between every component</h3><p>Each part of the system can only call the next one it needs, and only the tool layer can reach the data.</p><p class="tradeoff"><span>Trade-off</span>More permissions to keep in sync with the code.</p></div>
-<div class="decision"><h3>Keep raw documents out of the model’s context</h3><p>Every tool trims its results and caps their size. That kept us under token rate limits and cut cost.</p><p class="tradeoff"><span>Trade-off</span>The model sometimes needs a field we trimmed, which shows up as a request for a new tool.</p></div>
-<div class="decision"><h3>Keep the old endpoint as the rollback</h3><p>The new version was added next to the original, which stayed as a fallback. Rolling back means pointing the caller back, with no flag needed.</p><p class="tradeoff"><span>Trade-off</span>Two code paths until the old one is retired.</p></div>
-<div class="decision"><h3>Cost controls before volume</h3><p>A per-session token cap and a monthly model budget went in before the agent was rolled out, so the worst case is bounded rather than discovered.</p><p class="tradeoff"><span>Trade-off</span>A capped session can be cut off mid-investigation.</p></div>
+<div class="decision"><h3>Read-only by construction, not by prompt</h3><p>The model can only call typed tools that wrap the APIs and MCP servers the company already trusts. Write operations are hidden by default, so no prompt can enable them. When a write is needed, exactly one operation is opened for exactly one persona.</p><p class="tradeoff"><span>Trade-off</span>A question outside the tool set can’t be answered until someone adds a tool.</p></div>
+<div class="decision"><h3>A persona is a deployment, not an if statement</h3><p>When a second team asked for the assistant, adding tools to one shared prompt and role was the obvious trap. Instead each persona gets its own runtime, gateway, IAM role and budget, from one Terraform module. Isolation by IAM beats isolation by code review.</p><p class="tradeoff"><span>Trade-off</span>More resources per team. The module makes a new persona a few hours of work.</p></div>
+<div class="decision"><h3>Own the agent loop instead of the fully managed harness</h3><p>Running our own agent on the managed runtime kept control over prompts, model routing and hard per-persona spend limits, while still getting sessions, memory and tracing for free.</p><p class="tradeoff"><span>Trade-off</span>A small Python island in a TypeScript codebase, contained by a stable response envelope the backend depends on.</p></div>
+<div class="decision"><h3>Hints, not facts</h3><p>What a team knows but the data doesn’t say lives in a small per-persona hints file, maintained by the domain owners and synced by CI. The agent adds up to three matching hints per turn, and a tool result always wins over a hint.</p><p class="tradeoff"><span>Trade-off</span>Keyword matching holds for tens of hints; past a few hundred it needs vector search.</p></div>
+<div class="decision"><h3>Cost controls before volume</h3><p>Each persona calls the model through its own tagged inference profile with its own monthly budget, and an optional kill switch can deny model access at 100%. One team’s spike can’t take another team down.</p><p class="tradeoff"><span>Trade-off</span>A hard stop at budget cuts a persona off completely until someone reverts it, so it’s off by default.</p></div>
 </section>
 
-<section class="cs-sec" id="lessons"><h2><a href="#lessons">Trade-offs I’m watching</a></h2>
-<div class="lesson"><h3>Tool descriptions now decide routing</h3><p>The proof of concept narrowed the tools with a cheap classifier before the main model saw them. On the managed platform the model picks from all of them, so the quality of each tool’s description decides how accurately it routes.</p><p class="change"><span>Next time</span>Bring narrowing back as a smarter pre-router once there is enough real conversation data to test it against.</p></div>
-<div class="lesson"><h3>Latency is seconds, not milliseconds</h3><p>Answers take tens of seconds, depending on how many tools a question needs. That’s fine for support work, not for a synchronous screen.</p><p class="change"><span>Next time</span>Stream partial answers before putting the agent behind any customer-facing screen.</p></div>
+<section class="cs-sec" id="lessons"><h2><a href="#lessons">What I’d do differently</a></h2>
+<div class="lesson"><h3>Prototype on the managed runtime from day one</h3><p>Most of what the proof of concept lacked (the loop, sessions, tracing, cost control) was exactly what the runtime already offered.</p><p class="change"><span>Next time</span>Start where you will end up, and keep the proof of concept for proving the idea, not the plumbing.</p></div>
+<div class="lesson"><h3>Add a feedback signal immediately</h3><p>Without a thumbs-up or thumbs-down, a wrong answer is silent.</p><p class="change"><span>Next time</span>Accuracy you can’t measure is accuracy you can’t improve. Capture it per turn from the first user.</p></div>
+<div class="lesson"><h3>Tool descriptions decide routing</h3><p>Once the model picks from a full tool list, the quality of each description decides how accurately it routes, and every definition costs tokens on every turn.</p><p class="change"><span>Next time</span>Keep a ceiling far below the gateway’s quota and scale sideways into sub-personas, with semantic tool search past a few dozen tools.</p></div>
 </section>
 
 <section class="cs-sec" id="outcome"><h2><a href="#outcome">Outcome</a></h2>
 <ul>
-  <li><strong>Ad-hoc support questions to engineers dropped 56%.</strong> The agent now handles 30–45 chats a week.</li>
-  <li>Internal data questions get a first answer from the agent before a person picks them up.</li>
+  <li><strong>Questions reaching an engineer dropped by about 84%</strong>, and the teams using it gave good feedback.</li>
+  <li>Cost per question fell about 5× within a few months, from tighter prompts and smaller tool results.</li>
+  <li>Two personas in production; a new one is a Terraform entry plus authentication setup.</li>
 </ul>
+</section>
+
+<section class="cs-sec" id="writeup"><h2><a href="#writeup">Write-up</a></h2>
+<div class="callout t-rose"><p>I wrote the full story, with Terraform and agent snippets, as <a href="https://cudakara.medium.com/one-agent-many-hats-persona-scoped-ai-assistants-on-aws-agentcore-9ae59f1cf27d"><strong>One Agent, Many Hats: Persona-Scoped AI Assistants on AWS AgentCore</strong></a>. Every snippet links to a <a href="https://github.com/Chamindu36/agentcore-peronas-for-llm-chatbots">companion repo</a> you can run offline.</p></div>
 </section>
 <nav class="pager" aria-label="More case studies">
     <a href="../../work/image-engine-cost/"><small>← Previous</small><span>Replacing a paid image service, and closing the cost leaks</span></a>

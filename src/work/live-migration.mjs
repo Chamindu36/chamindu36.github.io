@@ -1,5 +1,7 @@
 import { diagram, figure, nums, decision, lesson, facts, section } from '../lib.mjs';
 
+const ARTICLE = 'https://cudakara.medium.com/two-days-to-five-hours-rebuilding-a-product-data-etl-without-breaking-production-3d77f49efa4c';
+
 const parallelRun = diagram({
   w: 760, h: 300, title: 'Parallel run with a per-brand switch',
   nodes: [
@@ -63,12 +65,14 @@ ${facts([
 ${nums([
   ['600+', 'brands migrated'],
   ['~50M', 'records moved on a live system'],
-  ['0', 'rollbacks after go-live'],
-  ['2 days → ≤5h', 'largest feed, end to end'],
+  ['0', 'customer-facing rollbacks'],
+  ['2 days → ≤5h', 'largest runs, media included'],
+  ['7 wks', 'long tail, against a 3.5-month estimate'],
+  ['50%', 'of all products moved by hand, largest first'],
 ])}
 <ul class="toc">
   <li><a href="#context">Context</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#decisions">Key decisions</a></li>
-  <li><a href="#scale">Making it scale</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#lessons">What went wrong</a></li><li><a href="#role">My role</a></li>
+  <li><a href="#scale">Making it scale</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#lessons">What went wrong</a></li><li><a href="#role">My role</a></li><li><a href="#writeup">Write-up</a></li>
 </ul>
 
 ${section('context', 'Context', `
@@ -100,7 +104,7 @@ ${decision('Largest customers first, by hand',
   'The biggest customers carried the most risk and the most data, so we moved them first, manually, with a written playbook: assess the feed, seed rules, backfill history, move already-processed images instead of reprocessing them, check parity, switch. That put half of all products on the new pipeline by April 2026.',
   'Progress looked slow by brand count while the large customers were done one by one.')}
 ${decision('Deterministic tool first, AI agents second',
-  'The manual playbook became a deterministic migration tool. Only then did AI agents run that tool for the long tail of smaller brands, handling the per-brand judgment calls. Every agent change went through a parity gate and a human code review, and agent output was routed to a separate database by a resolver that fails closed.',
+  'The manual playbook became a deterministic migration tool. Only then did AI agents run that tool for the long tail of smaller brands, handling the per-brand judgment calls. Every agent change went through a parity gate and a human code review, and agent output was routed to a separate database by a resolver that fails closed. Per-brand effort went from one to three engineer-days to a few tens of euros of agent compute plus a review.',
   'More scaffolding to build, and to remove later. We removed it cleanly within two weeks of the last brand going live.')}
 `)}
 
@@ -118,7 +122,7 @@ ${section('scale', 'Making it scale', `
     <tr><td>Change detection</td><td>Unchanged records skipped. In one 100K-record feed, only 40K needed processing</td></tr>
   </tbody>
 </table></div>
-<div class="callout t-mint"><p>The principle: <strong>every chunk as big as possible, but not bigger</strong>. No per-customer configuration. The largest runs went from about two days to five hours or less, images and videos included.</p></div>
+<div class="callout t-mint"><p>The principle: <strong>every chunk as big as possible, but not bigger</strong>. No per-customer configuration. The largest feed (4 GB, ~400K products) soon ran end to end without media in under two hours, and the largest runs went from about two days to five hours or less, images and videos included.</p></div>
 `)}
 
 ${section('timeline', 'Timeline', `
@@ -138,9 +142,9 @@ ${section('lessons', 'What went wrong', `
 ${lesson('The first go-live was rolled back',
   'Parity was checked on the new pipeline’s own output. A downstream dependency only showed up when the real platform consumed that output, so we switched back and went live three weeks later. No customer impact.',
   'Put downstream consumers on the parity checklist before the production switch, not after.')}
-${lesson('The migration stalled for a quarter',
-  'It competed with other company goals for the same people, and it was the easiest thing to defer because its value is indirect. Two large customers slipped a quarter.',
-  'Give a migration its own place on the company roadmap, with protected capacity, rather than running it as a team’s engineering stream.')}
+${lesson('We quoted a date before we sized the work',
+  'A five-week proof of concept estimated three to six months. Nobody had sized the production load or the migration itself, and every later estimate had to fight that first number.',
+  'Size the migration, not just the architecture, before anyone quotes a date. And record a deliberate trade-off, like pausing for a higher-priority company goal, as a trade-off when you make it.')}
 ${lesson('We saw the cost after we paid it',
   'Large migrations pushed a lot of data through the network gateway and storage. Daily network spend went more than 10× above normal for a few days, and storage cost rose about 20× over two months. We found out from the bill.',
   'Tag resources and model the cost of each migration before the first big one, and treat cost as a go/no-go signal, the same as data parity.')}
@@ -154,6 +158,10 @@ ${section('role', 'My role', `
   <li>Migrated the largest customer by hand, built the safety rails for the agent phase, and led one of the agent clusters.</li>
   <li>Wrote the decision record that removed the agent setup once the work was done.</li>
 </ul>
+`)}
+
+${section('writeup', 'Write-up', `
+<div class="callout t-mint"><p>The team’s full story, from the proof of concept to the quiet support channel at the end, is on Medium: <a href="${ARTICLE}"><strong>Two Days to Five Hours: Rebuilding a Product-Data ETL Without Breaking Production</strong></a>.</p></div>
 `)}
 `,
 };

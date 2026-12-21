@@ -52,6 +52,7 @@ export function home(WORK) {
   <li><strong>Run old and new side by side, with a switch per customer.</strong><span>Parity checks before go-live, and a way back that is one switch. </span><a href="work/live-migration/#decisions">Live migration →</a></li>
   <li><strong>Do the hardest customers first, by hand.</strong><span>Then turn the boring path into a tool, and only then automate it. </span><a href="work/live-migration/#decisions">Live migration →</a></li>
   <li><strong>Let an LLM call tools, never write queries.</strong><span>Read-only by construction, not by prompt. </span><a href="work/llm-support-agent/#decisions">Support agent →</a></li>
+  <li><strong>Make an AI persona a deployment, not an if statement.</strong><span>Its own prompt, tools, role and budget. Isolation by IAM beats isolation by code review. </span><a href="work/llm-support-agent/#decisions">Support agent →</a></li>
   <li><strong>Build the replacement next to the old API.</strong><span>Existing clients see no change; new clients move when it pays off for them. </span><a href="work/content-api/#decisions">Content API →</a></li>
 </ol>
 
@@ -82,9 +83,11 @@ export function home(WORK) {
   </dl>
 </div>
 
-<h2 class="h-sec">Writing</h2>
+<h2 class="h-sec" id="writing">Writing</h2>
 <ul class="mini-list">
-  <li><span class="yr">Medium</span><span><a href="${SITE.medium}">Code and component structure in practice</a></span></li>
+  <li><span class="yr">2026</span><span><a href="https://cudakara.medium.com/two-days-to-five-hours-rebuilding-a-product-data-etl-without-breaking-production-3d77f49efa4c"><strong>Two days to five hours: rebuilding a product-data ETL without breaking production</strong></a>. How we moved 600+ pipelines off a legacy importer on a live system: two speed limits, one chunking rule, and the safety rails that let AI agents finish the long tail.</span></li>
+  <li><span class="yr">2026</span><span><a href="https://cudakara.medium.com/one-agent-many-hats-persona-scoped-ai-assistants-on-aws-agentcore-9ae59f1cf27d"><strong>One agent, many hats: persona-scoped AI assistants on AWS AgentCore</strong></a>. One agent deployed once per team, read-only by default, with a budget per persona. Questions reaching engineers dropped ~84%. <a href="https://github.com/Chamindu36/agentcore-peronas-for-llm-chatbots">Companion repo</a>.</span></li>
+  <li><span class="yr">Medium</span><span><a href="https://cudakara.medium.com/code-and-component-structure-in-practice-bridging-design-principles-with-real-world-b66b8728df26">Code and component structure in practice</a></span></li>
   <li><span class="yr">Medium</span><span><a href="https://medium.com/@cudakara/solace-broker-integration-with-wso2-api-manager-4f72410c5cba">Solace broker integration with WSO2 API Manager</a></span></li>
   <li><span class="yr">Medium</span><span><a href="https://medium.com/@cudakara/wonder-how-far-the-wso2-api-manager-can-go-with-okta-d12e2e4881d4">How far can WSO2 API Manager go with Okta?</a></span></li>
 </ul>
