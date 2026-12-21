@@ -35,6 +35,7 @@ export function layout({ title, description, body, root = '', path = '/', bodyCl
       <a href="${root}./#work">Work</a>
       <a href="${root}./#decisions">Decisions</a>
       <a href="${root}./#about">About</a>
+      <a href="${root}./#writing">Writing</a>
       <a href="${root}./#contact">Contact</a>
     </nav>
   </div>

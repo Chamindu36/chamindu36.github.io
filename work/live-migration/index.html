@@ -22,6 +22,7 @@
       <a href="../.././#work">Work</a>
       <a href="../.././#decisions">Decisions</a>
       <a href="../.././#about">About</a>
+      <a href="../.././#writing">Writing</a>
       <a href="../.././#contact">Contact</a>
     </nav>
   </div>
@@ -34,10 +35,10 @@
     <p class="lede">The company’s product data ran through a legacy event-driven pipeline that was hard to debug and could not carry new data models. Over two years we built its replacement and moved every brand across, one at a time, on a live system.</p>
   </header>
 <dl class="facts"><div><dt>Role</dt><dd>Technical lead from Oct 2024 (on the team since the proof of concept)</dd></div><div><dt>Timeline</dt><dd>Jun 2024 – Nov 2026</dd></div><div><dt>Scope</dt><dd>Product data for every brand on the platform</dd></div><div><dt>Stack</dt><dd>Dagster · Node.js / TypeScript · AWS ECS · MongoDB · S3 · Terraform</dd></div></dl>
-<div class="nums t-mint"><div class="num"><b>600+</b><span>brands migrated</span></div><div class="num"><b>~50M</b><span>records moved on a live system</span></div><div class="num"><b>0</b><span>rollbacks after go-live</span></div><div class="num"><b>2 days → ≤5h</b><span>largest feed, end to end</span></div></div>
+<div class="nums t-mint"><div class="num"><b>600+</b><span>brands migrated</span></div><div class="num"><b>~50M</b><span>records moved on a live system</span></div><div class="num"><b>0</b><span>customer-facing rollbacks</span></div><div class="num"><b>2 days → ≤5h</b><span>largest runs, media included</span></div><div class="num"><b>7 wks</b><span>long tail, against a 3.5-month estimate</span></div><div class="num"><b>50%</b><span>of all products moved by hand, largest first</span></div></div>
 <ul class="toc">
   <li><a href="#context">Context</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#decisions">Key decisions</a></li>
-  <li><a href="#scale">Making it scale</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#lessons">What went wrong</a></li><li><a href="#role">My role</a></li>
+  <li><a href="#scale">Making it scale</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#lessons">What went wrong</a></li><li><a href="#role">My role</a></li><li><a href="#writeup">Write-up</a></li>
 </ul>
 
 <section class="cs-sec" id="context"><h2><a href="#context">Context</a></h2>
@@ -62,7 +63,7 @@
 <div class="decision"><h3>Orchestrate, don’t choreograph</h3><p>We compared event chains, a managed state machine, Airflow and Dagster. Dagster’s code-first, asset-oriented model gave us what the old system lacked: a visible plan for every run, explicit failure points, and retries that touch only the failed step.</p><p class="tradeoff"><span>Trade-off</span>The orchestrator becomes a system the team must learn and operate. Worth it: diagnosing a run went from reading logs to reading a graph.</p></div>
 <div class="decision"><h3>Parallel run plus a switch per brand, designed in before anyone moved</h3><p>The switch, the parallel run and the parity check existed before the first brand went live. When our first go-live hit a compatibility problem, we flipped the switch back. It cost a few weeks, not a customer.</p><p class="tradeoff"><span>Trade-off</span>Running two pipelines costs money and attention for as long as the migration lasts.</p></div>
 <div class="decision"><h3>Largest customers first, by hand</h3><p>The biggest customers carried the most risk and the most data, so we moved them first, manually, with a written playbook: assess the feed, seed rules, backfill history, move already-processed images instead of reprocessing them, check parity, switch. That put half of all products on the new pipeline by April 2026.</p><p class="tradeoff"><span>Trade-off</span>Progress looked slow by brand count while the large customers were done one by one.</p></div>
-<div class="decision"><h3>Deterministic tool first, AI agents second</h3><p>The manual playbook became a deterministic migration tool. Only then did AI agents run that tool for the long tail of smaller brands, handling the per-brand judgment calls. Every agent change went through a parity gate and a human code review, and agent output was routed to a separate database by a resolver that fails closed.</p><p class="tradeoff"><span>Trade-off</span>More scaffolding to build, and to remove later. We removed it cleanly within two weeks of the last brand going live.</p></div>
+<div class="decision"><h3>Deterministic tool first, AI agents second</h3><p>The manual playbook became a deterministic migration tool. Only then did AI agents run that tool for the long tail of smaller brands, handling the per-brand judgment calls. Every agent change went through a parity gate and a human code review, and agent output was routed to a separate database by a resolver that fails closed. Per-brand effort went from one to three engineer-days to a few tens of euros of agent compute plus a review.</p><p class="tradeoff"><span>Trade-off</span>More scaffolding to build, and to remove later. We removed it cleanly within two weeks of the last brand going live.</p></div>
 </section>
 
 <section class="cs-sec" id="scale"><h2><a href="#scale">Making it scale</a></h2>
@@ -79,7 +80,7 @@
     <tr><td>Change detection</td><td>Unchanged records skipped. In one 100K-record feed, only 40K needed processing</td></tr>
   </tbody>
 </table></div>
-<div class="callout t-mint"><p>The principle: <strong>every chunk as big as possible, but not bigger</strong>. No per-customer configuration. The largest runs went from about two days to five hours or less, images and videos included.</p></div>
+<div class="callout t-mint"><p>The principle: <strong>every chunk as big as possible, but not bigger</strong>. No per-customer configuration. The largest feed (4 GB, ~400K products) soon ran end to end without media in under two hours, and the largest runs went from about two days to five hours or less, images and videos included.</p></div>
 </section>
 
 <section class="cs-sec" id="timeline"><h2><a href="#timeline">Timeline</a></h2>
@@ -97,7 +98,7 @@
 
 <section class="cs-sec" id="lessons"><h2><a href="#lessons">What went wrong</a></h2>
 <div class="lesson"><h3>The first go-live was rolled back</h3><p>Parity was checked on the new pipeline’s own output. A downstream dependency only showed up when the real platform consumed that output, so we switched back and went live three weeks later. No customer impact.</p><p class="change"><span>Next time</span>Put downstream consumers on the parity checklist before the production switch, not after.</p></div>
-<div class="lesson"><h3>The migration stalled for a quarter</h3><p>It competed with other company goals for the same people, and it was the easiest thing to defer because its value is indirect. Two large customers slipped a quarter.</p><p class="change"><span>Next time</span>Give a migration its own place on the company roadmap, with protected capacity, rather than running it as a team’s engineering stream.</p></div>
+<div class="lesson"><h3>We quoted a date before we sized the work</h3><p>A five-week proof of concept estimated three to six months. Nobody had sized the production load or the migration itself, and every later estimate had to fight that first number.</p><p class="change"><span>Next time</span>Size the migration, not just the architecture, before anyone quotes a date. And record a deliberate trade-off, like pausing for a higher-priority company goal, as a trade-off when you make it.</p></div>
 <div class="lesson"><h3>We saw the cost after we paid it</h3><p>Large migrations pushed a lot of data through the network gateway and storage. Daily network spend went more than 10× above normal for a few days, and storage cost rose about 20× over two months. We found out from the bill.</p><p class="change"><span>Next time</span>Tag resources and model the cost of each migration before the first big one, and treat cost as a go/no-go signal, the same as data parity.</p></div>
 </section>
 
@@ -109,6 +110,10 @@
   <li>Migrated the largest customer by hand, built the safety rails for the agent phase, and led one of the agent clusters.</li>
   <li>Wrote the decision record that removed the agent setup once the work was done.</li>
 </ul>
+</section>
+
+<section class="cs-sec" id="writeup"><h2><a href="#writeup">Write-up</a></h2>
+<div class="callout t-mint"><p>The team’s full story, from the proof of concept to the quiet support channel at the end, is on Medium: <a href="https://cudakara.medium.com/two-days-to-five-hours-rebuilding-a-product-data-etl-without-breaking-production-3d77f49efa4c"><strong>Two Days to Five Hours: Rebuilding a Product-Data ETL Without Breaking Production</strong></a>.</p></div>
 </section>
 <nav class="pager" aria-label="More case studies">
     
